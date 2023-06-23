@@ -1,0 +1,39 @@
+/* @font-face se utiliza para precargar fuentes descargadas y guardadas en una carpeta para mostrarlas en un HTML sin recurrir a etiqueta <link> */
+
+/* @font-face se utiliza para precargar fuentes descargadas y guardadas en una carpeta para mostrarlas en un HTML sin recurrir a etiqueta <link> */
+@font-face {
+	font-family: IBM Plex Sans;
+	src: url(../Fonts/IBMPlexSans-Regular.ttf);
+}
+
+/* Selector Universal Este Funcionara Para Asignar a Todos los Elementos Color de Fondo Cuando Seleccionales Algo de la Pagina */
+::selection {
+	background-color: #1c1c1c;
+	color: #fe1;
+}
+
+/* Etiqueta Body, llamada por su etiqueta originaria, servira para agregar varias propiedades al mismo */
+body {
+	font-family: Proxima Nova, IBM Plex Sans, sans-serif, arial;
+	box-sizing: border-box;
+	padding: 1%;
+	margin: 0;
+	height: 100vh;
+	text-align: justify;
+	background: #f0ffff;
+	min-height: 100vh;
+}
+
+/* Agrega Margin Bottom a un h1 con la clase titulo */
+.titulo {
+	 margin: 0 0 1% 0;
+	 width: 49%;
+   text-align: center;
+}
+
+/* Imagen del IUJO la cual tiene la clase .imagen-iujo para redimensionarla  */
+.imagen-iujo {
+	display: block;
+	width: 22%;
+	margin: 1% auto;
+}
