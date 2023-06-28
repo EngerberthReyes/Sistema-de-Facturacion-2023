@@ -42,6 +42,10 @@ td, th {
 	text-align: center;
 }
 
+.celda-vacia {
+	background: #1199bb;
+}
+
 /* Agrega Margin Bottom a un h1 con la clase titulo */
 .titulo {
 	 margin: 3% 0 0 0;
