@@ -1,47 +1,62 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Sistema de Facturación.</title>
-	<link rel="stylesheet" type="text/css" href="Assets/CSS/styles.css">
-	<link rel="shorcut icon" href="Assets/IMG/Home/icon.png">
-</head>
-<body>
-	<header>
-		<img class="imagen-iujo" src="Assets/IMG/Logo/IUJO.png">
-		<h1 class="titulo">Proyecto: Sistema de Facturación. Versión 0.1</h1>
-	</header>
-	<section>
-		<table>
-			<thead>
-				<tr>
-					<th>Lenguaje:</th>
-					<th>Framework:</th>
-					<th>Controlador de Versiones</th>
-				</tr>
-			</thead>
-			<tbody>
-			<tr>
-				<td>CSS3</td>
-				<td>TailwindCSS</td>
-			</tr>
-			<tr>
-				<td>Frontend</td>
-				<td>NextJS</td>
-			</tr>
-			<tr>
-				<td>Backend</td>
-				<td>Django</td>
-			</tr>
-			<tr>
-				<td>Controlador de Versiones</td>
-				<td class="celda-vacia"></td>
-				<td>Git</td>
-			</tr>
-		</tbody>
-	</table>
-	</section>
-	<script type="text/javascript" src="Assets/JS/main.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inicio de Usuario - Sistema de Facturación.</title>
+    <link rel="stylesheet" type="text/css" href="Assets/CSS/styles.css" />
+    <link rel="shorcut icon" href="Assets/IMG/Home/icon.png" />
+  </head>
+  <body>
+  	<!-- Actualización Global 0.2 -->
+    <header class="cabezera">
+      <img class="imagen-iujo" src="Assets/IMG/Logo/IUJO.png" />
+      <section class="container-titulo">
+        <h1 class="titulo-header">Inicio de Usuario</h1>
+      </section>
+    </header>
+    <main>
+      <section class="container-general">
+        <section class="container-inicio">
+          <form method="POST">
+            <section class="container-formulario">
+              <h1 class="titulo">Usuario</h1>
+              <section class="container-inputs">
+                <label for="Nombre"> Nombre de Usuario: </label>
+                <input
+                  type="text"
+                  name="Nombre"
+                  placeholder="Nombre de Usuario"
+                  required
+                />
+                <label for="Contraseña"> Contraseña: </label>
+                <input
+                  type="password"
+                  name="Contraseña"
+                  placeholder="Contraseña"
+                  required
+                />
+              </section>
+              <button class="btn-enviar" type="submit">Entrar</button>
+            </section>
+          </form>
+        </section>
+        <section class="container-usuario">
+          <p class="texto-usuario">
+            <b> Usuario: Engerberth Chacón </b>
+          </p>
+          <p class="texto-contrasenia">
+            <b> Contraseña: 19732000100 </b>
+          </p>
+        </section>
+      </section>
+    </main>
+    <footer class="footer">
+      <p class="texto-footer">
+        Sistema de Factuación. Versión 0.2 - Kleiver Chacón y Engerberth Reyes
+        &copy;
+      </p>
+    </footer>
+    <script type="text/javascript" src="Assets/JS/main.js"></script>
+  </body>
 </html>
