@@ -3,13 +3,12 @@
 /* @font-face se utiliza para precargar fuentes descargadas y guardadas en una carpeta para mostrarlas en un HTML sin recurrir a etiqueta <link> */
 
 @font-face {
-  font-family: IBM Plex Sans;
-  font-family: Proxima Nova Rg;
-  src: url("../Fonts/IBMPlexSans-Regular.ttf");
-  src: url("../Fonts/ProximaNovaFont.otf");
+  font-family: ProximaNovaFont;
+  src: url(../Fonts/ProximaNovaFont.otf) format("opentype");
 }
 
 /* Selector Universal Este Funcionara Para Asignar a Todos los Elementos Color de Fondo Cuando Seleccionales Algo de la Pagina */
+
 ::selection {
   background-color: #000000;
   color: #fe1;
@@ -22,7 +21,7 @@
 /* Etiqueta Body, llamada por su etiqueta originaria, servira para agregar varias propiedades al mismo */
 body {
   word-break: break-all;
-  font-family: Proxima Nova, IBM Plex Sans, sans-serif, arial;
+  font-family: ProximaNovaFont, sans-serif, arial;
   box-sizing: border-box;
   margin: 0;
   height: 100vh;
