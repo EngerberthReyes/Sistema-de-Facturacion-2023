@@ -1,0 +1,21 @@
+Registro Propios de Actualizaciones de Versiones
+
+Versión 0.3:
+
+Se le añadio a parte del Inicio de Usuario:
+
++ Registro de Cliente [Interface]
++ Cliente Ya Registrado [Interface]
++ Cambios en CSS3 y HTML Basicos
+
+Cambios Especificos:
+
++ Ahora se puede navegar entre las 3 Interfaces por medios de Links con redireccionamiento.
+
+---------------------------------------------------------------------
+
+Cambios Escritos Por:
+
+Kleiver Chacón y Engerberth Reyes
+
+Sistema de Factuación. Versión 0.3 ©

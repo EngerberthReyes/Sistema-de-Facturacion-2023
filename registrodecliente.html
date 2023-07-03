@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Registro de Cliente - Sistema de Facturación.</title>
+	<link rel="stylesheet" type="text/css" href="Assets/CSS/styles - registrodecliente.css">
+	<link rel="shorcut icon" href="Assets/IMG/Home/icon.png">
+</head>
+<body>
+	<!-- Actualizacion Global - Version 0.3 -->
+	<header class="cabezera">
+		<img class="imagen-iujo" src="Assets/IMG/Logo/IUJO.png">
+	<section class="container-titulo">
+		<h1 class="titulo-header">Registro de Cliente</h1>
+	</section>
+	</header>
+	<section class="container-general">
+		<section class="container-inicio">
+	<form method="POST">
+		<section class="container-formulario">
+		<h1 class="titulo">Registrar Un Nuevo Cliente</h1>
+		<section class="container-inputs">
+		<label for="Nombre">
+			Nombre del Cliente:
+		</label>
+			<input type="text" name="Nombre" placeholder="Nombre del Cliente" required/>
+		<label for="Cedula">
+			Nro de Cédula:
+		</label>
+			<input type="text" name="Cedula" placeholder="Numero de Cédula del Cliente" required/>
+		</section>
+			<button class="btn-enviar" type="submit">Registrar</button>
+			<a class="enlace-regcliente" href="./clienteregistrado.html">¿Usuario Ya Registrado?</a>
+			<a class="enlace-regcliente" href="./index.html">Volver a el Inicio de Usuario</a>
+	</section>
+	</form>
+		</section>
+	</section>
+	<footer class="footer">
+		<p class="texto-footer">Sistema de Factuación. Versión 0.3 - Kleiver Chacón y Engerberth Reyes &copy;</p>
+	</footer>
+	<script type="text/javascript" src="Assets/JS/main.js"></script>
+</body>
+</html>
