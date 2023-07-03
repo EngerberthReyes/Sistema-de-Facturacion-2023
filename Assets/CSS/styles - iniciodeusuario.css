@@ -59,8 +59,8 @@ body {
   bottom: 21px;
   width: 28%;
   padding: 4px;
-      border-style: dashed solid;
-    border-color: #ffffff;
+  border-style: dashed solid;
+  border-color: #ffffff;
   text-align: center;
   margin-bottom: 10px;
   background: #090303;
@@ -131,9 +131,9 @@ label[for="Contraseña"] {
   margin-bottom: 10px;
   background: #090303;
   color: #ffffff;
-      border-style: dashed solid;
-    border-color: #ffffff;
-      font-weight: bold;
+  border-style: dashed solid;
+  border-color: #ffffff;
+  font-weight: bold;
 }
 
 label[for="Contraseña"] {
@@ -141,21 +141,21 @@ label[for="Contraseña"] {
 }
 
 .btn-enviar {
-    margin-top: 15px;
-    width: 500px;
-    text-align: center;
-    text-decoration: none;
-    height: 40px;
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    outline: none;
-    border: 4px solid #ffffff;
-    background: #1b1ba3;
-    color: #ffffff;
-    border-radius: 25px;
-    cursor: pointer;
+  margin-top: 15px;
+  width: 500px;
+  text-align: center;
+  text-decoration: none;
+  height: 40px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  border: 4px solid #ffffff;
+  background: #1b1ba3;
+  color: #ffffff;
+  border-radius: 25px;
+  cursor: pointer;
 }
 
 .container-usuario {

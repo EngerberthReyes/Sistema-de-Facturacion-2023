@@ -16,6 +16,10 @@ Cambios Especificos:
 
 Cambios Escritos Por:
 
-Kleiver Chacón y Engerberth Reyes
+Kleiver Chacón y Engerberth Reyes.
+
+Cambios Actuales Realizados por:
+
+Engerberth Reyes.
 
 Sistema de Factuación. Versión 0.3 ©
