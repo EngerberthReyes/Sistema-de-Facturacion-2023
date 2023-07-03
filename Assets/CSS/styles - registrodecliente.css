@@ -183,14 +183,66 @@ label[for="Cedula"] {
   font-size: 20px;
 }
 
-/* Proximamente Responsive Desing
+@media screen and (max-width: 800px) {
+    
+  body {
+    text-align: center;
+  }
 
-@media screen and (min-width: 768px) {
+    .titulo-header {
+    width: 100%;
+  }
+
+    .cabezera {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .titulo {
+    width: 88%;
+  }
+
+  .container-general {
+    width: 100%;
+  }
+
+  .container-formulario {
+    width: 90%;
+    display: flex;
+    height: 75%;
+    flex-direction: row;
+  }
+
+  .container-inputs {
+    width: 92%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    right: 12px;
+  }
+
+  label[for="Nombre"] {
+    width: 38%;
+    text-align: center;
+  }
+
+  label[for="Cedula"] {
+    width: 48%;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .enlace-regcliente {
+    margin: 5px;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  .imagen-iujo {
+    margin-top: 10px;
+    width: 38%;
+  }
 
 }
-
-@media screen and (max-width: 767px) {
- 
-}
-
-*/

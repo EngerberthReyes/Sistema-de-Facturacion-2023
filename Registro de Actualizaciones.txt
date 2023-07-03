@@ -11,6 +11,7 @@ Se le añadio a parte del Inicio de Usuario:
 Cambios Especificos:
 
 + Ahora se puede navegar entre las 3 Interfaces por medios de Links con redireccionamiento.
++ Responsive Desing en Todos los Logins
 
 ---------------------------------------------------------------------
 

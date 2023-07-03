@@ -22,6 +22,7 @@
 /* Etiqueta Body, llamada por su etiqueta originaria, servira para agregar varias propiedades al mismo */
 
 body {
+  word-break: break-all;
   font-family: Proxima Nova, IBM Plex Sans, sans-serif, arial;
   box-sizing: border-box;
   flex-flow: column wrap;
@@ -205,14 +206,67 @@ label[for="Contraseña"] {
   font-size: 20px;
 }
 
-/* Proximamente Responsive Desing
+@media screen and (max-width: 800px) {
 
-@media screen and (min-width: 768px) {
+  body {
+    text-align: center;
+  }
+
+  .cabezera {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .titulo {
+    width: 88%;
+  }
+
+  .container-general {
+    width: 100%;
+  }
+
+  .container-formulario {
+    width: 90%;
+    display: flex;
+    height: 62%;
+    flex-direction: row;
+  }
+
+  .container-inputs {
+    width: 92%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    right: 12px;
+  }
+
+  label[for="Nombre"] {
+    width: 50%;
+    text-align: center;
+  }
+
+  label[for="Contraseña"] {
+    width: 44%;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .enlace-regcliente {
+    margin: 5px;
+  }
+
+  input {
+    width: 100%;
+  }
+
+    .cabezera {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .imagen-iujo {
+    margin-top: 10px;
+    width: 52%;
+  }
 
 }
-
-@media screen and (max-width: 767px) {
- 
-}
-
-*/
