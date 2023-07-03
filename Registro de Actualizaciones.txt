@@ -11,16 +11,12 @@ Se le añadio a parte del Inicio de Usuario:
 Cambios Especificos:
 
 + Ahora se puede navegar entre las 3 Interfaces por medios de Links con redireccionamiento.
-+ Responsive Desing en Todos los Logins
++ Responsive Desing en Todos los Logins - Bugs Arreglados
 
 ---------------------------------------------------------------------
 
 Cambios Escritos Por:
 
 Kleiver Chacón y Engerberth Reyes.
-
-Cambios Actuales Realizados por:
-
-Engerberth Reyes y Kleiver Chacón.
 
 Sistema de Factuación. Versión 0.3 ©
