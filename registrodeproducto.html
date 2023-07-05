@@ -1,118 +1,310 @@
 <!DOCTYPE html>
 <html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registro de Productos.</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de Productos</title>
     <link rel="shorcut icon" href="Assets/IMG/Home/icon.png" />
-    <link rel="stylesheet" href="Assets/CSS/styles - registrodeproducto.css">
-</head>
-<body>
+    <link rel="stylesheet" href="Assets/CSS/styles - registrodeproducto.css" />
+  </head>
+  <body>
     <header>
-    <nav class="navegacion">
-
+      <nav class="navegacion">
         <section class="navegacion__container">
+          <h1 class="navegacion__titulo">Registro de Productos. Versión 0.4</h1>
 
-            <h1 class="navegacion__titulo">Registro de Productos.</h1>
+          <a href="#menu" class="navegacion__menu">
+            <img src="Assets/IMG/SVG/menu.svg" class="nav__icon" />
+          </a>
 
-        <img class="imagen-iujo" src="Assets/IMG/Logo/IUJO.png" alt="xd">
+          <a href="#" class="navegacion__menu navegacion__menu--segundo">
+            <img src="Assets/IMG/SVG/close.svg" class="navegacion__icono" />
+          </a>
 
-            <a href="#menu" class="navegacion__menu">
-                <img src="Assets/IMG/SVG/menu.svg" class="nav__icon">
-            </a>
+          <ul class="dropdown" id="menu">
+            <li class="dropdown__lista">
+              <a href="#" class="dropdown__link">
+                <img src="Assets/IMG/SVG/house.svg" class="dropdown__icon" />
+                <span class="dropdown__span"
+                  >Registro de Productos - Inicio</span
+                >
+              </a>
+            </li>
 
-            <a href="#" class="navegacion__menu navegacion__menu--segundo">
-                <img src="Assets/IMG/SVG/close.svg" class="navegacion__icono">
-            </a>
+            <li class="dropdown__lista">
+              <a href="#" class="dropdown__link">
+                <img
+                  src="Assets/IMG/SVG/projects.svg"
+                  class="dropdown__icono"
+                />
+                <span class="dropdown__span">Registros de Productos</span>
+                <img src="Assets/IMG/SVG/down.svg" class="dropdown__flecha" />
 
-            <ul class="dropdown" id="menu">
+                <input type="checkbox" class="dropdown__check" />
+              </a>
 
-                <li class="dropdown__lista">
-                    <a href="#" class="dropdown__link">
-                        <img src="Assets/IMG/SVG/house.svg" class="dropdown__icon">
-                        <span class="dropdown__span">Registro de Productos - Inicio</span>
-                    </a>
-                </li>
+              <section class="dropdown__contenido">
+                <ul class="dropdown__subIndice">
+                  <li class="dropdown__li">
+                    <a href="#" class="dropdown__a">Registro 1</a>
+                  </li>
+                  <li class="dropdown__li">
+                    <a href="#" class="dropdown__a">Registro 2</a>
+                  </li>
+                  <li class="dropdown__li">
+                    <a href="#" class="dropdown__a">Registro 3</a>
+                  </li>
+                </ul>
+              </section>
+            </li>
 
-                <li class="dropdown__lista">
-                    <a href="#" class="dropdown__link">
-                        <img src="Assets/IMG/SVG/projects.svg" class="dropdown__icono">
-                        <span class="dropdown__span">Registros de Productos</span>
-                        <img src="Assets/IMG/SVG/down.svg" class="dropdown__flecha">
+            <li class="dropdown__lista">
+              <a href="#" class="dropdown__link">
+                <img src="Assets/IMG/SVG/email.svg" class="dropdown__icon" />
+                <span class="dropdown__span">Administradores</span>
+                <img src="Assets/IMG/SVG/down.svg" class="dropdown__arrow" />
 
-                        <input type="checkbox" class="dropdown__check">
-                    </a>
+                <input type="checkbox" class="dropdown__check" />
+              </a>
 
-                    <section class="dropdown__contenido">
+              <section class="dropdown__contenido">
+                <ul class="dropdown__subIndice">
+                  <li class="dropdown__li">
+                    <img
+                      src="Assets/IMG/SVG/email.svg"
+                      class="dropdown__icon--admin"
+                    />
+                    <a href="#" class="dropdown__a dropdown__a--admin"
+                      >Kleiver Chacón</a
+                    >
+                  </li>
+                  <li class="dropdown__li">
+                    <img
+                      src="Assets/IMG/SVG/email.svg"
+                      class="dropdown__icon--admin"
+                    />
+                    <a href="#" class="dropdown__a dropdown__a--admin"
+                      >Engerberth Reyes</a
+                    >
+                  </li>
+                </ul>
+              </section>
+            </li>
 
-                        <ul class="dropdown__subIndice">
+            <li class="dropdown__lista">
+              <a href="#" class="dropdown__link">
+                <img src="Assets/IMG/SVG/help.svg" class="dropdown__icon" />
+                <span class="dropdown__span">Ayuda</span>
+              </a>
+            </li>
 
-                            <li class="dropdown__li">
-                                <a href="#" class="dropdown__a">Registro 1</a>
-                            </li>
-                            <li class="dropdown__li">
-                                <a href="#" class="dropdown__a">Registro 2</a>
-                            </li>
-                            <li class="dropdown__li">
-                                <a href="#" class="dropdown__a">Registro 3</a>
-                            </li>
-
-                        </ul>
-
-                    </section>
-                </li>
-
-                <li class="dropdown__lista">
-                    <a href="#" class="dropdown__link">
-                        <img src="Assets/IMG/SVG/email.svg" class="dropdown__icon">
-                        <span class="dropdown__span">Contacto</span>
-                        <img src="Assets/IMG/SVG/down.svg" class="dropdown__arrow">
-
-                        <input type="checkbox" class="dropdown__check">
-                    </a>
-
-                    <section class="dropdown__contenido">
-
-                        <ul class="dropdown__subIndice">
-
-                            <li class="dropdown__li">
-                                <a href="#" class="dropdown__a">Contact 1</a>
-                            </li>
-                            <li class="dropdown__li">
-                                <a href="#" class="dropdown__a">Contact 2</a>
-                            </li>
-                          
-
-                        </ul>
-
-                    </section>
-                </li>
-
-                <li class="dropdown__lista">
-                    <a href="#" class="dropdown__link">
-                        <img src="Assets/IMG/SVG/help.svg" class="dropdown__icon">
-                        <span class="dropdown__span">Ayuda</span>
-                    </a>
-                </li>
-
-                                <li class="dropdown__lista">
-                    <a href="#" class="dropdown__link">
-                        <img src="Assets/IMG/SVG/help.svg" class="dropdown__icon">
-                        <span class="dropdown__span">Cerrar Sesion</span>
-                    </a>
-                </li>
-
-            </ul>
-
+            <li class="dropdown__lista">
+              <a href="#" class="dropdown__link">
+                <img src="Assets/IMG/SVG/help.svg" class="dropdown__icon" />
+                <span class="dropdown__span">Cerrar Sesion</span>
+              </a>
+            </li>
+            <span class="dropdown__span">
+              <img
+                class="imagen-iujo__menu"
+                src="Assets/IMG/Logo/IUJO.png"
+                alt="Imagen Iujo"
+            /></span>
+          </ul>
         </section>
+      </nav>
+    </header>
 
-    </nav>
+    <section class="container-posterior">
+      <h2 class="titulo-posterior">
+        Puedes Comprar y Se Registraran automaticamente Sus Productos Aquí
+      </h2>
+    </section>
 
-</header>
+    <section class="container-principal">
+      <article class="producto-container">
+        <article class="marco-producto">
+          <section class="grid-cuadrado__producto">
+            <img class="img-producto" src="Assets/IMG/Banner/Patron.png" />
+            <p>imagen</p>
+          </section>
 
-<section class="container-principal">
-    <article class="tabla-container"></article>
-</section>
-</body>
+          <section class="grid-cuadrado__producto">
+            <img class="img-producto" src="Assets/IMG/Banner/Patron.png" />
+            <p>imagen</p>
+          </section>
+          <section class="grid-cuadrado__producto">
+            <img class="img-producto" src="Assets/IMG/Banner/Patron.png" />
+            <p>imagen</p>
+          </section>
+
+          <section class="grid-cuadrado__producto">
+            <img class="img-producto" src="Assets/IMG/Banner/Patron.png" />
+            <p>imagen</p>
+          </section>
+          <section class="grid-cuadrado__producto">
+            <img class="img-producto" src="Assets/IMG/Banner/Patron.png" />
+            <p>imagen</p>
+          </section>
+          <section class="grid-cuadrado__producto">
+            <img class="img-producto" src="Assets/IMG/Banner/Patron.png" />
+            <p>imagen</p>
+          </section>
+          <section class="grid-cuadrado__producto">
+            <img class="img-producto" src="Assets/IMG/Banner/Patron.png" />
+            <p>imagen</p>
+          </section>
+          <section class="grid-cuadrado__producto">
+            <img class="img-producto" src="Assets/IMG/Banner/Patron.png" />
+            <p>imagen</p>
+          </section>
+          <section class="grid-cuadrado__producto">
+            <img class="img-producto" src="Assets/IMG/Banner/Patron.png" />
+            <p>Agregar Producto</p>
+          </section>
+        </article>
+      </article>
+      <article class="tabla-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Nro de Producto</th>
+              <th>Nombre del Producto:</th>
+              <th>Fecha Registrada</th>
+              <th>Precio:</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Agregado</td>
+              <td>Agregado</td>
+              <td>1.000$</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+  </body>
 </html>
