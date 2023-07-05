@@ -1,0 +1,238 @@
+/* Actualizacion Global - Version 0.3 */
+
+/* @font-face se utiliza para precargar fuentes descargadas y guardadas en una carpeta para mostrarlas en un HTML sin recurrir a etiqueta <link> */
+
+@font-face {
+  font-family: ProximaNovaFont;
+  src: url(../Fonts/ProximaNovaFont.otf) format("opentype");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Selector Universal Este Funcionara Para Asignar a Todos los Elementos Color de Fondo Cuando Seleccionales Algo de la Pagina */
+
+::selection {
+  background-color: #000000;
+  color: #fe1;
+}
+
+::placeholder {
+  color: #ffffff;
+}
+
+/* Etiqueta Body, llamada por su etiqueta originaria, servira para agregar varias propiedades al mismo */
+body {
+  word-break: break-all;
+  font-family: ProximaNovaFont, sans-serif, arial;
+  box-sizing: border-box;
+  margin: 0;
+  height: 100vh;
+  text-align: justify;
+  background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+
+.cabezera {
+  display: flex;
+  background: #000000;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  height: 15%;
+  border-bottom: 8px double #ffffff;
+}
+
+.imagen-iujo {
+  width: 16%;
+}
+
+.titulo-header,
+.titulo {
+  font-size: 30px;
+  color: #ffffff;
+}
+
+.titulo {
+  position: relative;
+  bottom: 21px;
+  width: 49%;
+  padding: 4px;
+  border-style: dashed solid;
+  border-color: #000000;
+  text-align: center;
+  margin-bottom: 10px;
+  background: #ffffff;
+  color: #090303;
+  border-style: dashed solid;
+  border-color: #000000;
+}
+
+.container-general {
+    display: flex;
+    position: relative;
+    background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
+    background-size: cover;
+    width: 100%;
+    height: 77vh;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+h1, h2, h3 {
+  font-size: 40px;
+  text-align: center;
+  color: white;
+      margin: 10px 0;
+}
+
+h2 {
+  position: relative;
+    right: 56px;
+    margin: 0;
+}
+
+p {
+  color: white;
+  font-size: 40px;
+  margin: 0 auto;
+}
+
+section {
+      margin: 0 135px;
+}
+
+.porfiado {
+    width: 350px;
+    height: 350px;
+    display: block;
+    position: relative;
+    margin: 0 auto;
+}
+
+.container-principal {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  border: 2px solid white;
+}
+
+.container-segundario {
+    width: 100%;
+  height: 100%;
+  border: 2px solid white;
+}
+
+.btn-enviar {
+  margin-top: 15px;
+  width: 500px;
+  height: 45px;
+  font-size: 20px;
+  outline: none;
+  border: 4px solid #ffffff;
+  background: #1b1ba3;
+  color: #ffffff;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.enlace-regcliente {
+  text-decoration: none;
+  margin-top: 15px;
+  padding: 4px;
+  background: #ffffff;
+  color: #090303;
+  border-style: dashed solid;
+  border-color: #000000;
+  font-weight: bold;
+}
+
+.enlace-regcliente:visited {
+  color: #f00;
+}
+
+.footer {
+  display: grid;
+  position: fixed;
+  border-top: 4px dashed #ffffff;
+  bottom: 0;
+  width: 100%;
+  height: 73px;
+  background: #000000;
+}
+
+.texto-footer {
+  justify-self: center;
+  align-self: center;
+  text-align: center;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+@media screen and (max-width: 800px) {
+
+  body {
+    text-align: center;
+  }
+
+  .cabezera {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .titulo {
+    width: 88%;
+  }
+
+  .container-general {
+    width: 100%;
+  }
+
+  .container-formulario {
+    width: 90%;
+    display: flex;
+    height: 70%;
+    flex-direction: row;
+  }
+
+  .container-inputs {
+    width: 92%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    right: 12px;
+  }
+
+  label[for="Nombre"] {
+    width: 38%;
+    text-align: center;
+  }
+
+  label[for="Cedula"] {
+    width: 48%;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .enlace-regcliente {
+    margin: 5px;
+  }
+
+  input {
+    width: 100%;
+  }
+
+    .cabezera {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .imagen-iujo {
+    margin-top: 10px;
+    width: 38%;
+  }
+
+}

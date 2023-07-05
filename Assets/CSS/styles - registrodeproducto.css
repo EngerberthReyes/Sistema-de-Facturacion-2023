@@ -319,6 +319,7 @@ width: 204px;
 display: inline-block;
 position: absolute;
 top: 50%;
+border-radius: 5px;
 left: 50%;
 opacity: 0;
 padding: 10px 0;
