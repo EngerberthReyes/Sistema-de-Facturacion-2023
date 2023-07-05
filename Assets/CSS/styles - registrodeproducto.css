@@ -189,6 +189,9 @@ body{
 .dropdown__icon--admin {
     position: relative;
     top: 7px;
+    width: 24px;
+    border: 2px solid white;
+    border-radius: 25px;
 }
 
 .dropdown__a--admin {
