@@ -6,6 +6,7 @@ html {
     margin: 0;
     box-sizing: border-box;
     padding: 0;
+    word-break: break-all;
 }
 
 @font-face {
@@ -22,7 +23,7 @@ body{
     background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
     background-size: cover;
     min-height: 100vh;
-    backdrop-filter: blur(2px);
+    /* backdrop-filter: blur(2px); */
 }
 
 .imagen-iujo {
@@ -275,13 +276,14 @@ table, td, tr, th {
 
 .grid-cuadrado__producto {
     border: 4px solid #c60e16;
-    background: antiquewhite;
+    background: rgb(0 0 0 / 50%);
     border-radius: 10px;
-    transition: transform 1s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    width: 100%;
+transition: transform 1s cubic-bezier(0.18, 0.89, 0.32, 1.28);
 }
 
 .img-producto {
-    width: 200px;
+    width: 205px;
     height: 200px;
     padding: 10px;
     border-radius: 20px;
@@ -296,10 +298,34 @@ table, td, tr, th {
     color: white;
 }
 
-p {
-    color: black;
+.link_producto {
+    text-decoration: none;
+}
+
+p, h4 {
+    color: white;
     text-align: center;
     margin-bottom: 10px;
     font-weight: bold;
     font-size: 20px;
+}
+
+.grid-cuadrado__producto::after {
+content: "Ver Descripción";
+color: white;
+background: #000;
+font-size: 28px;
+width: 204px;
+display: inline-block;
+position: absolute;
+top: 50%;
+left: 50%;
+opacity: 0;
+padding: 10px 0;
+transform: translate(-50%, -50%);
+transition: opacity 0.3s ease;
+}
+
+.grid-cuadrado__producto:hover::after {
+  opacity: 1;
 }
