@@ -1,17 +1,20 @@
 Registro Propios de Actualizaciones de Versiones
 
-Versión 0.3:
+Versión 0.4:
 
-Se le añadio a parte del Inicio de Usuario:
+Cambios of This Release 0.4:
 
-+ Registro de Cliente [Interface]
-+ Cliente Ya Registrado [Interface]
-+ Cambios en CSS3 y HTML Basicos
++ Multiples Cambios en CSS3 y HTML Avanzado
++ Paginas de Descripciones Para Los Productos
++ Registro de Productos [Interface]
++ Agregado de la CDN de TailwindCSS a todos los HTML [Comentado]
++ Nuevo Menú Solo con CSS3 (Sin Javascript) en la Parte Superior Derecha, esta se puede encontrar en la Interfaz de Registro de Producto [Libreria]. Esta fue adaptada a Nuestra Pagina de Registro de Productos
++ Nuevos Productos Agregados
 
 Cambios Especificos:
 
-+ Ahora se puede navegar entre las 3 Interfaces por medios de Links con redireccionamiento.
-+ Responsive Desing en Todos los Logins - Bugs Arreglados
++ CSS GRID es Usando en la Interface Registro de Productos Como Tal
++ Multiples Bugs de Estilado Solucionados
 
 ---------------------------------------------------------------------
 
@@ -19,4 +22,4 @@ Cambios Escritos Por:
 
 Kleiver Chacón y Engerberth Reyes.
 
-Sistema de Factuación. Versión 0.3 ©
+Sistema de Factuación. Versión 0.4 ©
