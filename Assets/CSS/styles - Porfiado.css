@@ -37,7 +37,7 @@ body {
 
 .cabezera {
   display: flex;
-  background: #000000;
+  background: #000000bf;
   justify-content: space-around;
   align-items: center;
   width: 100%;
@@ -54,6 +54,7 @@ body {
   font-size: 30px;
   width: 70%;
   color: #ffffff;
+  background: none;
 }
 
 .titulo {
@@ -97,26 +98,26 @@ h3 {
     font-size: 40px;
   text-align: center;
   margin: 10px 0;
-  background-color: #000000;
+  background-color: #000000bf;
     color: #fe1;
 }
 
 .titulo-descripcion {
-  background-color: #000000;
+  background-color: #000000bf;
     color: #fe1;
     margin: 16px auto;
         width: 62%;
 }
 
 h1, h2 {
-background-color: #000000;
+background-color: #000000bf;
     color: #fe1;
     margin: 16px auto;
     width: 200px;
 }
 
 .container-album > p {
-  background-color: #000000;
+  background-color: #000000bf;
   color: #fe1;
   font-size: 20px;
   margin: 10px 0 5px 0;
@@ -147,7 +148,7 @@ background-color: #000000;
     transform: translate(-50%, -50%);
     padding: 4px;
     width: 90px;
-    background-color: #000000;
+    background: #000000bf;
     color: #fe1;
 }
 
@@ -178,7 +179,7 @@ background-color: #000000;
 
 .container-segundario > p {
 font-size: 25px;
-    background-color: #000000;
+    background-color: #000000bf;
     color: #fe1;
     padding: 10px;
     line-height: 1.2;
@@ -220,7 +221,7 @@ font-size: 25px;
   bottom: 0;
   width: 100%;
   height: 73px;
-  background: #000000;
+  background: #000000bf;
 }
 
 .texto-footer {
