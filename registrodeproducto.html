@@ -109,9 +109,13 @@
     </section>
     <section class="container-principal">
       <article class="producto-container">
-        <input type="text" class="container-posterior--input" placeholder="Buscar Productos" />
+        <input id="buscador" type="text" class="container-posterior--input" placeholder="Buscar Productos..." />
+        <!-- <input list="autocompletado" type="text" class="container-posterior--input" placeholder="Buscar Productos..." /> -->
+        <!-- <datalist id="autocompletado">
+          <option value="Lista"></option>
+        </datalist> -->
         <article class="marco-producto">
-          <a class="link_producto" href="./registrodeproducto.html">
+          <a class="link_producto producto" href="./registrodeproducto.html">
             <section class="grid-cuadrado__producto">
               <img
                 class="img-producto"
@@ -124,13 +128,12 @@
                 [Album Musical]
               </h4>
               <p>
-                <p>Descripcion Sumaria:</p>
                 <p>Disco CD [Original]</p>
               </p>
               <p>Precio: 1$</p>
             </section>
           </a>
-                    <a class="link_producto" href="./registrodeproducto.html">
+            <a class="link_producto producto" href="./registrodeproducto.html">
             <section class="grid-cuadrado__producto">
               <img
                 class="img-producto"
@@ -140,13 +143,12 @@
                 <h4>Producto: Vida</h4>
                 <h4>[Album Musica]</h4>
               <p>
-                <p>Descripcion Sumaria:</p>
                 <p>Disco CD [Original]</p>
               </p>
               <p>Precio: 1$</p>
             </section>
           </a>
-          <a class="link_producto" href="Descripciones/Porfiado.html">
+          <a class="link_producto producto" href="Descripciones/Porfiado.html">
             <section class="grid-cuadrado__producto">
               <img
                 class="img-producto"
@@ -156,11 +158,11 @@
                 <h4>Producto: Porfiado</h4>                
                 <h4>[Album Musical]</h4>
               </h4>
-              <p>Descripcion Sumaria:</p> <p>Disco Vinilo [Original]</p>
+              <p>Disco Vinilo [Original]</p>
               <p>Precio: 40$</p>
             </section>
           </a>
-          <a class="link_producto" href="./registrodeproducto.html">
+          <a class="link_producto producto" href="./registrodeproducto.html">
             <section class="grid-cuadrado__producto">
               <img
                 class="img-producto"
@@ -171,14 +173,10 @@
                 <h4>SX Vintage ST</h4>
                 <h4>57 Vintage</h4>
               </h4>
-              <p>
-                Descripcion Sumaria:</p>
-                <p>Guitarra Electrica de <br/> Alta Calidad
-              </p>
               <p>Precio: 250$</p>
             </section>
           </a>
-          <a class="link_producto" href="./Descripciones/Bateria.html">
+          <a class="link_producto producto" href="./Descripciones/Bateria.html">
             <section class="grid-cuadrado__producto">
               <img
                 class="img-producto"
@@ -188,14 +186,10 @@
                 Producto:
                 Bateria
               </h4>
-              <p>
-                Descripcion Sumaria:</p>
-                <p>Perfecta Para Fanaticos
-              </p>
               <p>Precio: 473$</p>
             </section>
           </a>
-          <a class="link_producto" href="./Descripciones/Piano.html">
+          <a class="link_producto producto" href="./Descripciones/Piano.html">
             <section class="grid-cuadrado__producto">
               <img
                 class="img-producto"
@@ -205,14 +199,10 @@
                 Producto:
                 Piano
               </h4>
-              <p>
-                Descripcion Sumaria:</p>
-                <p>Piano Profesional
-              </p>
               <p>Precio: 760$</p>
             </section>
           </a>
-          <a class="link_producto" href="Descripciones/Microfono.html">
+          <a class="link_producto producto" href="Descripciones/Microfono.html">
             <section class="grid-cuadrado__producto">
               <img
                 class="img-producto"
@@ -222,12 +212,10 @@
                 Producto:
                 Microfono
               </h4>
-              <p>Descripcion Sumaria:</p>
-                <p>Microfono de Calidad</p>
               <p>Precio: 100$</p>
             </section>
           </a>
-          <a class="link_producto" href="./Descripciones/Trompeta.html">
+          <a class="link_producto producto" href="./Descripciones/Trompeta.html">
             <section class="grid-cuadrado__producto">
               <img
                 class="img-producto"
@@ -241,7 +229,7 @@
               <p>Precio: 820$</p>
             </section>
           </a>
-          <a class="link_producto" href="./registrodeproducto.html">
+          <a class="link_producto producto" href="./registrodeproducto.html">
             <section class="grid-cuadrado__producto--agregar">
               <img class="img-producto" src="Assets/IMG/Banner/Patron.png" />
               <p>Agregar Producto</p>
@@ -253,10 +241,10 @@
         <table>
           <thead>
             <tr>
-              <th>Nro de Producto</th>
-              <th>Nombre del Producto:</th>
+              <th>Codigo de Producto</th>
+              <th>Nombre del Producto</th>
               <th>Fecha Registrada</th>
-              <th>Precio:</th>
+              <th>Precio</th>
               <th>Eliminar</th>
             </tr>
           </thead>
