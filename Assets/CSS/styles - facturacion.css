@@ -1,0 +1,136 @@
+@font-face {
+  font-family: ProximaNovaFont;
+  src: url(../Fonts/ProximaNovaFont.otf) format("opentype");
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+  padding: 0;
+  word-break: break-all;
+}
+
+body {
+  font-family: ProximaNovaFont, sans-serif, arial;
+  background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  display: grid;
+}
+
+.container-principal {
+    width: 99%;
+    display: flex;
+    flex-direction: column;
+    background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
+    background-size: cover;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: auto;
+    border: 1px solid #ffffff;
+}
+
+.tabla-container {
+  margin: 10px 0 10px 0;
+  text-align: center;
+}
+
+table,
+td,
+tr,
+th {
+    border: 2px solid white;
+    background: black;
+    border-collapse: collapse;
+    padding: 10px 10px;
+    text-align: center;
+    word-break: break-all;
+    width: 1200px;
+    color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 18px;
+}
+
+::-webkit-scrollbar-track {
+  border: 2px solid blue;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5) inset;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  border: 2px dashed white;
+  background: linear-gradient(45deg, #0f1785, #1e4aaa);
+}
+
+p,
+h1 {
+  color: white;
+  text-align: center;
+  margin-bottom: 10px;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.titulos {
+width: 95%;
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1, .titulo {
+      margin-top: 10px;
+    font-size: 35px;
+    text-decoration: underline;
+}
+
+.titulo {
+  font-size: 25px;
+}
+
+.boton-factura {
+  background: #eee;
+  font-weight: bold;
+  color: #444;
+  font-size: 1rem;
+  padding: 1rem 4rem;
+  border: 2px solid #eee;
+  border-radius: .5rem;
+  cursor: pointer;
+  transition: all 1s ease;
+  box-shadow: .5rem .5rem 1rem #ccc, -.5em -.5rem 1rem #fff;
+  margin: 20px 0;
+}
+    
+.boton-factura:hover {
+  box-shadow: .5em .5rem 1rem #fff, -.5em -.5rem 1rem #ccc;
+}
+
+.boton-factura:active {
+  transform: scale(0.9);
+  box-shadow: inset .2rem .2rem 1rem #fff, inset -.2rem -.2rem 1rem #ccc;
+}
+
+@media screen and (max-width: 1260px) {
+  .container-principal {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .tabla-container {
+    margin: 0 0 10px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+}
