@@ -219,11 +219,19 @@ th {
   border: 2px solid white;
   background: black;
   border-collapse: collapse;
-  padding: 10px 4px;
+  padding: 10px 4.5px;;
   text-align: center;
   word-break: break-all;
   max-width: 555px;
   color: white;
+}
+
+.celda-especial {
+    background: #ff0000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
 }
 
 .marco-producto {
@@ -382,5 +390,5 @@ h4 {
     justify-content: center;
     align-items: center;
 }
-  }
+
 }
