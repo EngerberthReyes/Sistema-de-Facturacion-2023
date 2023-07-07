@@ -209,6 +209,7 @@ body {
 
 .tabla-container {
   grid-area: tabla;
+  text-align: center;
   margin: 10px 0 10px 0;
 }
 
@@ -393,6 +394,29 @@ h4 {
 
 .grid-cuadrado__producto:hover::after, .grid-cuadrado__producto--agregar:hover::after {
   opacity: 1;
+}
+
+.boton-factura {
+  background: #eee;
+  font-weight: bold;
+  color: #444;
+  font-size: 1rem;
+  padding: 1rem 4rem;
+  border: 2px solid #eee;
+  border-radius: .5rem;
+  cursor: pointer;
+  transition: all 1s ease;
+  box-shadow: .5rem .5rem 1rem #ccc, -.5em -.5rem 1rem #fff;
+  margin-top: 20px;
+}
+    
+.boton-factura:hover {
+  box-shadow: .5em .5rem 1rem #fff, -.5em -.5rem 1rem #ccc;
+}
+
+.boton-factura:active {
+  transform: scale(0.9);
+  box-shadow: inset .2rem .2rem 1rem #fff, inset -.2rem -.2rem 1rem #ccc;
 }
 
 @media screen and (max-width: 1260px) {
