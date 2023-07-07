@@ -98,40 +98,49 @@
                 <span class="dropdown__span">Cerrar Sesion</span>
               </a>
             </li>
-            <span class="dropdown__span">
-              <img
-                class="imagen-iujo__menu"
-                src="Assets/IMG/Logo/IUJO.png"
-                alt="Imagen Iujo"
-            /></span>
           </ul>
         </section>
       </nav>
     </header>
-    <section class="container-posterior">
+    <section class="container-posterior--fecha">
       <h2 class="titulo-posterior">
-        Puedes Comprar y Se Registraran automaticamente Sus Productos Aquí
+        Fecha Actual:
       </h2>
     </section>
     <section class="container-principal">
       <article class="producto-container">
+        <input type="text" class="container-posterior--input" placeholder="Buscar Productos" />
         <article class="marco-producto">
           <a class="link_producto" href="./registrodeproducto.html">
             <section class="grid-cuadrado__producto">
               <img
                 class="img-producto"
-                src="Assets/IMG/Productos-Img/SX Vintage ST 57 Vintage.png"
+                src="Assets/IMG/Productos-Img/Muerte.jpg"
               />
               <h4>
-                Producto:
-                SX Vintage ST
-                57 Vintage
+                Producto: Muerte <br> [Album Musical]
               </h4>
               <p>
-                Descripcion Sumaria:</p>
-                <p>Guitarra Electrica de <br/> Alta Calidad
+                <p>Descripcion Sumaria:</p>
+                <p>Disco CD [Original]</p>
               </p>
-              <p>Precio: 250$</p>
+              <p>Precio: 1$</p>
+            </section>
+          </a>
+                    <a class="link_producto" href="./registrodeproducto.html">
+            <section class="grid-cuadrado__producto">
+              <img
+                class="img-producto"
+                src="Assets/IMG/Productos-Img/Vida.jpg"
+              />
+              <h4>
+                <h4>Producto: Vida</h4>
+                <h4>[Album Musica]</h4>
+              <p>
+                <p>Descripcion Sumaria:</p>
+                <p>Disco CD [Original]</p>
+              </p>
+              <p>Precio: 1$</p>
             </section>
           </a>
           <a class="link_producto" href="Descripciones/Porfiado.html">
@@ -141,14 +150,32 @@
                 src="Assets/IMG/Productos-Img/Porfiado.jpg"
               />
               <h4>
-                Producto: Porfiado <br>
-                [Album Musical]
+                <h4>Producto: Porfiado</h4>                
+                <h4>[Album Musical]</h4>
               </h4>
               <p>Descripcion Sumaria:</p> <p>Disco Vinilo [Original]</p>
               <p>Precio: 40$</p>
             </section>
           </a>
           <a class="link_producto" href="./registrodeproducto.html">
+            <section class="grid-cuadrado__producto">
+              <img
+                class="img-producto"
+                src="Assets/IMG/Productos-Img/SX Vintage ST 57 Vintage.png"
+              />
+              <h4>
+                Producto:
+                <h4>SX Vintage ST</h4>
+                <h4>57 Vintage</h4>
+              </h4>
+              <p>
+                Descripcion Sumaria:</p>
+                <p>Guitarra Electrica de <br/> Alta Calidad
+              </p>
+              <p>Precio: 250$</p>
+            </section>
+          </a>
+          <a class="link_producto" href="./Descripciones/Bateria.html">
             <section class="grid-cuadrado__producto">
               <img
                 class="img-producto"
@@ -160,12 +187,12 @@
               </h4>
               <p>
                 Descripcion Sumaria:</p>
-                <p>Perfecta Para <br /> Afininados
+                <p>Perfecta Para Fanaticos
               </p>
               <p>Precio: 473$</p>
             </section>
           </a>
-          <a class="link_producto" href="./registrodeproducto.html">
+          <a class="link_producto" href="./Descripciones/Piano.html">
             <section class="grid-cuadrado__producto">
               <img
                 class="img-producto"
@@ -182,7 +209,7 @@
               <p>Precio: 760$</p>
             </section>
           </a>
-          <a class="link_producto" href="./registrodeproducto.html">
+          <a class="link_producto" href="Descripciones/Microfono.html">
             <section class="grid-cuadrado__producto">
               <img
                 class="img-producto"
@@ -197,7 +224,7 @@
               <p>Precio: 100$</p>
             </section>
           </a>
-          <a class="link_producto" href="./registrodeproducto.html">
+          <a class="link_producto" href="./Descripciones/Trompeta.html">
             <section class="grid-cuadrado__producto">
               <img
                 class="img-producto"
@@ -209,37 +236,6 @@
               <p>Descripcion Sumaria:</p>
                 <p>Trompeta de Oro</p>
               <p>Precio: 820$</p>
-            </section>
-          </a>
-          <a class="link_producto" href="./registrodeproducto.html">
-            <section class="grid-cuadrado__producto">
-              <img
-                class="img-producto"
-                src="Assets/IMG/Productos-Img/Muerte.jpg"
-              />
-              <h4>
-                Producto: Muerte <br> [Album Musical]
-              </h4>
-              <p>
-                Descripcion Sumaria: <br>
-                Disco CD [Original]
-              </p>
-              <p>Precio: 1$</p>
-            </section>
-          </a>
-                    <a class="link_producto" href="./registrodeproducto.html">
-            <section class="grid-cuadrado__producto">
-              <img
-                class="img-producto"
-                src="Assets/IMG/Productos-Img/Vida.jpg"
-              />
-              <h4>
-                Producto: Vida <br /> [Album Musica]
-              <p>
-                Descripcion Sumaria: <br />
-                Disco CD [Original]
-              </p>
-              <p>Precio: 1$</p>
             </section>
           </a>
           <a href="./registrodeproducto.html">
@@ -258,6 +254,7 @@
               <th>Nombre del Producto:</th>
               <th>Fecha Registrada</th>
               <th>Precio:</th>
+              <th>Eliminar</th>
             </tr>
           </thead>
           <tbody>
@@ -266,66 +263,77 @@
               <td>Agregado</td>
               <td>Agregado</td>
               <td>1.000$</td>
+              <td>xd</td>
             </tr>
             <tr>
               <td>1</td>
               <td>Agregado</td>
               <td>Agregado</td>
               <td>1.000$</td>
+              <td></td>
             </tr>
             <tr>
               <td>1</td>
               <td>Agregado</td>
               <td>Agregado</td>
               <td>1.000$</td>
+              <td></td>
             </tr>
             <tr>
               <td>1</td>
               <td>Agregado</td>
               <td>Agregado</td>
               <td>1.000$</td>
+              <td></td>
             </tr>
             <tr>
               <td>1</td>
               <td>Agregado</td>
               <td>Agregado</td>
               <td>1.000$</td>
+              <td></td>
             </tr>
             <tr>
               <td>1</td>
               <td>Agregado</td>
               <td>Agregado</td>
               <td>1.000$</td>
+              <td></td>
             </tr>
             <tr>
               <td>1</td>
               <td>Agregado</td>
               <td>Agregado</td>
               <td>1.000$</td>
+              <td></td>
             </tr>
             <tr>
               <td>1</td>
               <td>Agregado</td>
               <td>Agregado</td>
               <td>1.000$</td>
+              <td></td>
             </tr>
             <tr>
               <td>1</td>
               <td>Agregado</td>
               <td>Agregado</td>
               <td>1.000$</td>
+              <td></td>
             </tr>
             <tr>
               <td>1</td>
               <td>Agregado</td>
               <td>Agregado</td>
               <td>1.000$</td>
+              <td></td>
             </tr>
             <tr>
               <td>1</td>
               <td>Agregado</td>
               <td>Agregado</td>
               <td>1.000$</td>
+              <td></td>
             </tr>
           </tbody>
         </table>

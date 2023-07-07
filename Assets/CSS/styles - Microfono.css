@@ -1,0 +1,358 @@
+/* Actualizacion Global - Version 0.3 */
+
+/* @font-face se utiliza para precargar fuentes descargadas y guardadas en una carpeta para mostrarlas en un HTML sin recurrir a etiqueta <link> */
+
+@font-face {
+  font-family: ProximaNovaFont;
+  src: url(../Fonts/ProximaNovaFont.otf) format("opentype");
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 18px;
+}
+
+::-webkit-scrollbar-track {
+  border: 2px solid blue;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5) inset;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  border: 2px dashed white;
+  background: linear-gradient(45deg, #0f1785, #1e4aaa);
+}
+
+/* Selector Universal Este Funcionara Para Asignar a Todos los Elementos Color de Fondo Cuando Seleccionales Algo de la Pagina */
+
+::selection {
+  background-color: blueviolet;
+  color: #fe1;
+}
+
+::placeholder {
+  color: #ffffff;
+}
+
+/* Etiqueta Body, llamada por su etiqueta originaria, servira para agregar varias propiedades al mismo */
+body {
+  word-break: break-all;
+  font-family: ProximaNovaFont, sans-serif, arial;
+  box-sizing: border-box;
+  margin: 0;
+  height: 100vh;
+  text-align: justify;
+  background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+
+.cabezera {
+  display: flex;
+  background: #000000bf;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  height: 15%;
+  border-bottom: 8px double #ffffff;
+}
+
+.imagen-iujo {
+  width: 16%;
+}
+
+.titulo-header,
+.titulo {
+  font-size: 30px;
+  width: 69%;
+  color: #ffffff;
+  background: none;
+}
+
+.titulo {
+  position: relative;
+  bottom: 21px;
+  width: 49%;
+  padding: 4px;
+  border-style: dashed solid;
+  border-color: #000000;
+  text-align: center;
+  margin-bottom: 10px;
+  background: #ffffff;
+  color: #090303;
+  border-style: dashed solid;
+  border-color: #000000;
+}
+
+.container-general {
+  display: flex;
+  position: relative;
+  background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
+  background-size: cover;
+  width: 100%;
+  height: 77vh;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  backdrop-filter: blur(2px);
+}
+
+h1,
+h2,
+h3 {
+  font-size: 40px;
+  text-align: center;
+  color: white;
+  margin: 10px 0;
+}
+
+.canciones {
+    font-size: 40px;
+  text-align: center;
+  margin: 10px 0;
+  background-color: #000000bf;
+    color: #fe1;
+}
+
+.titulo-descripcion {
+  background-color: #000000bf;
+    color: #fe1;
+    margin: 16px auto;
+        width: 74%;
+}
+
+h1, h2 {
+background-color: #000000bf;
+    color: #fe1;
+    margin: 16px auto;
+    width: 200px;
+}
+
+.container-album > p {
+  background-color: #000000bf;
+  color: #fe1;
+  font-size: 20px;
+  margin: 10px 0 5px 0;
+  text-transform: capitalize;
+}
+
+.container-album {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    align-content: center;
+    flex-wrap: wrap;
+    flex-direction: column;
+}
+
+.porfiado {
+  width: 350px;
+  height: 350px;
+  display: block;
+  position: relative;
+  margin: 0 auto;
+  border: 4px dashed black;
+}
+
+.boton {
+    width: 336px;
+    height: 50px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000000bf;
+    margin: 0 0 0 auto;
+    transition: width 0.3s ease;
+    cursor: pointer;
+}
+
+.boton:hover {
+  width: 350px;
+}
+
+.enlace-atras {
+  text-decoration: none;
+  color: #fc1;
+  font-size: 20px;
+  cursor: pointer;
+  transition: padding-left 0.2s ease;
+}
+
+.enlace-atras:hover {
+  padding-left: 10px;
+}
+
+.flecha {
+    transform: rotate(90deg);
+}
+
+.precio {
+    position: absolute;
+    top: 87%;
+    left: 83%;
+    transform: translate(-50%, -50%);
+    padding: 4px;
+    width: 96px;
+    background: #000000bf;
+    color: #fe1;
+}
+
+.container-texto__imagen {
+  position: relative;
+}
+
+.estilo-unico {
+  color: #10f110;
+}
+
+.container-principal {
+  width: 80%;
+  height: 100%;
+  padding: 10px;
+  overflow: auto;
+  background: #0000008a;
+  border: 2px solid white;
+  padding-bottom: 6%;
+  display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.container-segundario {
+  width: 100%;
+  height: 100%;
+      display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  padding: 10px;
+  border: 2px solid white;
+  background: #0000008a;
+}
+
+.container-segundario > p {
+font-size: 25px;
+    background-color: #000000bf;
+    color: #fe1;
+    padding: 10px;
+    line-height: 1.2;
+    text-align: justify;
+}
+
+.btn-enviar {
+  margin-top: 15px;
+  width: 500px;
+  height: 45px;
+  font-size: 20px;
+  outline: none;
+  border: 4px solid #ffffff;
+  background: #1b1ba3;
+  color: #ffffff;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+.enlace-regcliente {
+  text-decoration: none;
+  margin-top: 15px;
+  padding: 4px;
+  background: #ffffff;
+  color: #090303;
+  border-style: dashed solid;
+  border-color: #000000;
+  font-weight: bold;
+}
+
+.enlace-regcliente:visited {
+  color: #f00;
+}
+
+.footer {
+  display: grid;
+  position: fixed;
+  border-top: 4px dashed #ffffff;
+  bottom: 0;
+  width: 100%;
+  height: 73px;
+  background: #000000bf;
+}
+
+.texto-footer {
+  justify-self: center;
+  align-self: center;
+  text-align: center;
+  color: #ffffff;
+  font-size: 20px;
+}
+
+@media screen and (max-width: 800px) {
+  body {
+    text-align: center;
+  }
+
+  .cabezera {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .titulo {
+    width: 88%;
+  }
+
+  .container-general {
+    width: 100%;
+  }
+
+  .container-formulario {
+    width: 90%;
+    display: flex;
+    height: 70%;
+    flex-direction: row;
+  }
+
+  .container-inputs {
+    width: 92%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    right: 12px;
+  }
+
+  label[for="Nombre"] {
+    width: 38%;
+    text-align: center;
+  }
+
+  label[for="Cedula"] {
+    width: 48%;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .enlace-regcliente {
+    margin: 5px;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  .cabezera {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .imagen-iujo {
+    margin-top: 10px;
+    width: 38%;
+  }
+}

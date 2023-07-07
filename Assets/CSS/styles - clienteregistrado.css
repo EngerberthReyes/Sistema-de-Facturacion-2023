@@ -54,7 +54,6 @@ body {
 .titulo {
   position: relative;
   bottom: 21px;
-  width: 49%;
   padding: 4px;
   border-style: dashed solid;
   border-color: #000000;
@@ -112,6 +111,7 @@ input {
   color: #ffffff;
   margin-bottom: 10px;
   border-radius: 4px;
+  font-family: 'ProximaNovaFont';
 }
 
 label[for="Nombre"],
