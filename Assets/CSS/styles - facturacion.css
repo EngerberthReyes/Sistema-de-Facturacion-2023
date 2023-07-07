@@ -54,6 +54,15 @@ th {
     color: #ffffff;
 }
 
+.celda-sinbordes {
+  border: none;
+}
+
+.celda-sinbordes-total {
+      width: 19.%;
+      border: none;
+}
+
 ::-webkit-scrollbar {
   width: 18px;
 }

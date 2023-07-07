@@ -7,6 +7,10 @@ html {
   scroll-behavior: smooth;
 }
 
+::placeholder {
+  text-align: center;
+}
+
 * {
   margin: 0;
   box-sizing: border-box;
@@ -166,7 +170,7 @@ body {
   text-decoration: none;
 }
 .container-principal {
-  width: 99%;
+  width: 99.5%;
   height: auto;
   display: grid;
   overflow: auto;
@@ -223,8 +227,8 @@ th {
   padding: 10px 2.6px;
   text-align: center;
   word-break: break-all;
-  max-width: 555px;
-  color: white;
+  max-width: 600px;
+  color: #ffffff;
 }
 
 .celda-especial {
@@ -238,6 +242,15 @@ th {
 .celda-especial:hover {
     cursor: pointer;
     opacity: .8;
+}
+
+.celda-sinbordes {
+  border: none;
+}
+
+.celda-sinbordes-total {
+      width: 19.%;
+      border: none;
 }
 
 .marco-producto {
@@ -270,7 +283,7 @@ th {
 .container-posterior--fecha {
     height: 45px;
     background: rgb(0, 0, 0);
-    width: 99%;
+    width: 99.5%;
     border: 2px dashed #fff;
     display: flex;
     justify-content: space-evenly;
@@ -288,7 +301,7 @@ th {
 .container-posterior--input {
     height: 45px;
     background: rgb(0, 0, 0);
-    width: 99%;
+    width: 99.5%;
     border: 2px dashed #fff;
     display: flex;
     justify-content: space-evenly;
