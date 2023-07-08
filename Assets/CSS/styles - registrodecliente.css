@@ -61,7 +61,7 @@ body {
   color: #ffffff;
 }
 
-.container-general {
+.contenedor-general {
   display: flex;
   position: relative;
   background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
@@ -72,7 +72,7 @@ body {
   align-items: center;
 }
 
-.container-formulario {
+.contenedor-formulario {
   background: url(../IMG/Banner/Rosas.png);
   display: flex;
   position: absolute;
@@ -100,7 +100,7 @@ body {
   border-color: #ffffff;
 }
 
-.container-inputs {
+.contenedor-inputs {
   display: flex;
   flex-flow: column wrap;
 }
@@ -199,18 +199,18 @@ label[for="Cedula"] {
     width: 88%;
   }
 
-  .container-general {
+  .contenedor-general {
     width: 100%;
   }
 
-  .container-formulario {
+  .contenedor-formulario {
     width: 90%;
     display: flex;
     height: 75%;
     flex-direction: row;
   }
 
-  .container-inputs {
+  .contenedor-inputs {
     width: 92%;
     display: flex;
     align-items: center;

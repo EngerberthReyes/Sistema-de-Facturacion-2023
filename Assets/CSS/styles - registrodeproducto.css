@@ -51,7 +51,7 @@ body {
   --clip: inset(0 0 0 0);
 }
 
-.navegacion__container {
+.navegacion__contenedor {
   width: 90%;
   margin: 0 auto;
   height: 120px;
@@ -169,7 +169,7 @@ body {
   color: #b6babe;
   text-decoration: none;
 }
-.container-principal {
+.contenedor-principal {
   width: 99.5%;
   height: auto;
   display: grid;
@@ -200,18 +200,18 @@ body {
   display: inline-block;
 }
 
-.producto-container {
+.producto-contenedor {
   width: 100%;
   overflow: hidden;
   margin-top: 5px;
   grid-area: producto;
 }
 
-.container-imagen__producto {
+.contenedor-imagen__producto {
   text-align: center;
 }
 
-.tabla-container {
+.tabla-contenedor {
   grid-area: tabla;
   text-align: center;
   margin: 10px 0 10px 0;
@@ -280,7 +280,7 @@ th {
   background: linear-gradient(45deg, #0f1785, #1e4aaa);
 }
 
-.container-posterior--fecha {
+.contenedor-posterior--fecha {
     height: 45px;
     background: rgb(0, 0, 0);
     width: 99.5%;
@@ -298,7 +298,7 @@ th {
     text-align: center;
 }
 
-.container-posterior--input {
+.contenedor-posterior--input {
     height: 45px;
     background: rgb(0, 0, 0);
     width: 99.5%;
@@ -433,7 +433,7 @@ h4 {
 }
 
 @media screen and (max-width: 1260px) {
-  .container-principal {
+  .contenedor-principal {
     display: flex;
     flex-wrap: wrap;
   }
@@ -442,7 +442,7 @@ h4 {
     grid-template-columns: repeat(auto-fit, minmax(250px, 3fr));
   }
 
-  .tabla-container {
+  .tabla-contenedor {
     margin: 0 0 10px 0;
     display: flex;
     justify-content: center;

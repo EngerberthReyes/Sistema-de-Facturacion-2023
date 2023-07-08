@@ -62,7 +62,7 @@ body {
   color: #ffffff;
 }
 
-.container-general {
+.contenedor-general {
   display: flex;
   position: relative;
   background: url(../IMG/Banner/Facturacion.png) no-repeat center center fixed;
@@ -73,7 +73,7 @@ body {
   align-items: center;
 }
 
-.container-formulario {
+.contenedor-formulario {
   background: url(../IMG/Banner/RosasOpacas.png);
   display: flex;
   position: absolute;
@@ -101,7 +101,7 @@ body {
   border-color: #ffffff;
 }
 
-.container-inputs {
+.contenedor-inputs {
   display: flex;
   flex-flow: column wrap;
 }
@@ -149,7 +149,7 @@ label[for="Nombre"] {
   cursor: pointer;
 }
 
-.container-usuario {
+.contenedor-usuario {
   position: absolute;
   width: 230px;
   height: 60px;
@@ -203,18 +203,18 @@ label[for="Nombre"] {
     width: 88%;
   }
 
-  .container-general {
+  .contenedor-general {
     width: 100%;
   }
 
-  .container-formulario {
+  .contenedor-formulario {
     width: 90%;
     display: flex;
     height: 48%;
     flex-direction: row;
   }
 
-  .container-inputs {
+  .contenedor-inputs {
     width: 92%;
     display: flex;
     align-items: center;
@@ -251,7 +251,7 @@ label[for="Nombre"] {
     width: 52%;
   }
 
-  .container-usuario {
+  .contenedor-usuario {
     position: absolute;
     height: 6%;
     bottom: 81px;
