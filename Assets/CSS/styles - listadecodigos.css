@@ -23,16 +23,16 @@ body {
 }
 
 .contenedor-principal {
-    width: 99%;
-    display: flex;
-    flex-direction: column;
-    background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
-    background-size: cover;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    margin: auto;
-    border: 1px solid #ffffff;
+  width: 99%;
+  display: flex;
+  flex-direction: column;
+  background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
+  background-size: cover;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin: auto;
+  border: 1px solid #ffffff;
 }
 
 .tabla-contenedor {
@@ -44,14 +44,14 @@ table,
 td,
 tr,
 th {
-    border: 2px solid white;
-    background: black;
-    border-collapse: collapse;
-    padding: 10px 10px;
-    text-align: center;
-    word-break: break-all;
-    width: 1200px;
-    color: #ffffff;
+  border: 2px solid white;
+  background: black;
+  border-collapse: collapse;
+  padding: 10px 10px;
+  text-align: center;
+  word-break: break-all;
+  width: 1200px;
+  color: #ffffff;
 }
 
 .celda-sinbordes {
@@ -59,8 +59,8 @@ th {
 }
 
 .celda-sinbordes-total {
-      width: 19.%;
-      border: none;
+  width: 19%;
+  border: none;
 }
 
 ::-webkit-scrollbar {
@@ -88,17 +88,18 @@ h1 {
 }
 
 .titulos {
-width: 95%;
-    height: 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  width: 95%;
+  height: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-h1, .titulo {
-      margin-top: 10px;
-    font-size: 35px;
-    text-decoration: underline;
+h1,
+.titulo {
+  margin-top: 10px;
+  font-size: 35px;
+  text-decoration: underline;
 }
 
 .titulo {
@@ -112,20 +113,20 @@ h1, .titulo {
   font-size: 1rem;
   padding: 1rem 4rem;
   border: 2px solid #eee;
-  border-radius: .5rem;
+  border-radius: 0.5rem;
   cursor: pointer;
   transition: all 1s ease;
-  box-shadow: .5rem .5rem 1rem #ccc, -.5em -.5rem 1rem #fff;
+  box-shadow: 0.5rem 0.5rem 1rem #ccc, -0.5em -0.5rem 1rem #fff;
   margin: 20px 0;
 }
-    
+
 .boton-factura:hover {
-  box-shadow: .5em .5rem 1rem #fff, -.5em -.5rem 1rem #ccc;
+  box-shadow: 0.5em 0.5rem 1rem #fff, -0.5em -0.5rem 1rem #ccc;
 }
 
 .boton-factura:active {
   transform: scale(0.9);
-  box-shadow: inset .2rem .2rem 1rem #fff, inset -.2rem -.2rem 1rem #ccc;
+  box-shadow: inset 0.2rem 0.2rem 1rem #fff, inset -0.2rem -0.2rem 1rem #ccc;
 }
 
 @media screen and (max-width: 1260px) {
@@ -140,6 +141,5 @@ h1, .titulo {
     justify-content: center;
     align-items: center;
     flex-direction: column;
-}
-
+  }
 }

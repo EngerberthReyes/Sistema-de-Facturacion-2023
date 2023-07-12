@@ -7,8 +7,6 @@
   src: url(../Fonts/ProximaNovaFont.otf) format("opentype");
 }
 
-/* Selector Universal Este Funcionara Para Asignar a Todos los Elementos Color de Fondo Cuando Seleccionales Algo de la Pagina */
-
 ::selection {
   background-color: #000000;
   color: #fe1;
@@ -18,7 +16,6 @@
   color: #ffffff;
 }
 
-/* Etiqueta Body, llamada por su etiqueta originaria, servira para agregar varias propiedades al mismo */
 body {
   word-break: break-all;
   font-family: ProximaNovaFont, sans-serif, arial;
@@ -39,10 +36,6 @@ body {
   width: 100%;
   height: 15%;
   border-bottom: 8px double #ffffff;
-}
-
-.imagen-iujo {
-  width: 16%;
 }
 
 .titulo-header,
@@ -80,20 +73,29 @@ body {
   background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
   background-size: cover;
   display: flex;
-    position: absolute;
-    top: 44%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    align-items: center;
-    justify-content: center;
-    width: 97%;
-    padding: 13px;
-    margin: 0 0 25px 0;
-    height: 80%;
-    flex-flow: column wrap;
-    clip-path: polygon( 0 20px, 20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px) );
-    border-style: dashed solid;
-    border-color: #ffffff;
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
+  width: 97%;
+  padding: 13px;
+  margin: 0 0 25px 0;
+  height: 80%;
+  flex-flow: column wrap;
+  clip-path: polygon(
+    0 20px,
+    20px 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    20px 100%,
+    0 calc(100% - 20px)
+  );
+  border-style: dashed solid;
+  border-color: #ffffff;
 }
 
 .contenedor-inputs {
@@ -111,7 +113,7 @@ input {
   color: #ffffff;
   margin-bottom: 10px;
   border-radius: 4px;
-  font-family: 'ProximaNovaFont';
+  font-family: "ProximaNovaFont";
 }
 
 label[for="Nombre"],
@@ -178,7 +180,6 @@ label[for="Cedula"] {
 }
 
 @media screen and (max-width: 800px) {
-
   body {
     text-align: center;
   }
@@ -230,14 +231,8 @@ label[for="Cedula"] {
     width: 100%;
   }
 
-    .cabezera {
+  .cabezera {
     display: flex;
     flex-wrap: wrap;
   }
-
-  .imagen-iujo {
-    margin-top: 10px;
-    width: 38%;
-  }
-
 }

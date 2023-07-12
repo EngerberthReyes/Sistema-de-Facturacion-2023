@@ -8,7 +8,7 @@ Cambios of This Release 0.4:
 + Paginas de Descripciones Para Los Productos
 + Registro de Productos [Interface]
 + Agregado de la CDN de TailwindCSS a todos los HTML [Comentado]
-+ Nuevo Menú Solo con CSS3 (Sin Javascript) en la Parte Superior Derecha, esta se puede encontrar en la Interfaz de Registro de Producto [Libreria]. Esta fue adaptada a Nuestra Pagina de Registro de Productos
++ Nuevo Menú Solo con CSS3 (Sin Javascript) en la Parte Superior Derecha, esta se puede encontrar en la Interfaz de Registro de Producto ["Libreria"]. Esta fue adaptada a Nuestra Pagina de Registro de Productos
 + Nuevos Productos Agregados
 
 Cambios Especificos:
