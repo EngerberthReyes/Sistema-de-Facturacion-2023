@@ -201,8 +201,8 @@ body {
   grid-area: tabla;
   text-align: center;
   margin: 10px 0 10px 0;
-      overflow-y: scroll;
-    height: 37rem;
+  overflow-y: scroll;
+  height: 37rem;
 }
 
 table,
@@ -241,16 +241,16 @@ th {
 }
 
 .marco-producto {
-    display: grid;
-    gap: 3px;
-    justify-items: center;
-    align-items: center;
-    overflow-x: hidden;
-    height: 34rem;
-    margin-top: 10px;
-    word-break: break-all;
-    grid-template-columns: repeat(3, 215px);
-    margin-bottom: 10px;
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  align-items: center;
+  overflow-x: hidden;
+  height: 34rem;
+  margin-top: 10px;
+  word-break: break-all;
+  grid-template-columns: repeat(3, 215px);
+  margin-bottom: 10px;
 }
 
 ::-webkit-scrollbar {
@@ -268,7 +268,8 @@ th {
   background: linear-gradient(45deg, #0f1785, #1e4aaa);
 }
 
-.contenedor-posterior--fecha, .contenedor-posterior--datos {
+.contenedor-posterior--fecha,
+.contenedor-posterior--datos {
   height: 45px;
   background: rgb(0, 0, 0);
   width: 99.5%;

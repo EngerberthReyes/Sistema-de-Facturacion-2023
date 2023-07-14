@@ -39,8 +39,8 @@ body {
 .tabla-contenedor {
   margin: 10px 0 10px 0;
   text-align: center;
-        overflow-y: scroll;
-    height: 37rem;
+  overflow-y: scroll;
+  height: 37rem;
 }
 
 table,
@@ -121,7 +121,7 @@ h1,
   cursor: pointer;
   transition: all 1s ease;
   box-shadow: 0.5rem 0.5rem 1rem #ccc, -0.5em -0.5rem 1rem #fff;
-  margin: 5px 0 10px 0;;
+  margin: 5px 0 10px 0;
 }
 
 .boton-factura:hover {

@@ -20,7 +20,7 @@ body {
   background-size: cover;
   min-height: 100vh;
   display: grid;
-    overflow: hidden;
+  overflow: hidden;
 }
 
 .contenedor-principal {
@@ -39,8 +39,8 @@ body {
 .tabla-contenedor {
   margin: 10px 0 10px 0;
   text-align: center;
-        overflow-y: scroll;
-    height: 37rem;
+  overflow-y: scroll;
+  height: 37rem;
 }
 
 table,
@@ -110,10 +110,10 @@ h1,
 }
 
 .titulo-factura {
-    position: absolute;
-    top: 92%;
-    left: 2%;
-    font-size: 23px;
+  position: absolute;
+  top: 92%;
+  left: 2%;
+  font-size: 23px;
 }
 
 .boton-factura {

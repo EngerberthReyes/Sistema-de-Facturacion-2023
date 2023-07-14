@@ -1,20 +1,14 @@
 Registro Propios de Actualizaciones de Versiones
 
-Versión 0.4:
+Versión 0.5:
 
-Cambios of This Release 0.4:
+Cambios of This Release 0.5:
 
-+ Multiples Cambios en CSS3 y HTML Avanzado
-+ Paginas de Descripciones Para Los Productos
-+ Registro de Productos [Interface]
-+ Agregado de la CDN de TailwindCSS a todos los HTML [Comentado]
-+ Nuevo Menú Solo con CSS3 (Sin Javascript) en la Parte Superior Derecha, esta se puede encontrar en la Interfaz de Registro de Producto ["Libreria"]. Esta fue adaptada a Nuestra Pagina de Registro de Productos
-+ Nuevos Productos Agregados
+Cambios adicionales
 
 Cambios Especificos:
 
-+ CSS GRID es Usando en la Interface Registro de Productos Como Tal
-+ Multiples Bugs de Estilado Solucionados
+Se le agregaron Overflows en cada seccion de factuacion
 
 ---------------------------------------------------------------------
 
@@ -22,4 +16,4 @@ Cambios Escritos Por:
 
 Kleiver Chacón y Engerberth Reyes.
 
-Sistema de Factuación. Versión 0.4 ©
+Sistema de Factuación. Versión 0.5 ©

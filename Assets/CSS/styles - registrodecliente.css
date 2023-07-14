@@ -115,7 +115,7 @@ input {
   color: #ffffff;
   margin-bottom: 10px;
   border-radius: 4px;
-  font-family: 'ProximaNovaFont';
+  font-family: "ProximaNovaFont";
 }
 
 label[for="Nombre"],
