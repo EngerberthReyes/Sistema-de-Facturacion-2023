@@ -20,6 +20,7 @@ body {
   background-size: cover;
   min-height: 100vh;
   display: grid;
+  overflow: hidden;
 }
 
 .contenedor-principal {
@@ -38,6 +39,8 @@ body {
 .tabla-contenedor {
   margin: 10px 0 10px 0;
   text-align: center;
+        overflow-y: scroll;
+    height: 37rem;
 }
 
 table,
@@ -110,6 +113,7 @@ h1,
   background: #eee;
   font-weight: bold;
   color: #444;
+  text-decoration: none;
   font-size: 1rem;
   padding: 1rem 4rem;
   border: 2px solid #eee;
@@ -117,7 +121,7 @@ h1,
   cursor: pointer;
   transition: all 1s ease;
   box-shadow: 0.5rem 0.5rem 1rem #ccc, -0.5em -0.5rem 1rem #fff;
-  margin: 20px 0;
+  margin: 5px 0 10px 0;;
 }
 
 .boton-factura:hover {
