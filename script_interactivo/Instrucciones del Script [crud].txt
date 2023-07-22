@@ -14,4 +14,4 @@ todos estos se deberán comandos introducir por consola.
 
 Este script usa: node:process, fs  (fileSystem) y la librería inquirer (en su última versión actual).
 
-Al crear un archivo puedes añadir direcciones de donde lo quieras poner y hacer o no carpetas o simplemente dejarlo en la raíz con la opción default del objeto (tener el nuevo archivo al lado del archivo CRUD.mjs).
+Al crear un archivo puedes añadir direcciones de donde lo quieras poner y hacer o no carpetas o simplemente dejarlo en la raíz con la opción default del objeto (tener el nuevo archivo al lado del archivo crud.mjs).
