@@ -1,0 +1,16 @@
+{
+  "name": "script_interactivo",
+  "version": "1.0.0",
+  "description": "",
+  "type": "module",
+  "main": "crud.mjs",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Engerberth Reyes y Kleiver Chacón",
+  "license": "ISC",
+  "dependencies": {
+    "inquirer": "^9.2.8"
+  }
+}
