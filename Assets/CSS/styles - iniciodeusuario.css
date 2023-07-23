@@ -262,6 +262,11 @@ label[for="Nombre"] {
     right: 12px;
   }
 
+  label[for="Nombre"] {
+    width: 50%;
+    text-align: center;
+  }
+
   .enlace-regcliente {
     margin: 5px;
   }
