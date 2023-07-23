@@ -127,22 +127,25 @@ label[for="Nombre"] {
   font-weight: bold;
 }
 
-.btn-enviar {
-  margin-top: 15px;
-  width: 500px;
-  text-align: center;
-  text-decoration: none;
-  height: 40px;
-  font-size: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  outline: none;
-  border: 4px solid #ffffff;
-  background: #1b1ba3;
-  color: #ffffff;
-  border-radius: 25px;
+.boton-enviar {
+  background: #e5e1e1;
+  font-weight: bold;
+  color: #000;
+  font-size: 1rem;
+  padding: 1rem 4rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
   cursor: pointer;
+  transition: all 1s ease;
+  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
+  margin: 17px 0 10px 0;
+  width: 34%;
+}
+
+.boton-enviar:hover {
+  box-shadow: 0.5em 0.5rem 1rem #fff, -0.5em -0.5rem 1rem #ccc;
+  background: #000;
+  color: #fff;
 }
 
 .contenedor-usuario {
@@ -183,6 +186,7 @@ label[for="Nombre"] {
   text-align: center;
   color: #ffffff;
   font-size: 20px;
+  margin: 0 10px;
 }
 
 @media screen and (max-width: 1066px) {
@@ -237,9 +241,9 @@ label[for="Nombre"] {
     width: 100%;
   }
 
-  .cabezera {
-    display: flex;
-    flex-wrap: wrap;
+  .boton-enviar {
+    width: 85%;
+    margin-top: -0.8rem;
   }
 
   .contenedor-usuario {
