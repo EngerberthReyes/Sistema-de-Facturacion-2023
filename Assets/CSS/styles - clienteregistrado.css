@@ -218,7 +218,7 @@ label[for="Cedula"] {
   .cabezera {
     display: flex;
     flex-wrap: wrap;
-    height: 20%;
+    height: auto;
   }
 
   .titulo {
