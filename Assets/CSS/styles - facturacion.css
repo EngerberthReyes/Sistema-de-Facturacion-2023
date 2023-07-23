@@ -38,7 +38,6 @@ body {
 .navegacion {
   background: #000000;
   width: 100vw;
-
   --img1: scale(1);
   --img2: scale(0);
 }
@@ -46,11 +45,10 @@ body {
 .navegacion:has(.dropdown:target) {
   --img1: scale(0);
   --img2: scale(1);
-
   --clip: inset(0 0 0 0);
 }
 
-.navegacion__contenedor {
+.navegacion-contenedor {
   width: 90%;
   margin: 0 auto;
   height: 50px;
@@ -62,25 +60,24 @@ body {
   overflow: hidden;
 }
 
-.navegacion__titulo {
+.navegacion-titulo {
   color: #fff;
   grid-area: title;
   font-size: 30px;
 }
 
-.navegacion__menu {
+.navegacion-menu {
   grid-area: img;
   position: relative;
   z-index: 10;
-
   transform: var(--img1);
 }
 
-.navegacion__menu--segundo {
+.navegacion-menu-segundo {
   transform: var(--img2);
 }
 
-.navegacion__icono {
+.navegacion-icono {
   width: 30px;
   display: block;
 }
@@ -95,22 +92,19 @@ body {
   bottom: 0;
   padding: 1em;
   z-index: 5;
-
   display: grid;
   align-content: center;
   gap: 1rem;
-
   overflow-y: auto;
-
   clip-path: var(--clip, inset(0 0 100% 100%));
   transition: clip-path 0.5s;
 }
 
-.dropdown__lista {
+.dropdown-lista {
   list-style: none;
 }
 
-.dropdown__link {
+.dropdown-link {
   color: rgb(184, 187, 191);
   padding: 1em 0.7em;
   text-decoration: none;
@@ -124,13 +118,13 @@ body {
   border-radius: 6px;
 }
 
-.dropdown__lista:has(:checked) {
-  --rows: 1fr;
-  --rotate: rotate(180deg);
-  --bg: #28303b;
+.dropdown-lista:has(:checked) {
+  -rows: 1fr;
+  -rotate: rotate(180deg);
+  -bg: #28303b;
 }
 
-.dropdown__check {
+.dropdown-check {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -138,29 +132,29 @@ body {
   cursor: pointer;
 }
 
-.dropdown__flecha {
+.dropdown-flecha {
   margin-left: auto;
   transform: var(--rotate, 0);
   transition: 0.2s transform;
 }
 
-.dropdown__contenido {
+.dropdown-contenido {
   display: grid;
   grid-template-rows: var(--rows, 0fr);
   transition: 0.3s grid-template-rows;
 }
 
-.dropdown__subIndice {
+.dropdown-subIndice {
   overflow: hidden;
 }
 
-.dropdown__li {
+.dropdown-li {
   width: 85%;
   list-style: none;
   margin-left: auto;
 }
 
-.dropdown__a {
+.dropdown-a {
   padding: 1em 0;
   display: block;
   color: #b6babe;
@@ -193,7 +187,7 @@ body {
   grid-area: producto;
 }
 
-.contenedor-imagen__producto {
+.contenedor-imagen-producto {
   text-align: center;
 }
 
@@ -268,8 +262,8 @@ th {
   background: linear-gradient(45deg, #0f1785, #1e4aaa);
 }
 
-.contenedor-posterior--fecha,
-.contenedor-posterior--datos {
+.contenedor-posterior-fecha,
+.contenedor-posterior-datos {
   padding: 0.9rem 1rem;
   border-radius: 0.5rem;
   transition: all 1s ease;
@@ -291,7 +285,7 @@ th {
   font-weight: 600;
 }
 
-.contenedor-posterior--input {
+.contenedor-posterior-input {
   padding: 0.9rem 1rem;
   border-radius: 0.5rem;
   transition: all 1s ease;
@@ -315,8 +309,8 @@ th {
   text-align: left;
 }
 
-.grid-cuadrado__producto,
-.grid-cuadrado__producto--agregar {
+.grid-cuadrado-producto,
+.grid-cuadrado-producto-agregar {
   border: 4px solid #c60e16;
   background: rgb(0 0 0 / 50%);
   border-radius: 10px;
@@ -337,8 +331,8 @@ th {
   border-radius: 20px;
 }
 
-.grid-cuadrado__producto:hover,
-.grid-cuadrado__producto--agregar:hover {
+.grid-cuadrado-producto:hover,
+.grid-cuadrado-producto-agregar:hover {
   transform: scale(0.9);
   cursor: pointer;
 }
@@ -347,7 +341,7 @@ th {
   color: white;
 }
 
-.link_producto {
+.link-producto {
   text-decoration: none;
 }
 
@@ -360,7 +354,7 @@ h4 {
   font-size: 20px;
 }
 
-.grid-cuadrado__producto:hover::after {
+.grid-cuadrado-producto:hover::after {
   content: "Agregar Este Producto";
   color: #ffffff;
   background: #000000bf;
@@ -382,7 +376,7 @@ h4 {
   transition: opacity 0.3s ease;
 }
 
-.grid-cuadrado__producto--agregar:hover::after {
+.grid-cuadrado-producto-agregar:hover::after {
   content: "Crear un Nuevo Producto";
   color: #ffffff;
   height: 24rem;
@@ -404,8 +398,8 @@ h4 {
   transition: opacity 0.3s ease;
 }
 
-.grid-cuadrado__producto:hover::after,
-.grid-cuadrado__producto--agregar:hover::after {
+.grid-cuadrado-producto:hover::after,
+.grid-cuadrado-producto-agregar:hover::after {
   opacity: 1;
 }
 

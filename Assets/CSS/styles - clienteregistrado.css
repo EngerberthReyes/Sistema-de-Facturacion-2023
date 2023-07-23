@@ -26,6 +26,7 @@ body {
   background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
   background-size: cover;
   min-height: 100vh;
+  overflow: hidden;
 }
 
 .cabezera {
@@ -145,6 +146,11 @@ label[for="Cedula"] {
   font-weight: bold;
 }
 
+.contenedor-boton-formulario {
+  width: 100%;
+  text-align: center;
+}
+
 .boton-enviar {
   background: #e5e1e1;
   font-weight: bold;
@@ -153,11 +159,11 @@ label[for="Cedula"] {
   padding: 1rem 4rem;
   border: 2px solid #eee;
   border-radius: 0.5rem;
-  width: 34%;
   cursor: pointer;
   transition: all 1s ease;
   box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
   margin: 17px 0 10px 0;
+  width: 70%;
 }
 
 .boton-enviar:hover {
@@ -256,6 +262,5 @@ label[for="Cedula"] {
 
   .boton-enviar {
     width: 73%;
-    margin-top: -0.8rem;
   }
 }

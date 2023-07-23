@@ -28,16 +28,21 @@ body {
   background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
   background-size: cover;
   min-height: 100vh;
+  overflow: hidden;
 }
 
 .cabezera {
   display: flex;
   background: #000000;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
   width: 100%;
   height: 15%;
   border-bottom: 8px double #ffffff;
+}
+
+.contenedor-titulo {
+  margin-left: 3rem;
 }
 
 .titulo-header,
@@ -146,6 +151,11 @@ label[for="Nombre"] {
   font-weight: bold;
 }
 
+.contenedor-boton-formulario {
+  width: 100%;
+  text-align: center;
+}
+
 .boton-enviar {
   background: #e5e1e1;
   font-weight: bold;
@@ -158,7 +168,7 @@ label[for="Nombre"] {
   transition: all 1s ease;
   box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
   margin: 17px 0 10px 0;
-  width: 34%;
+  width: 70%;
 }
 
 .boton-enviar:hover {
@@ -168,30 +178,29 @@ label[for="Nombre"] {
 }
 
 .contenedor-usuario {
-    font-weight: bold;
-    font-size: 1.1rem;
-    border: 2px solid #eee;
-    border-radius: 0.5rem;
-    transition: all 1s ease;
-    box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
-    margin: 17px 0 10px 0;
-    text-align: center;
-    margin-bottom: 10px;
-    color: #ffffff;
-    position: absolute;
-    width: 230px;
-    height: 60px;
-    bottom: 15%;
-    padding: 0 1%;
-    right: 2%;
-    background: #000000;
-    border-style: dashed solid;
-    border-color: #ffffff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
+  font-weight: bold;
+  font-size: 1.1rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 1s ease;
+  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
+  margin: 17px 0 10px 0;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #ffffff;
+  position: absolute;
+  width: 230px;
+  height: 60px;
+  bottom: 15%;
+  padding: 0 1%;
+  right: 2%;
+  background: #000000;
+  border-style: dashed solid;
+  border-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .texto-usuario {
@@ -227,6 +236,7 @@ label[for="Nombre"] {
   .cabezera {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
   }
 
   .titulo {
@@ -252,17 +262,6 @@ label[for="Nombre"] {
     right: 12px;
   }
 
-  label[for="Nombre"] {
-    width: 50%;
-    text-align: center;
-  }
-
-  label[for="Contraseña"] {
-    width: 44%;
-    margin-top: 10px;
-    text-align: center;
-  }
-
   .enlace-regcliente {
     margin: 5px;
   }
@@ -273,7 +272,6 @@ label[for="Nombre"] {
 
   .boton-enviar {
     width: 85%;
-    margin-top: -0.8rem;
   }
 
   .contenedor-usuario {
