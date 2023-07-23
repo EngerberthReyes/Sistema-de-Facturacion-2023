@@ -13,7 +13,7 @@
 }
 
 ::placeholder {
-  color: #ffffff;
+  color: #000000;
 }
 
 /* Etiqueta Body, llamada por su etiqueta originaria, servira para agregar varias propiedades al mismo */
@@ -47,6 +47,14 @@ body {
 }
 
 .titulo {
+  width: 100%;
+  font-weight: bold;
+  font-size: 2rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 1s ease;
+  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
+  margin: 17px 0 10px 0;
   position: relative;
   bottom: 21px;
   padding: 4px;
@@ -104,26 +112,37 @@ body {
 
 input {
   width: 600px;
+  background: #e5e1e1;
+  font-weight: bold;
+  color: #000;
+  font-size: 1rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 1s ease;
+  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
+  margin: 17px 0 10px 0;
   outline: none;
-  background: #24202b;
-  border: 2px solid #ffffff;
-  height: 20px;
-  padding: 10px;
-  color: #ffffff;
-  margin-bottom: 10px;
-  border-radius: 4px;
   font-family: "ProximaNovaFont";
 }
 
 label[for="Nombre"] {
   width: 24.6%;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 1s ease;
+  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
+  margin: 13px 0 0px 0;
+  position: relative;
+  bottom: 21px;
+  text-align: center;
   font-size: 17px;
   padding: 4px;
-  margin-bottom: 10px;
-  background: #090303;
-  color: #ffffff;
+  margin-bottom: -9px;
   border-style: dashed solid;
   border-color: #ffffff;
+  background: #090303;
+  color: #ffffff;
   font-weight: bold;
 }
 

@@ -270,6 +270,14 @@ th {
 
 .contenedor-posterior--fecha,
 .contenedor-posterior--datos {
+  padding: 0.9rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 1s ease;
+  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
+  font-family: "ProximaNovaFont";
+  top: 4px;
+  margin: auto;
+  padding-left: 10px;
   height: 45px;
   background: rgb(0, 0, 0);
   width: 99.5%;
@@ -281,10 +289,13 @@ th {
   font-size: 20px;
   margin-top: 10px;
   font-weight: 600;
-  text-align: center;
 }
 
 .contenedor-posterior--input {
+  padding: 0.9rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 1s ease;
+  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
   height: 45px;
   background: rgb(0, 0, 0);
   width: 99.5%;
@@ -399,27 +410,29 @@ h4 {
 }
 
 .boton-factura {
-  background: #eee;
+  background: #e5e1e1;
   font-weight: bold;
-  color: #444;
+  color: #000;
   font-size: 1rem;
   padding: 1rem 4rem;
   border: 2px solid #eee;
   border-radius: 0.5rem;
+  width: 34%;
   cursor: pointer;
   transition: all 1s ease;
-  box-shadow: 0.5rem 0.5rem 1rem #ccc, -0.5em -0.5rem 1rem #fff;
-  margin-top: 20px;
-  margin-bottom: 16px;
+  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
+  margin: 17px 0 10px 0;
 }
 
 .boton-factura:hover {
   box-shadow: 0.5em 0.5rem 1rem #fff, -0.5em -0.5rem 1rem #ccc;
+  background: #000;
+  color: #fff;
 }
 
 .boton-factura:active {
   transform: scale(0.9);
-  box-shadow: inset 0.2rem 0.2rem 1rem #fff, inset -0.2rem -0.2rem 1rem #ccc;
+  box-shadow: 0.2rem 0.2rem 1rem #fff, inset -0.2rem -0.2rem 1rem #ccc;
 }
 
 @media screen and (max-width: 1260px) {
