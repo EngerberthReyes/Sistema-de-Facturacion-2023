@@ -132,7 +132,7 @@ input {
 }
 
 label[for="Nombre"] {
-  width: 24.6%;
+  width: 12rem;
   border: 2px solid #eee;
   border-radius: 0.5rem;
   transition: all 1s ease;
@@ -177,32 +177,6 @@ label[for="Nombre"] {
   color: #fff;
 }
 
-.contenedor-usuario {
-  font-weight: bold;
-  font-size: 1.1rem;
-  border: 2px solid #eee;
-  border-radius: 0.5rem;
-  transition: all 1s ease;
-  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
-  margin: 17px 0 10px 0;
-  text-align: center;
-  margin-bottom: 10px;
-  color: #ffffff;
-  position: absolute;
-  width: 230px;
-  height: 60px;
-  bottom: 15%;
-  padding: 0 1%;
-  right: 2%;
-  background: #000000;
-  border-style: dashed solid;
-  border-color: #ffffff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
 .texto-usuario {
   text-align: left;
   font-size: 18px;
@@ -243,6 +217,10 @@ label[for="Nombre"] {
     width: 88%;
   }
 
+  .contenedor-titulo {
+    margin: 0;
+  }
+
   .contenedor-general {
     width: 100%;
   }
@@ -277,12 +255,5 @@ label[for="Nombre"] {
 
   .boton-enviar {
     width: 85%;
-  }
-
-  .contenedor-usuario {
-    position: absolute;
-    height: 6%;
-    bottom: 81px;
-    right: 7px;
   }
 }

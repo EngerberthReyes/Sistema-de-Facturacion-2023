@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Facturación - Sistema de Facturación</title>
     <link rel="shorcut icon" href="Assets/IMG/Home/icon.png" />
-    <link rel="stylesheet" href="Assets/CSS/styles - facturacion.css" />
+    <link rel="stylesheet" href="Assets/CSS/styles-facturacion.css" />
     <!-- <script src="https://cdn.tailwindcss.com"></script> -->
   </head>
   <body>
@@ -163,6 +163,7 @@
         </article>
       </article>
       <article class="tabla-contenedor">
+        <form method="POST" for="facturar" action="./factura.html">
         <table>
           <thead>
             <tr>
@@ -281,7 +282,6 @@
             </tr>
           </tbody>
         </table>
-        <form method="POST" for="facturar">
           <button name="facturar" class="boton-factura">Facturar</button>
         </form>
       </article>
