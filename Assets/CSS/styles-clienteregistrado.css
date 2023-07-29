@@ -77,24 +77,32 @@ body {
 }
 
 .contenedor-formulario {
-background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
+  background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
   background-size: auto;
-background-size: cover;
-display: flex;
-position: absolute;
-top: 48%;
-left: 50%;
-transform: translate(-50%, -50%);
-align-items: center;
-justify-content: center;
-width: 97%;
-padding: 13px;
-margin: 0 0 25px 0;
-height: 39rem;
-flex-flow: column wrap;
-clip-path: polygon( 0 20px, 20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%);
-border-style: dashed solid;
-border-color: #ffffff;
+  background-size: cover;
+  display: flex;
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
+  width: 97%;
+  padding: 13px;
+  margin: 0 0 25px 0;
+  height: 39rem;
+  flex-flow: column wrap;
+  clip-path: polygon(
+    0 20px,
+    20px 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    20px 100%
+  );
+  border-style: dashed solid;
+  border-color: #ffffff;
 }
 
 .contenedor-inputs {
@@ -118,14 +126,17 @@ input {
   font-family: "ProximaNovaFont";
 }
 
-label[for="Cedula"], label[for="Telefono"], label[for="Nombre"], label[for="Apellido"] {
+label[for="Cedula"],
+label[for="Telefono"],
+label[for="Nombre"],
+label[for="Apellido"] {
   border: 2px solid #eee;
   border-radius: 0.5rem;
   transition: all 1s ease;
   box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
   margin: 13px 0 0px 0;
   position: relative;
-  bottom: .5rem;
+  bottom: 0.5rem;
   text-align: center;
   width: 18rem;
   font-size: 17px;
@@ -169,7 +180,8 @@ label[for="Cedula"], label[for="Telefono"], label[for="Nombre"], label[for="Apel
   column-gap: 18px;
 }
 
-.boton-regcliente, .boton-usuario {
+.boton-regcliente,
+.boton-usuario {
   background: #e5e1e1;
   font-weight: bold;
   color: #000;
@@ -187,7 +199,8 @@ label[for="Cedula"], label[for="Telefono"], label[for="Nombre"], label[for="Apel
   cursor: default;
 }
 
-.boton-regcliente:hover, .boton-usuario:hover {
+.boton-regcliente:hover,
+.boton-usuario:hover {
   box-shadow: 0.5em 0.5rem 1rem #fff, -0.5em -0.5rem 1rem #ccc;
   background: #000;
   color: #fff;
@@ -223,7 +236,7 @@ label[for="Cedula"], label[for="Telefono"], label[for="Nombre"], label[for="Apel
     height: auto;
   }
 
-    .contenedor-botones-enlace {
+  .contenedor-botones-enlace {
     flex-wrap: wrap;
     justify-content: center;
   }
@@ -237,13 +250,13 @@ label[for="Cedula"], label[for="Telefono"], label[for="Nombre"], label[for="Apel
   }
 
   .contenedor-formulario {
-width: 25.5rem;
-display: flex;
-height: 33rem;
-flex-direction: row;
-position: relative;
-overflow-x: hidden;
-top: 15rem;
+    width: 25.5rem;
+    display: flex;
+    height: 33rem;
+    flex-direction: row;
+    position: relative;
+    overflow-x: hidden;
+    top: 15rem;
   }
 
   .contenedor-inputs {

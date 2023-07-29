@@ -79,7 +79,7 @@ body {
 
 .contenedor-formulario {
   background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
-    background-size: cover;
+  background-size: cover;
   display: flex;
   position: absolute;
   top: 44%;
@@ -127,14 +127,16 @@ input {
   font-family: "ProximaNovaFont";
 }
 
-label[for="Cedula"], label[for="Nombre"], label[for="Apellido"] {
+label[for="Cedula"],
+label[for="Nombre"],
+label[for="Apellido"] {
   border: 2px solid #eee;
   border-radius: 0.5rem;
   transition: all 1s ease;
   box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
   margin: 13px 0 0px 0;
   position: relative;
-  bottom: .5rem;
+  bottom: 0.5rem;
   text-align: center;
   width: 14rem;
   font-size: 17px;
@@ -178,7 +180,8 @@ label[for="Cedula"], label[for="Nombre"], label[for="Apellido"] {
   column-gap: 18px;
 }
 
-.boton-regcliente, .boton-usuario {
+.boton-regcliente,
+.boton-usuario {
   background: #e5e1e1;
   font-weight: bold;
   color: #000;
@@ -197,7 +200,8 @@ label[for="Cedula"], label[for="Nombre"], label[for="Apellido"] {
   cursor: default;
 }
 
-.boton-regcliente:hover, .boton-usuario:hover {
+.boton-regcliente:hover,
+.boton-usuario:hover {
   box-shadow: 0.5em 0.5rem 1rem #fff, -0.5em -0.5rem 1rem #ccc;
   background: #000;
   color: #fff;
@@ -241,7 +245,7 @@ label[for="Cedula"], label[for="Nombre"], label[for="Apellido"] {
     width: 19rem;
   }
 
-    .contenedor-botones-enlace {
+  .contenedor-botones-enlace {
     flex-wrap: wrap;
     justify-content: center;
   }
