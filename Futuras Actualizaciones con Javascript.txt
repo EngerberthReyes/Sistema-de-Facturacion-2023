@@ -1,3 +1,0 @@
-En agregar producto, se le aplicara una ventana modal para que sea funcional.
-
-luego se añadiran más.
