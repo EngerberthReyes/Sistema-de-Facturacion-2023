@@ -33,6 +33,10 @@ html {
   word-break: break-all;
 }
 
+.filtro {
+  display: none;
+}
+
 header {
   border-bottom: 2px double rgb(255, 255, 255);
 }
@@ -365,7 +369,6 @@ display: flex;
   display: grid;
   gap: 3px;
   justify-items: center;
-  align-items: center;
   overflow-x: hidden;
   height: 34rem;
   margin-top: 10px;
@@ -450,6 +453,10 @@ display: flex;
 
 .titulo-posterior {
   color: #ffffff;
+}
+
+#fecha {
+  font-family: math;
 }
 
 .link-producto {
