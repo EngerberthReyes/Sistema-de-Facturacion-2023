@@ -17,8 +17,8 @@ export default function Home() {
               <h1 class="titulo">Iniciar Usuario</h1>
               <label for="Nombre">Nombre de Usuario</label>
               <input
+                id="Nombre"
                 type="text"
-                name="Nombre"
                 placeholder="Introduzca Su Nombre de Usuario"
                 required
               />
