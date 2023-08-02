@@ -1,15 +1,15 @@
 import Image from 'next/image'
-import Head from 'next/head'
+import head from 'next/head'
 import './styles-index.css'
-import Enlace from '@/components/enlace/enlace.jsx'
+import { EnlaceRegistro } from '@/components/enlace/enlace.jsx'
 
 export default function Index() {
   return (
     <>
-    <Head>
-    <title>Inicio de Usuario - Sistema de Facturación</title>
-    <link rel='favicon' href='./favicon.ico' type='image/ico' />
-    </Head>
+    <head>
+    <title>Registro de Cliente - Sistema de Facturación</title>
+    <link rel='favicon' href='./icon.png' type='image/png' />
+    </head>
       <body>
     <header class='cabezera'>
       <section class='contenedor-titulo'>
@@ -30,7 +30,7 @@ export default function Index() {
                 required
               />
               <section class='contenedor-boton-formulario'>
-              <Enlace href='/cliente-registrado'/>
+              <EnlaceRegistro />
               </section>
             </section>
           </section>

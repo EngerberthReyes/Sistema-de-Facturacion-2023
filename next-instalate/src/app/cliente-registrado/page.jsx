@@ -1,31 +1,30 @@
 import Image from 'next/image'
-import Head from 'next/head'
+import head from 'next/head'
 import './styles-clienteregistrado.css'
-import Enlace from '@/components/enlace/enlace.jsx'
+import { EnlaceCerrarSesion, NuevoClienteLink, EnlaceIngresarFacturar } from '@/components/enlace/enlace.jsx'
 
 export default function Index() {
   return (
     <>
-    <Head>
+    <head>
     <title>Cliente Ya Registrado - Sistema de Facturación</title>
-    <link rel='favicon' href='./favicon.ico' type='image/ico' />
-    </Head>
+    <link rel='icon' href='./libro.png' type='image/png' />
+    </head>
   <body>
-    <!-- Actualizacion Global - Version 0.5 -->
     <header class="cabezera">
       <section class="contenedor-titulo">
         <h1 class="titulo-header">Ingresar Cliente Ya Registrado</h1>
       </section>
       <section class="contenedor-botones-enlace">
-        <button class="boton-usuario" href="./clienteregistrado.html">
+        <button class="boton-usuario">
           Usuario:
         </button>
-        <button class="boton-regcliente" href="./clienteregistrado.html">
-          ¿Nuevo Cliente?
-        </button>
-        <button class="boton-regcliente" href="./index.html">
-          Cerrar Sesión
-        </button>
+        <section>
+        <NuevoClienteLink />
+        </section>
+        <section>
+        <EnlaceCerrarSesion />
+        </section>
       </section>
     </header>
     <section class="contenedor-general">
@@ -42,7 +41,7 @@ export default function Index() {
                 required
               />
               <section class="contenedor-boton-formulario">
-                <Enlace href='/facturar' value='Ingresar' />
+                <EnlaceIngresarFacturar />
               </section>
             </section>
           </section>

@@ -1,6 +1,6 @@
 @font-face {
   font-family: ProximaNovaFont;
-  src: url(../Fonts/ProximaNovaFont.otf) format("opentype");
+  src: url(../ProximaNovaFont.otf) format("opentype");
 }
 
 ::-webkit-scrollbar {

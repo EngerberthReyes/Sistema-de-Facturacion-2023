@@ -1,14 +1,18 @@
+'use client';
+
 import Image from 'next/image';
-import Head from 'next/head';
+import head from 'next/head';
 import './styles-facturar.css';
+import Reloj from '@/components/fecha/Fecha.jsx'
+import { ListadoCodigos, CerrarSesionMenu } from '@/components/enlace/enlace.jsx'
 
 export default function Facturar() {
   return (
     <>
-    <Head>
+    <head>
           <title>Facturación - Sistema de Facturación</title>
-    <link rel='favicon' href='../favicon.ico' type='image/ico' />
-    </Head>
+    <link rel='favicon' href='/icon.png' type='image/png' />
+    </head>
     <body>
       <header>
         <nav class='navegacion'>
@@ -34,28 +38,10 @@ export default function Facturar() {
             </a>
             <ul class='dropdown' id='menu'>
               <li class='dropdown-lista'>
-                <a href='./listadecodigos.html' class='dropdown-link'>
-                  <Image
-                    width={20}
-                    height={20}
-                    alt='projects.svg'
-                    src='/IMG/SVG/projects.svg'
-                    class='dropdown-icon'
-                  />
-                  <span class='dropdown-span'>Lista Completa de Codigos</span>
-                </a>
+                  <ListadoCodigos />
               </li>
               <li class='dropdown-lista'>
-                <a href='./clienteregistrado.html' class='dropdown-link'>
-                  <Image
-                    width={20}
-                    height={20}
-                    alt='exit.png'
-                    src='/IMG/SVG/exit.png'
-                    class='dropdown-icon'
-                  />
-                  <span class='dropdown-span'>Cerrar Sesion</span>
-                </a>
+                  <CerrarSesionMenu />
               </li>
             </ul>
           </section>
@@ -68,7 +54,7 @@ export default function Facturar() {
       </section>
       <section class='contenedor-posterior-fecha'>
         <h2 class='titulo-posterior'>Establecimiento: Porfiados &reg;</h2>
-        <h2 class='titulo-posterior' id='fecha'></h2>
+        <Reloj/>
       </section>
       <section class='contenedor-principal'>
         <article class='producto-contenedor'>
