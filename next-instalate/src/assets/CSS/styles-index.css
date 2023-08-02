@@ -1,0 +1,259 @@
+/* Actualización Global 0.4 */
+
+/* @font-face se utiliza para precargar fuentes descargadas y guardadas en una carpeta para mostrarlas en un HTML sin recurrir a etiqueta <link> */
+
+@font-face {
+  font-family: ProximaNovaFont;
+  src: url(../Fonts/ProximaNovaFont.otf) format("opentype");
+}
+
+::selection {
+  background-color: #000000;
+  color: #fe1;
+}
+
+::placeholder {
+  color: #000000;
+}
+
+/* Etiqueta Body, llamada por su etiqueta originaria, servira para agregar varias propiedades al mismo */
+
+body {
+  word-break: break-all;
+  font-family: ProximaNovaFont, Proxima Nova Rg, sans-serif, arial;
+  box-sizing: border-box;
+  margin: 0;
+  height: 100vh;
+  text-align: justify;
+  background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.cabezera {
+  display: flex;
+  background: #000000;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 15%;
+  border-bottom: 8px double #ffffff;
+}
+
+.contenedor-titulo {
+  margin-left: 3rem;
+}
+
+.titulo-header,
+.titulo {
+  font-size: 30px;
+  color: #ffffff;
+}
+
+.titulo {
+  width: 100%;
+  font-weight: bold;
+  font-size: 2rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 1s ease;
+  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
+  margin: 17px 0 10px 0;
+  position: relative;
+  bottom: 21px;
+  padding: 4px;
+  border-style: dashed solid;
+  border-color: #ffffff;
+  text-align: center;
+  margin-bottom: 10px;
+  background: #090303;
+  color: #ffffff;
+}
+
+.contenedor-general {
+  display: flex;
+  position: relative;
+  background: url(../IMG/Banner/Facturacion.png) no-repeat center center fixed;
+  background-size: cover;
+  width: 100%;
+  height: 84vh;
+  justify-content: center;
+  align-items: center;
+}
+
+.contenedor-formulario {
+  background: url(../IMG/Banner/RosasOpacas.png);
+  display: flex;
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
+  width: 97%;
+  padding: 13px;
+  margin: 0 0 25px 0;
+  height: 80%;
+  flex-flow: column wrap;
+  clip-path: polygon(
+    0 20px,
+    20px 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    20px 100%,
+    0 calc(100% - 20px)
+  );
+  border-style: dashed solid;
+  border-color: #ffffff;
+}
+
+.contenedor-inputs {
+  display: flex;
+  flex-flow: column wrap;
+}
+
+input {
+  width: 600px;
+  background: #e5e1e1;
+  font-weight: bold;
+  color: #000;
+  font-size: 1rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 1s ease;
+  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
+  margin: 17px 0 10px 0;
+  outline: none;
+  font-family: "ProximaNovaFont";
+}
+
+label[for="Nombre"] {
+  width: 12rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 1s ease;
+  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
+  margin: 13px 0 0px 0;
+  position: relative;
+  bottom: 21px;
+  text-align: center;
+  font-size: 17px;
+  padding: 4px;
+  margin-bottom: -9px;
+  border-style: dashed solid;
+  border-color: #ffffff;
+  background: #090303;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.contenedor-boton-formulario {
+  width: 100%;
+  text-align: center;
+}
+
+.boton-enviar {
+  background: #e5e1e1;
+  font-weight: bold;
+  color: #000;
+  font-size: 1rem;
+  padding: 1rem 4rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 1s ease;
+  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
+  margin: 17px 0 10px 0;
+  width: 70%;
+}
+
+.boton-enviar:hover {
+  box-shadow: 0.5em 0.5rem 1rem #fff, -0.5em -0.5rem 1rem #ccc;
+  background: #000;
+  color: #fff;
+}
+
+.texto-usuario {
+  text-align: left;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.footer {
+  display: grid;
+  position: fixed;
+  border-top: 4px dashed #ffffff;
+  bottom: 0;
+  width: 100%;
+  height: 73px;
+  background: #000000;
+}
+
+.texto-footer {
+  justify-self: center;
+  align-self: center;
+  text-align: center;
+  color: #ffffff;
+  font-size: 20px;
+  margin: 0 10px;
+}
+
+@media screen and (max-width: 1066px) {
+  body {
+    text-align: center;
+  }
+
+  .cabezera {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .titulo {
+    width: 88%;
+  }
+
+  .contenedor-titulo {
+    margin: 0;
+  }
+
+  .contenedor-general {
+    width: 100%;
+  }
+
+  .contenedor-formulario {
+    width: 90%;
+    display: flex;
+    height: 48%;
+    flex-direction: row;
+  }
+
+  .contenedor-inputs {
+    width: 92%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    right: 12px;
+  }
+
+  label[for="Nombre"] {
+    width: 50%;
+    text-align: center;
+  }
+
+  .enlace-regcliente {
+    margin: 5px;
+  }
+
+  input {
+    width: 100%;
+  }
+
+  .boton-enviar {
+    width: 85%;
+  }
+}

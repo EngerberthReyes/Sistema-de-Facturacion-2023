@@ -106,7 +106,6 @@ body {
     20px 100%,
     0 calc(100% - 20px)
   );
-  border: 4px;
   border-style: dashed solid;
   border-color: #ffffff;
 }

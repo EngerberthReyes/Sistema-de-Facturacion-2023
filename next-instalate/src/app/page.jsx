@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import '@/components/assets/CSS/styles-index.css'
+import Enlace from "@/components/enlace/enlace.jsx"
 
 export default function Home() {
   return (
@@ -11,7 +12,7 @@ export default function Home() {
     </header>
     <section class="contenedor-general">
       <section class="contenedor-inicio">
-        <form method="POST" action="./clienteregistrado.html">
+        <form method="POST" action="/facturar">
           <section class="contenedor-formulario">
             <section class="contenedor-inputs">
               <h1 class="titulo">Iniciar Usuario</h1>
@@ -23,9 +24,7 @@ export default function Home() {
                 required
               />
               <section class="contenedor-boton-formulario">
-                <button class="boton-enviar" href="./clienteregistrado.html">
-                  Ingresar
-                </button>
+              <Enlace/>
               </section>
             </section>
           </section>
