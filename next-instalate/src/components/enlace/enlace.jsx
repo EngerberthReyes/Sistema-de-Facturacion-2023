@@ -28,7 +28,7 @@ export function NuevoClienteLink() {
 export function EnlaceIngresarFacturar() {
   return (
     <Link href='/facturar'>
-      <button class="boton-enviar">Ingresar</button>
+      <button class="boton-enviar boton-factura">Ingresar</button>
     </Link>
   );
 }
