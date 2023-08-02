@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import head from 'next/head'
 import './styles-index.css'
-import { EnlaceIngresar } from '@/components/enlace/enlace.jsx'
+import { EnlaceIngresarCliente } from '@/components/enlace/enlace.jsx'
 
 export default function Index() {
   return (
@@ -30,7 +30,7 @@ export default function Index() {
                 required
               />
               <section class='contenedor-boton-formulario'>
-              <EnlaceIngresar/>
+              <EnlaceIngresarCliente/>
               </section>
             </section>
           </section>

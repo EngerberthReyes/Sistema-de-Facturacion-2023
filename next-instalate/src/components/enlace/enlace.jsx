@@ -1,10 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
 
-export function EnlaceIngresar() {
+export function EnlaceIngresarCliente() {
   return (
     <Link href='/cliente-registrado'>
       <button class="boton-enviar">Ingresar</button>
+    </Link>
+  );
+}
+
+export function EnlaceIngresarClienteDos() {
+  return (
+    <Link href='/cliente-registrado'>
+      <button class="btn-enviar">Ingresar</button>
     </Link>
   );
 }
@@ -25,10 +33,10 @@ export function EnlaceIngresarFacturar() {
   );
 }
 
-export function EnlaceRegistrar() {
+export function EnlaceRegistrado() {
   return (
     <Link href='/cliente-registrado'>
-      <button class="boton-enviar">Registrar</button>
+      <button class="boton-regcliente">¿Cliente Ya Registrado?</button>
     </Link>
   );
 }
