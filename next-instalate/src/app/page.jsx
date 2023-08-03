@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import head from "next/head";
 import "./styles-index.css";
@@ -18,13 +20,17 @@ export default function Index() {
         </header>
         <section class="contenedor-general">
           <section class="contenedor-inicio">
-            <form method="POST">
+            <form onSubmit={ev => {
+  ev.preventDefault();
+  console.log(ev.target.nombre.value);
+}}>
               <section class="contenedor-formulario">
                 <section class="contenedor-inputs">
                   <h1 class="titulo">Iniciar Usuario</h1>
                   <label for="Nombre">Nombre de Usuario</label>
                   <input
                     id="Nombre"
+                    name="nombre"
                     type="text"
                     placeholder="Introduzca Su Nombre de Usuario"
                     required

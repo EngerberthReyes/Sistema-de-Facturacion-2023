@@ -1,5 +1,3 @@
-/* Actualización Global 0.4 */
-
 /* @font-face se utiliza para precargar fuentes descargadas y guardadas en una carpeta para mostrarlas en un HTML sin recurrir a etiqueta <link> */
 
 @font-face {
@@ -7,17 +5,7 @@
   src: url(../ProximaNovaFont.otf) format("opentype");
 }
 
-::selection {
-  background-color: #000000;
-  color: #fe1;
-}
-
-::placeholder {
-  color: #000000;
-}
-
-/* Etiqueta Body, llamada por su etiqueta originaria, servira para agregar varias propiedades al mismo */
-body {
+.body {
   word-break: break-all;
   font-family: ProximaNovaFont, sans-serif, arial;
   box-sizing: border-box;
@@ -36,11 +24,11 @@ body {
   justify-content: space-around;
   align-items: center;
   width: 100%;
-  height: 11%;
+  height: 6rem;
   border-bottom: 8px double #ffffff;
 }
 
-.titulo-header,
+.tituloHeader,
 .titulo {
   font-size: 30px;
   color: #ffffff;
@@ -66,10 +54,10 @@ body {
   color: #ffffff;
 }
 
-.contenedor-general {
+.contenedorGeneral {
   display: flex;
   position: relative;
-  background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
+  background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
   background-size: cover;
   width: 100%;
   height: 84vh;
@@ -77,12 +65,13 @@ body {
   align-items: center;
 }
 
-.contenedor-formulario {
-  background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
+.contenedorFormulario {
+  background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
+  background-size: auto;
   background-size: cover;
   display: flex;
   position: absolute;
-  top: 21rem;
+  top: 48%;
   left: 50%;
   transform: translate(-50%, -50%);
   align-items: center;
@@ -90,7 +79,7 @@ body {
   width: 97%;
   padding: 13px;
   margin: 0 0 25px 0;
-  height: 94%;
+  height: 39rem;
   flex-flow: column wrap;
   clip-path: polygon(
     0 20px,
@@ -99,19 +88,18 @@ body {
     100% 20px,
     100% calc(100% - 20px),
     calc(100% - 20px) 100%,
-    20px 100%,
-    0 calc(100% - 20px)
+    20px 100%
   );
   border-style: dashed solid;
   border-color: #ffffff;
 }
 
-.contenedor-inputs {
+.contenedorInputs {
   display: flex;
   flex-flow: column wrap;
 }
 
-input {
+.input {
   width: 600px;
   background: #e5e1e1;
   font-weight: bold;
@@ -127,10 +115,10 @@ input {
   font-family: "ProximaNovaFont";
 }
 
-label[for="Cedula"],
-label[for="Nombre"],
-label[for="Apellido"],
-label[for="Telefono"] {
+.label[for="Cedula"],
+.label[for="Telefono"],
+.label[for="Nombre"],
+.label[for="Apellido"] {
   border: 2px solid #eee;
   border-radius: 0.5rem;
   transition: all 1s ease;
@@ -139,7 +127,7 @@ label[for="Telefono"] {
   position: relative;
   bottom: 0.5rem;
   text-align: center;
-  width: 14rem;
+  width: 18rem;
   font-size: 17px;
   padding: 4px;
   margin-bottom: -9px;
@@ -150,7 +138,12 @@ label[for="Telefono"] {
   font-weight: bold;
 }
 
-.btn-enviar {
+.contenedorBotonFormulario {
+  width: 100%;
+  text-align: center;
+}
+
+.botonEnviar {
   background: #e5e1e1;
   font-weight: bold;
   color: #000;
@@ -165,24 +158,19 @@ label[for="Telefono"] {
   width: 70%;
 }
 
-.contenedor-boton-formulario {
-  width: 100%;
-  text-align: center;
-}
-
-.btn-enviar:hover {
+.botonEnviar:hover {
   box-shadow: 0.5em 0.5rem 1rem #fff, -0.5em -0.5rem 1rem #ccc;
   background: #000;
   color: #fff;
 }
 
-.contenedor-botones-enlace {
+.contenedorBotonesEnlace {
   display: flex;
   column-gap: 18px;
 }
 
-.boton-regcliente,
-.boton-usuario {
+.botonRegcliente,
+.botonUsuario {
   background: #e5e1e1;
   font-weight: bold;
   color: #000;
@@ -194,15 +182,14 @@ label[for="Telefono"] {
   transition: all 1s ease;
   box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
   margin: 17px 0 10px 0;
-  text-decoration: none;
 }
 
-.boton-usuario {
+.botonUsuario {
   cursor: default;
 }
 
-.boton-regcliente:hover,
-.boton-usuario:hover {
+.botonRegcliente:hover,
+.botonUsuario:hover {
   box-shadow: 0.5em 0.5rem 1rem #fff, -0.5em -0.5rem 1rem #ccc;
   background: #000;
   color: #fff;
@@ -214,11 +201,11 @@ label[for="Telefono"] {
   border-top: 4px dashed #ffffff;
   bottom: 0;
   width: 100%;
-  height: 45px;
+  height: 3.2rem;
   background: #000000;
 }
 
-.texto-footer {
+.textoFooter {
   justify-self: center;
   align-self: center;
   text-align: center;
@@ -227,13 +214,9 @@ label[for="Telefono"] {
   margin: 0 10px;
 }
 
-@media screen and (max-width: 800px) {
-  body {
+@media screen and (max-width: 1100px) {
+  .body {
     text-align: center;
-  }
-
-  .titulo-header {
-    width: 100%;
   }
 
   .cabezera {
@@ -242,49 +225,47 @@ label[for="Telefono"] {
     height: auto;
   }
 
-  .titulo {
-    width: 19rem;
-  }
-
-  .contenedor-botones-enlace {
+  .contenedorBotonesEnlace {
     flex-wrap: wrap;
     justify-content: center;
   }
 
-  .contenedor-general {
+  .titulo {
+    width: 18rem;
+  }
+
+  .contenedorGeneral {
     width: 100%;
   }
 
-  .contenedor-formulario {
-    width: 90%;
+  .contenedorFormulario {
+    width: 25.5rem;
     display: flex;
-    height: 46%;
+    height: 33rem;
     flex-direction: row;
+    position: relative;
+    overflow-x: hidden;
+    top: 15rem;
   }
 
-  .contenedor-inputs {
-    width: 92%;
+  .contenedorInputs {
+    width: auto;
     display: flex;
     align-items: center;
     position: relative;
-    right: 12px;
+    right: 1rem;
   }
 
-  label[for="Cedula"] {
-    width: 48%;
+  .label[for="Cedula"] {
     margin-top: 10px;
     text-align: center;
   }
 
-  .enlace-regcliente {
-    margin: 5px;
-  }
-
-  input {
+  .input {
     width: 100%;
   }
 
-  .btn-enviar {
-    width: 85%;
+  .boton-enviar {
+    width: 73%;
   }
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import head from "next/head";
-import "./styles-registrodecliente.css";
+import style from "./styles-registrodecliente.module.css";
 import {
   EnlaceCerrarSesion,
   EnlaceRegistrado,
@@ -15,12 +15,12 @@ export default function RegistroDeCliente() {
         <link rel="favicon" href="./icon.png" type="image/png" />
       </head>
       <body>
-        <header class="cabezera">
-          <section class="contenedor-titulo">
-            <h1 class="titulo-header">Registro de Cliente</h1>
+        <header className={style.cabezera}>
+          <section className={style.contenedorTitulo}>
+            <h1 className={style.tituloHeader}>Registro de Cliente</h1>
           </section>
-          <section class="contenedor-botones-enlace">
-            <button class="boton-usuario" href="./clienteregistrado.html">
+          <section className={style.contenedorBotonesEnlace}>
+            <button className={style.botonUsuario} href="./clienteregistrado.html">
               Usuario:
             </button>
             <section>
@@ -31,41 +31,41 @@ export default function RegistroDeCliente() {
             </section>
           </section>
         </header>
-        <section class="contenedor-general">
-          <section class="contenedor-inicio">
+        <section className={style.contenedorGeneral}>
+          <section className={style.contenedorInicio}>
             <form method="POST" action="./clienteregistrado.html">
-              <section class="contenedor-formulario">
-                <section class="contenedor-inputs">
-                  <h1 class="titulo">Registrar Un Nuevo Cliente</h1>
-                  <label for="Nombre">Nombre del Cliente</label>
-                  <input
+              <section className={style.contenedorFormulario}>
+                <section className={style.contenedorInputs}>
+                  <h1 className={style.titulo}>Registrar Un Nuevo Cliente</h1>
+                  <label className={style.label} for="Nombre">Nombre del Cliente</label>
+                  <input className={style.input}
                     type="text"
                     id="Nombre"
                     placeholder="Ingrese el Nombre del Cliente"
                     required
                   />
-                  <label for="Apellido">Apellido del Cliente</label>
-                  <input
+                  <label className={style.label} for="Apellido">Apellido del Cliente</label>
+                  <input className={style.input}
                     type="text"
                     id="Apellido"
                     placeholder="Ingrese el Apellido del Cliente"
                     required
                   />
-                  <label for="Cedula">Nro de Cédula del Cliente: [V - E]</label>
-                  <input
+                  <label className={style.label} for="Cedula">Nro de Cédula del Cliente: [V - E]</label>
+                  <input className={style.input}
                     type="number"
                     id="Cedula"
                     placeholder="Ejem: 30434485"
                     required
                   />
-                  <label for="Telefono">Nro de Telefono del Cliente</label>
-                  <input
+                  <label className={style.label} for="Telefono">Nro de Telefono del Cliente</label>
+                  <input className={style.input}
                     type="number"
                     id="Telefono"
                     placeholder="Ejem: 04129999999"
                     required
                   />
-                  <section class="contenedor-boton-formulario">
+                  <section className={style.contenedorBotonFormulario}>
                     <EnlaceIngresarClienteDos />
                   </section>
                 </section>
@@ -73,8 +73,8 @@ export default function RegistroDeCliente() {
             </form>
           </section>
         </section>
-        <footer class="footer">
-          <p class="texto-footer">
+        <footer className={style.footer}>
+          <p className={style.textoFooter}>
             Sistema de Factuación. Versión 0.6 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>

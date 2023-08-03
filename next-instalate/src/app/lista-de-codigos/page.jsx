@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import head from "next/head";
-import "./styles-listadecodigos.css";
+import style from "./styles-listadecodigos.module.css";
 // import Reloj from '@/components/fecha/Fecha.jsx'
-import { EnlaceIngresarFacturar } from "@/components/enlace/enlace.jsx";
+import { EnlaceVolverFacturar } from "@/components/enlace/enlace.jsx";
 
 export default function ListaDeCodigos() {
   return (
@@ -13,63 +13,63 @@ export default function ListaDeCodigos() {
         <title>Lista de Codigos - Sistema de Facturación</title>
         <link rel="favicon" href="/icon2.png" type="image/png" />
       </head>
-      <body>
-        <section class="contenedor-principal">
-          <h1>Lista de Codigos</h1>
-          <article class="tabla-contenedor">
-            <table>
+      <body className={style.body}>
+        <section className={style.contenedorPrincipal}>
+          <h1 className={style.h1}>Lista de Codigos</h1>
+          <article className={style.tablaContenedor}>
+            <table className={style.table}>
               <thead>
-                <tr>
-                  <th>Codigo de Producto</th>
-                  <th>Nombre del Producto</th>
-                  <th>Precio del Producto</th>
+                <tr className={style.tr}>
+                  <th className={style.th}>Codigo de Producto</th>
+                  <th className={style.th}>Nombre del Producto</th>
+                  <th className={style.th}>Precio del Producto</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>Code-01</td>
-                  <td>Muerte [Album]</td>
-                  <td>1$</td>
+                <tr className={style.tr}>
+                  <td className={style.td}>Code-01</td>
+                  <td className={style.td}>Muerte [Album]</td>
+                  <td className={style.td}>1$</td>
                 </tr>
-                <tr>
-                  <td>Code-02</td>
-                  <td>Vida [Album]</td>
-                  <td>1$</td>
+                <tr className={style.tr}>
+                  <td className={style.td}>Code-02</td>
+                  <td className={style.td}>Vida [Album]</td>
+                  <td className={style.td}>1$</td>
                 </tr>
-                <tr>
-                  <td>Code-03</td>
-                  <td>Porfiado [Album]</td>
-                  <td>40$</td>
+                <tr className={style.tr}>
+                  <td className={style.td}>Code-03</td>
+                  <td className={style.td}>Porfiado [Album]</td>
+                  <td className={style.td}>40$</td>
                 </tr>
-                <tr>
-                  <td>Code-04</td>
-                  <td>SX Vintage ST 57 Vintage</td>
-                  <td>250$</td>
+                <tr className={style.tr}>
+                  <td className={style.td}>Code-04</td>
+                  <td className={style.td}>SX Vintage ST 57 Vintage</td>
+                  <td className={style.td}>250$</td>
                 </tr>
-                <tr>
-                  <td>Code-05</td>
-                  <td>Bateria</td>
-                  <td>473$</td>
+                <tr className={style.tr}>
+                  <td className={style.td}>Code-05</td>
+                  <td className={style.td}>Bateria</td>
+                  <td className={style.td}>473$</td>
                 </tr>
-                <tr>
-                  <td>Code-06</td>
-                  <td>Piano</td>
-                  <td>760$</td>
+                <tr className={style.tr}>
+                  <td className={style.td}>Code-06</td>
+                  <td className={style.td}>Piano</td>
+                  <td className={style.td}>760$</td>
                 </tr>
-                <tr>
-                  <td>Code-07</td>
-                  <td>Microfono</td>
-                  <td>100$</td>
+                <tr className={style.tr}>
+                  <td className={style.td}>Code-07</td>
+                  <td className={style.td}>Microfono</td>
+                  <td className={style.td}>100$</td>
                 </tr>
-                <tr>
-                  <td>Code-08</td>
-                  <td>Trompeta</td>
-                  <td>820$</td>
+                <tr className={style.tr}>
+                  <td className={style.td}>Code-08</td>
+                  <td className={style.td}>Trompeta</td>
+                  <td className={style.td}>820$</td>
                 </tr>
               </tbody>
             </table>
           </article>
-          <EnlaceIngresarFacturar />
+          <EnlaceVolverFacturar />
         </section>
       </body>
     </>
