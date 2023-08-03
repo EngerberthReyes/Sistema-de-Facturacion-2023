@@ -7,18 +7,13 @@
   src: url(./ProximaNovaFont.otf) format("opentype");
 }
 
-::selection {
-  background-color: #000000;
-  color: #fe1;
-}
-
-::placeholder {
+.input::placeholder {
   color: #000000;
 }
 
 /* Etiqueta Body, llamada por su etiqueta originaria, servira para agregar varias propiedades al mismo */
 
-body {
+.body {
   word-break: break-all;
   font-family: ProximaNovaFont, Proxima Nova Rg, sans-serif, arial;
   box-sizing: border-box;
@@ -41,11 +36,11 @@ body {
   border-bottom: 8px double #ffffff;
 }
 
-.contenedor-titulo {
+.contenedorTitulo {
   margin-left: 3rem;
 }
 
-.titulo-header,
+.tituloHeader,
 .titulo {
   font-size: 30px;
   color: #ffffff;
@@ -71,7 +66,7 @@ body {
   color: #ffffff;
 }
 
-.contenedor-general {
+.contenedorGeneral {
   display: flex;
   position: relative;
   background: url(IMG/Banner/Facturacion.png) no-repeat center center fixed;
@@ -82,7 +77,7 @@ body {
   align-items: center;
 }
 
-.contenedor-formulario {
+.contenedorFormulario {
   background: url(IMG/Banner/RosasOpacas.png);
   display: flex;
   position: absolute;
@@ -110,12 +105,12 @@ body {
   border-color: #ffffff;
 }
 
-.contenedor-inputs {
+.contenedorInputs {
   display: flex;
   flex-flow: column wrap;
 }
 
-input {
+.input {
   width: 600px;
   background: #e5e1e1;
   font-weight: bold;
@@ -131,7 +126,7 @@ input {
   font-family: "ProximaNovaFont";
 }
 
-label[for="Nombre"] {
+.label[for="Nombre"] {
   width: 12rem;
   border: 2px solid #eee;
   border-radius: 0.5rem;
@@ -151,12 +146,12 @@ label[for="Nombre"] {
   font-weight: bold;
 }
 
-.contenedor-boton-formulario {
+.contenedorBotonFormulario {
   width: 100%;
   text-align: center;
 }
 
-.boton-enviar {
+.botonEnviar {
   background: #e5e1e1;
   font-weight: bold;
   color: #000;
@@ -171,13 +166,13 @@ label[for="Nombre"] {
   width: 70%;
 }
 
-.boton-enviar:hover {
+.botonEnviar:hover {
   box-shadow: 0.5em 0.5rem 1rem #fff, -0.5em -0.5rem 1rem #ccc;
   background: #000;
   color: #fff;
 }
 
-.texto-usuario {
+.textoUsuario {
   text-align: left;
   font-size: 18px;
   color: #ffffff;
@@ -193,7 +188,7 @@ label[for="Nombre"] {
   background: #000000;
 }
 
-.texto-footer {
+.textoFooter {
   justify-self: center;
   align-self: center;
   text-align: center;
@@ -203,7 +198,8 @@ label[for="Nombre"] {
 }
 
 @media screen and (max-width: 1066px) {
-  body {
+  
+  .body {
     text-align: center;
   }
 
@@ -217,22 +213,22 @@ label[for="Nombre"] {
     width: 88%;
   }
 
-  .contenedor-titulo {
+  .contenedorTitulo {
     margin: 0;
   }
 
-  .contenedor-general {
+  .contenedorGeneral {
     width: 100%;
   }
 
-  .contenedor-formulario {
+  .contenedorFormulario {
     width: 90%;
     display: flex;
     height: 48%;
     flex-direction: row;
   }
 
-  .contenedor-inputs {
+  .contenedorInputs {
     width: 92%;
     display: flex;
     align-items: center;
@@ -240,20 +236,20 @@ label[for="Nombre"] {
     right: 12px;
   }
 
-  label[for="Nombre"] {
+  .label[for="Nombre"] {
     width: 50%;
     text-align: center;
   }
 
-  .enlace-regcliente {
+  .enlaceRegcliente {
     margin: 5px;
   }
 
-  input {
+  .input {
     width: 100%;
   }
 
-  .boton-enviar {
+  .botonEnviar {
     width: 85%;
   }
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import stylesIndex from '../../app/styles-index.module.css';
 import styleClienteRegistrado from '../../app/cliente-registrado/styles-clienteregistrado.module.css';
 import styleClienteNoRegistrado from '../../app/registro-de-cliente/styles-registrodecliente.module.css';
 import styleListaDeCodigos from '../../app/lista-de-codigos/styles-listadecodigos.module.css';
@@ -7,7 +8,7 @@ import styleListaDeCodigos from '../../app/lista-de-codigos/styles-listadecodigo
 export function EnlaceIngresarCliente() {
   return (
     <Link href='/cliente-registrado'>
-      <button type="submit" className={botonEnviar}>Ingresar</button>
+      <button type="submit" className={stylesIndex.botonEnviar}>Ingresar</button>
     </Link>
   );
 }
