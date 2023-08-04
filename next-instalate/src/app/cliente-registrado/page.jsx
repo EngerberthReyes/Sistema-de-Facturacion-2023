@@ -8,7 +8,7 @@ export default function Index() {
     <>
     <head>
     <title>Cliente Ya Registrado - Sistema de Facturación</title>
-    <link rel='icon' href='./libro.png' type='image/png' />
+    <link rel="shorcut icon" href="./libro.png" />
     </head>
   <body className={style.body}>
     <header className={style.cabezera}>

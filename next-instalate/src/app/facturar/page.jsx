@@ -2,9 +2,9 @@
 
 import Image from 'next/image';
 import head from 'next/head';
-import './styles-facturar.css';
+import styles from './styles-facturar.module.css';
 import Reloj from '@/components/fecha/Fecha.jsx'
-import { ListadoCodigos, CerrarSesionMenu } from '@/components/enlace/enlace.jsx'
+import { ListadoCodigos, CerrarSesionMenu, VolverRegistroCliente, EnlaceFactura } from '@/components/enlace/enlace.jsx'
 
 export default function Facturar() {
   return (
@@ -13,447 +13,446 @@ export default function Facturar() {
           <title>Facturación - Sistema de Facturación</title>
     <link rel='favicon' href='/icon.png' type='image/png' />
     </head>
-    <body>
-      <header>
-        <nav class='navegacion'>
-          <section class='navegacion-contenedor'>
-            <h1 class='navegacion-titulo'>Facturación. &copy;</h1>
-            <a href='#menu' class='navegacion-menu'>
+    <body className={styles.body}>
+      <header className={styles.header}>
+        <nav className={styles.navegacion}>
+          <section className={styles.navegacionContenedor}>
+            <h1 className={styles.navegacionTitulo}>Facturación. &copy;</h1>
+            <a href='#menu' className={styles.navegacionMenu}>
               <Image
                     width={20}
                     height={20}
                     alt='menu.svg'
                     src='/IMG/SVG/menu.svg'
-                    class='nav-icon'
+                    className={styles.navIcon}
                   />
             </a>
-            <a href='#' class='navegacion-menu navegacion-menu-segundo'>
+            <a href='#' className={`${styles.navegacionMenu} ${styles.navegacionMenuSegundo}`}>
               <Image
                     width={20}
                     height={20}
                     alt='close.svg'
                     src='/IMG/SVG/close.svg'
-                    class='navegacion-icono'
+                    className={styles.navegacionIcono}
                   />
             </a>
-            <ul class='dropdown' id='menu'>
-              <li class='dropdown-lista'>
+            <ul className={styles.dropdown} id='menu'>
+            <li className={styles.dropdownLista}>
+                  <VolverRegistroCliente />
+              </li>
+              <li className={styles.dropdownLista}>
                   <ListadoCodigos />
               </li>
-              <li class='dropdown-lista'>
+              <li className={styles.dropdownLista}>
                   <CerrarSesionMenu />
               </li>
             </ul>
           </section>
         </nav>
       </header>
-      <section class='contenedor-posterior-datos'>
-        <h2 class='titulo-posterior'>Usuario:</h2>
-        <h2 class='titulo-posterior'>Cliente:</h2>
-        <h2 class='titulo-posterior'>C.I - Cliente:</h2>
+      <section className={styles.contenedorPosteriorDatos}>
+        <h2 className={styles.tituloPosterior}>Usuario:</h2>
+        <h2 className={styles.tituloPosterior}>Cliente:</h2>
+        <h2 className={styles.tituloPosterior}>C.I - Cliente:</h2>
       </section>
-      <section class='contenedor-posterior-fecha'>
-        <h2 class='titulo-posterior'>Establecimiento: Porfiados &reg;</h2>
+      <section className={styles.contenedorPosteriorFecha}>
+        <h2 className={styles.tituloPosterior}>Establecimiento: Porfiados &reg;</h2>
         <Reloj/>
       </section>
-      <section class='contenedor-principal'>
-        <article class='producto-contenedor'>
-          <input
+      <section className={styles.contenedorPrincipal}>
+        <article className={styles.productoContenedor}>
+          <input className={styles.input}
             id='buscador'
             type='text'
-            class='contenedor-posterior-input'
+            className={styles.contenedorPosteriorInput}
             placeholder='Buscar Productos y/o Codigo del Producto...'
           />
-          <article class='marco-producto'>
-            <a class='link-producto producto' href='./registrodeproducto.html'>
-              <section class='grid-cuadrado-producto-agregar'>
+          <article className={styles.marcoProducto}>
+            <a className={`${styles.linkProducto} ${styles.producto}`} href='./registrodeproducto.html'>
+              <section className={styles.gridCuadradoProductoAgregar}>
                 <Image
-                  class='img-producto'
+                  className={styles.imgProducto}
                   src='/IMG/Banner/Patron.png'
                   width={200}
                   height={200}
                   alt='Agregar Producto.png'
                 />
-                <p>Agregar Producto</p>
+                <p className={styles.pTituloProducto}>Agregar Producto</p>
               </section>
             </a>
-            <a class='link-producto producto' href='./registrodeproducto.html'>
-              <section class='grid-cuadrado-producto'>
+            <a className={`${styles.linkProducto} ${styles.producto}`} href='./registrodeproducto.html'>
+              <section className={styles.gridCuadradoProducto}>
                 <Image
-                  class='img-producto'
+                  className={styles.imgProducto}
                   src='/IMG/Productos-Img/Muerte.jpg'
                   width={200}
                   height={200}
                   alt='Muerte.jpg'
                 />
-                <h4>Producto: Muerte</h4>
-                <h4>[Album Musical]</h4>
-                <p>Disco CD [Original]</p>
-                <p>Precio: 1$</p>
-                <p>Codigo: Code-01</p>
+                <h4 className={styles.h4}>Producto: Muerte</h4>
+                <h4 className={styles.h4}>[Album Musical]</h4>
+                <p className={styles.pTituloProducto}>Disco CD [Original]</p>
+                <p className={styles.pTituloProducto}>Precio: 1$</p>
+                <p className={styles.pTituloProducto}>Codigo: Code-01</p>
               </section>
             </a>
-            <a class='link-producto producto' href='./registrodeproducto.html'>
-              <section class='grid-cuadrado-producto'>
+            <a className={`${styles.linkProducto} ${styles.producto}`} href='./registrodeproducto.html'>
+              <section className={styles.gridCuadradoProducto}>
                 <Image
-                  class='img-producto'
+                  className={styles.imgProducto}
                   src='/IMG/Productos-Img/Vida.jpg'
                   width={200}
                   height={200}
                   alt='Vida.jpg'
                 />
-                <h4>Producto: Vida</h4>
-                <h4>[Album Musica]</h4>
-                <p>Disco CD [Original]</p>
-                <p>Precio: 1$</p>
-                <p>Codigo: Code-02</p>
+                <h4 className={styles.h4}>Producto: Vida</h4>
+                <h4 className={styles.h4}>[Album Musica]</h4>
+                <p className={styles.pTituloProducto}>Disco CD [Original]</p>
+                <p className={styles.pTituloProducto}>Precio: 1$</p>
+                <p className={styles.pTituloProducto}>Codigo: Code-02</p>
               </section>
             </a>
             <a
-              class='link-producto producto'
-              href='Descripciones/Porfiado.html'
+              className={`${styles.linkProducto} ${styles.producto}`}
+              href='Porfiado'
             >
-              <section class='grid-cuadrado-producto'>
+              <section className={styles.gridCuadradoProducto}>
                 <Image
-                  class='img-producto'
+                  className={styles.imgProducto}
                   src='/IMG/Productos-Img/Porfiado.jpg'
                   width={200}
                   height={200}
                   alt='Porfiado.jpg'
                 />
-                <h4>Producto: Porfiado</h4>
-                <h4>[Album Musical]</h4>
-                <p>Disco Vinilo [Original]</p>
-                <p>Precio: 40$</p>
-                <p>Codigo: Code-03</p>
+                <h4 className={styles.h4}>Producto: Porfiado</h4>
+                <h4 className={styles.h4}>[Album Musical]</h4>
+                <p className={styles.pTituloProducto}>Disco Vinilo [Original]</p>
+                <p className={styles.pTituloProducto}>Precio: 40$</p>
+                <p className={styles.pTituloProducto}>Codigo: Code-03</p>
               </section>
             </a>
-            <a class='link-producto producto' href='./registrodeproducto.html'>
-              <section class='grid-cuadrado-producto'>
+            <a className={`${styles.linkProducto} ${styles.producto}`} href='./registrodeproducto.html'>
+              <section className={styles.gridCuadradoProducto}>
                 <Image
-                  class='img-producto'
+                  className={styles.imgProducto}
                   src='/IMG/Productos-Img/SX Vintage ST 57 Vintage.png'
                   width={200}
                   height={200}
                   alt='SX Vintage ST 57 Vintage.png'
                 />
-                <h4>Producto:</h4>
-                <h4>SX Vintage ST 57</h4>
-                <h4>Vintage</h4>
-                <p>Precio: 250$</p>
-                <p>Codigo: Code-04</p>
+                <h4 className={styles.h4}>Producto:</h4>
+                <h4 className={styles.h4}>SX Vintage ST 57</h4>
+                <h4 className={styles.h4}>Vintage</h4>
+                <p className={styles.pTituloProducto}>Precio: 250$</p>
+                <p className={styles.pTituloProducto}>Codigo: Code-04</p>
               </section>
             </a>
             <a
-              class='link-producto producto'
+              className={`${styles.linkProducto} ${styles.producto}`}
               href='./Descripciones/Bateria.html'
             >
-              <section class='grid-cuadrado-producto'>
+              <section className={styles.gridCuadradoProducto}>
                 <Image
-                  class='img-producto'
+                  className={styles.imgProducto}
                   src='/IMG/Productos-Img/Bateria.jpg'
                   width={200}
                   height={200}
                   alt='Bateria.jpg'
                 />
-                <h4>Producto: Bateria</h4>
-                <p>Precio: 473$</p>
-                <p>Codigo: Code-05</p>
+                <h4 className={styles.h4}>Producto: Bateria</h4>
+                <p className={styles.pTituloProducto}>Precio: 473$</p>
+                <p className={styles.pTituloProducto}>Codigo: Code-05</p>
               </section>
             </a>
-            <a class='link-producto producto' href='./Descripciones/Piano.html'>
-              <section class='grid-cuadrado-producto'>
+            <a className={`${styles.linkProducto} ${styles.producto}`} href='./Descripciones/Piano.html'>
+              <section className={styles.gridCuadradoProducto}>
                 <Image
-                  class='img-producto'
+                  className={styles.imgProducto}
                   src='/IMG/Productos-Img/Piano.jpg'
                   width={200}
                   height={200}
                   alt='Piano.jpg'
                 />
-                <h4>Producto:</h4>
-                <h4>Piano</h4>
-                <p>Precio: 760$</p>
-                <p>Codigo: Code-06</p>
+                <h4 className={styles.h4}>Producto:</h4>
+                <h4 className={styles.h4}>Piano</h4>
+                <p className={styles.pTituloProducto}>Precio: 760$</p>
+                <p className={styles.pTituloProducto}>Codigo: Code-06</p>
               </section>
             </a>
             <a
-              class='link-producto producto'
+              className={`${styles.linkProducto} ${styles.producto}`}
               href='Descripciones/Microfono.html'
             >
-              <section class='grid-cuadrado-producto'>
+              <section className={styles.gridCuadradoProducto}>
                 <Image
-                  class='img-producto'
+                  className={styles.imgProducto}
                   src='/IMG/Productos-Img/Microfono.jpg'
                   width={200}
                   height={200}
                   alt='Microfono.jpg'
                 />
-                <h4>Producto:</h4>
-                <h4>Microfono</h4>
-                <p>Precio: 100$</p>
-                <p>Codigo: Code-07</p>
+                <h4 className={styles.h4}>Producto:</h4>
+                <h4 className={styles.h4}>Microfono</h4>
+                <p className={styles.pTituloProducto}>Precio: 100$</p>
+                <p className={styles.pTituloProducto}>Codigo: Code-07</p>
               </section>
             </a>
             <a
-              class='link-producto producto'
+              className={`${styles.linkProducto} ${styles.producto}`}
               href='./Descripciones/Trompeta.html'
             >
-              <section class='grid-cuadrado-producto'>
+              <section className={styles.gridCuadradoProducto}>
                 <Image
-                  class='img-producto'
+                  className={styles.imgProducto}
                   src='/IMG/Productos-Img/Trompeta.jpg'
                   width={200}
                   height={200}
                   alt='Trompeta.jpg'
                 />
-                <h4>Producto: Trompeta</h4>
-                <p>Precio: 820$</p>
-                <p>Codigo: Code-08</p>
+                <h4 className={styles.h4}>Producto: Trompeta</h4>
+                <p className={styles.pTituloProducto}>Precio: 820$</p>
+                <p className={styles.pTituloProducto}>Codigo: Code-08</p>
               </section>
             </a>
           </article>
         </article>
-        <article class='tabla-contenedor'>
+        <article className={styles.tablaContenedor}>
           <form method='POST' for='facturar'>
-            <table>
+            <table className={styles.table}>
               <thead>
-                <tr>
-                  <th>Codigo</th>
-                  <th>Nombre del Producto</th>
-                  <th class='cantidad'>Cantidad</th>
-                  <th>Precio</th>
-                  <th>Eliminar</th>
+                <tr className={styles.tr}>
+                  <th className={styles.th}>Codigo</th>
+                  <th className={styles.th}>Nombre del Producto</th>
+                  <th className={styles.cantidad}>Cantidad</th>
+                  <th className={styles.th}>Precio</th>
+                  <th className={styles.th}>Eliminar</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <td>1</td>
-                  <td>Agregado</td>
-                  <td class='cantidad'>
-                    <button class='decremento'>-</button>
-                    <p class='texto-cantidad'>0</p>
-                    <button class='incremento'>+</button>
+                              <tr className={styles.tr}>
+                  <td className={styles.td}>1</td>
+                  <td className={styles.td}>Agregado</td>
+                  <td className={styles.td} className={styles.cantidad}>
+                    <button className={styles.decremento}>-</button>
+                    <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
+                    <button className={styles.incremento}>+</button>
                   </td>
-                  <td>1.000$</td>
-                  <td class='celda-especial'>
+                  <td className={styles.td}>1.000$</td>
+                  <td className={`${styles.td} ${styles.celdaEspecial}`}>
                     <img
-                      class='img-quitar'
+                      className={styles.imgQuitar}
                       src='/IMG/SVG/x-square.svg'
                     />
                   </td>
                 </tr>
-                <tr>
-                  <td>1</td>
-                  <td>Agregado</td>
-                  <td class='cantidad'>
-                    <button class='decremento'>-</button>
-                    <p class='texto-cantidad'>0</p>
-                    <button class='incremento'>+</button>
+                                <tr className={styles.tr}>
+                  <td className={styles.td}>1</td>
+                  <td className={styles.td}>Agregado</td>
+                  <td className={styles.td} className={styles.cantidad}>
+                    <button className={styles.decremento}>-</button>
+                    <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
+                    <button className={styles.incremento}>+</button>
                   </td>
-                  <td>1.000$</td>
-                  <td class='celda-especial'>
+                  <td className={styles.td}>1.000$</td>
+                  <td className={`${styles.td} ${styles.celdaEspecial}`}>
                     <img
-                      class='img-quitar'
+                      className={styles.imgQuitar}
                       src='/IMG/SVG/x-square.svg'
                     />
                   </td>
                 </tr>
-                <tr>
-                  <td>1</td>
-                  <td>Agregado</td>
-                  <td class='cantidad'>
-                    <button class='decremento'>-</button>
-                    <p class='texto-cantidad'>0</p>
-                    <button class='incremento'>+</button>
+                                <tr className={styles.tr}>
+                  <td className={styles.td}>1</td>
+                  <td className={styles.td}>Agregado</td>
+                  <td className={styles.td} className={styles.cantidad}>
+                    <button className={styles.decremento}>-</button>
+                    <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
+                    <button className={styles.incremento}>+</button>
                   </td>
-                  <td>1.000$</td>
-                  <td class='celda-especial'>
+                  <td className={styles.td}>1.000$</td>
+                  <td className={`${styles.td} ${styles.celdaEspecial}`}>
                     <img
-                      class='img-quitar'
+                      className={styles.imgQuitar}
                       src='/IMG/SVG/x-square.svg'
                     />
                   </td>
                 </tr>
-                <tr>
-                  <td>1</td>
-                  <td>Agregado</td>
-                  <td class='cantidad'>
-                    <button class='decremento'>-</button>
-                    <p class='texto-cantidad'>0</p>
-                    <button class='incremento'>+</button>
+                                <tr className={styles.tr}>
+                  <td className={styles.td}>1</td>
+                  <td className={styles.td}>Agregado</td>
+                  <td className={styles.td} className={styles.cantidad}>
+                    <button className={styles.decremento}>-</button>
+                    <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
+                    <button className={styles.incremento}>+</button>
                   </td>
-                  <td>1.000$</td>
-                  <td class='celda-especial'>
+                  <td className={styles.td}>1.000$</td>
+                  <td className={`${styles.td} ${styles.celdaEspecial}`}>
                     <img
-                      class='img-quitar'
+                      className={styles.imgQuitar}
                       src='/IMG/SVG/x-square.svg'
                     />
                   </td>
                 </tr>
-                <tr>
-                  <td>1</td>
-                  <td>Agregado</td>
-                  <td class='cantidad'>
-                    <button class='decremento'>-</button>
-                    <p class='texto-cantidad'>0</p>
-                    <button class='incremento'>+</button>
+                                <tr className={styles.tr}>
+                  <td className={styles.td}>1</td>
+                  <td className={styles.td}>Agregado</td>
+                  <td className={styles.td} className={styles.cantidad}>
+                    <button className={styles.decremento}>-</button>
+                    <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
+                    <button className={styles.incremento}>+</button>
                   </td>
-                  <td>1.000$</td>
-                  <td class='celda-especial'>
+                  <td className={styles.td}>1.000$</td>
+                  <td className={`${styles.td} ${styles.celdaEspecial}`}>
                     <img
-                      class='img-quitar'
+                      className={styles.imgQuitar}
                       src='/IMG/SVG/x-square.svg'
                     />
                   </td>
                 </tr>
-                <tr>
-                  <td>1</td>
-                  <td>Agregado</td>
-                  <td class='cantidad'>
-                    <button class='decremento'>-</button>
-                    <p class='texto-cantidad'>0</p>
-                    <button class='incremento'>+</button>
+                                <tr className={styles.tr}>
+                  <td className={styles.td}>1</td>
+                  <td className={styles.td}>Agregado</td>
+                  <td className={styles.td} className={styles.cantidad}>
+                    <button className={styles.decremento}>-</button>
+                    <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
+                    <button className={styles.incremento}>+</button>
                   </td>
-                  <td>1.000$</td>
-                  <td class='celda-especial'>
+                  <td className={styles.td}>1.000$</td>
+                  <td className={`${styles.td} ${styles.celdaEspecial}`}>
                     <img
-                      class='img-quitar'
+                      className={styles.imgQuitar}
                       src='/IMG/SVG/x-square.svg'
                     />
                   </td>
                 </tr>
-                <tr>
-                  <td>1</td>
-                  <td>Agregado</td>
-                  <td class='cantidad'>
-                    <button class='decremento'>-</button>
-                    <p class='texto-cantidad'>0</p>
-                    <button class='incremento'>+</button>
+                                <tr className={styles.tr}>
+                  <td className={styles.td}>1</td>
+                  <td className={styles.td}>Agregado</td>
+                  <td className={styles.td} className={styles.cantidad}>
+                    <button className={styles.decremento}>-</button>
+                    <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
+                    <button className={styles.incremento}>+</button>
                   </td>
-                  <td>1.000$</td>
-                  <td class='celda-especial'>
+                  <td className={styles.td}>1.000$</td>
+                  <td className={`${styles.td} ${styles.celdaEspecial}`}>
                     <img
-                      class='img-quitar'
+                      className={styles.imgQuitar}
                       src='/IMG/SVG/x-square.svg'
                     />
                   </td>
                 </tr>
-                <tr>
-                  <td>1</td>
-                  <td>Agregado</td>
-                  <td class='cantidad'>
-                    <button class='decremento'>-</button>
-                    <p class='texto-cantidad'>0</p>
-                    <button class='incremento'>+</button>
+                                <tr className={styles.tr}>
+                  <td className={styles.td}>1</td>
+                  <td className={styles.td}>Agregado</td>
+                  <td className={styles.td} className={styles.cantidad}>
+                    <button className={styles.decremento}>-</button>
+                    <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
+                    <button className={styles.incremento}>+</button>
                   </td>
-                  <td>1.000$</td>
-                  <td class='celda-especial'>
+                  <td className={styles.td}>1.000$</td>
+                  <td className={`${styles.td} ${styles.celdaEspecial}`}>
                     <img
-                      class='img-quitar'
+                      className={styles.imgQuitar}
                       src='/IMG/SVG/x-square.svg'
                     />
                   </td>
                 </tr>
-                <tr>
-                  <td>1</td>
-                  <td>Agregado</td>
-                  <td class='cantidad'>
-                    <button class='decremento'>-</button>
-                    <p class='texto-cantidad'>0</p>
-                    <button class='incremento'>+</button>
+                                <tr className={styles.tr}>
+                  <td className={styles.td}>1</td>
+                  <td className={styles.td}>Agregado</td>
+                  <td className={styles.td} className={styles.cantidad}>
+                    <button className={styles.decremento}>-</button>
+                    <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
+                    <button className={styles.incremento}>+</button>
                   </td>
-                  <td>1.000$</td>
-                  <td class='celda-especial'>
+                  <td className={styles.td}>1.000$</td>
+                  <td className={`${styles.td} ${styles.celdaEspecial}`}>
                     <img
-                      class='img-quitar'
+                      className={styles.imgQuitar}
                       src='/IMG/SVG/x-square.svg'
                     />
                   </td>
                 </tr>
-                <tr>
-                  <td>1</td>
-                  <td>Agregado</td>
-                  <td class='cantidad'>
-                    <button class='decremento'>-</button>
-                    <p class='texto-cantidad'>0</p>
-                    <button class='incremento'>+</button>
+                <tr className={styles.tr}>
+                  <td className={styles.td}>1</td>
+                  <td className={styles.td}>Agregado</td>
+                  <td className={styles.td} className={styles.cantidad}>
+                    <button className={styles.decremento}>-</button>
+                    <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
+                    <button className={styles.incremento}>+</button>
                   </td>
-                  <td>1.000$</td>
-                  <td class='celda-especial'>
+                  <td className={styles.td}>1.000$</td>
+                  <td className={`${styles.td} ${styles.celdaEspecial}`}>
                     <img
-                      class='img-quitar'
+                      className={styles.imgQuitar}
                       src='/IMG/SVG/x-square.svg'
                     />
                   </td>
                 </tr>
-                <tr>
-                  <td>1</td>
-                  <td>Agregado</td>
-                  <td class='cantidad'>
-                    <button class='decremento'>-</button>
-                    <p class='texto-cantidad'>0</p>
-                    <button class='incremento'>+</button>
+                <tr className={styles.tr}>
+                  <td className={styles.td}>1</td>
+                  <td className={styles.td}>Agregado</td>
+                  <td className={styles.td} className={styles.cantidad}>
+                    <button className={styles.decremento}>-</button>
+                    <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
+                    <button className={styles.incremento}>+</button>
                   </td>
-                  <td>1.000$</td>
-                  <td class='celda-especial'>
+                  <td className={styles.td}>1.000$</td>
+                  <td className={`${styles.td} ${styles.celdaEspecial}`}>
                     <img
-                      class='img-quitar'
+                      className={styles.imgQuitar}
                       src='/IMG/SVG/x-square.svg'
                     />
                   </td>
                 </tr>
-                <tr>
-                  <td>IVA</td>
-                  <td class='celda-sinbordes'></td>
-                  <td class='celda-sinbordes'></td>
-                  <td class='celda-sinbordes-total'>16%</td>
+                <tr className={styles.tr}>
+                  <td className={styles.td}>IVA</td>
+                  <td className={`${styles.td} ${styles.celdasSinBordes}`}></td>
+                  <td className={`${styles.td} ${styles.celdasSinBordes}`}></td>
+                  <td className={`${styles.td} ${styles.celdasSinBordesTotal}`}>16%</td>
                 </tr>
-                <tr>
-                  <td>Total</td>
-                  <td class='celda-sinbordes'></td>
-                  <td class='celda-sinbordes'></td>
-                  <td class='celda-sinbordes-total'>Total</td>
+                <tr className={styles.tr}>
+                  <td className={styles.td}>Total</td>
+                  <td className={`${styles.td} ${styles.celdasSinBordes}`}></td>
+                  <td className={`${styles.td} ${styles.celdasSinBordes}`}></td>
+                  <td className={`${styles.td} ${styles.celdasSinBordesTotal}`}>Total</td>
                 </tr>
               </tbody>
             </table>
-            <section class='container-opacidad'>
-              <h1 class='titulo-metodo-pago'>Metodo de Pago</h1>
-              <section class='contenedor-metodo-pago'>
-                <label>
-                  <input type='checkbox' id='cbox1' value='tarjeta-debito' />
-                  Este es mi primer checkbox
+            <section className={styles.containerOpacidad}>
+              <h1 className={styles.tituloMetodoPago}>Metodo de Pago</h1>
+              <section className={styles.contenedorMetodoPago}>
+                <label className={styles.label}>
+                  <input className={styles.input} type='checkbox' id='cbox1' value='tarjeta-debito' />
+                  Tarjeta
                 </label>
-                <label>
-                  <input type='checkbox' id='cbox1' value='tarjeta-debito' />
-                  Este es mi primer checkbox
+                <label className={styles.label}>
+                  <input className={styles.input} type='checkbox' id='cbox1' value='tarjeta-debito' />
+                  Pagomovil
                 </label>
-                <label>
-                  <input type='checkbox' id='cbox1' value='tarjeta-debito' />
-                  Este es mi primer checkbox
+                <label className={styles.label}>
+                  <input className={styles.input} type='checkbox' id='cbox1' value='tarjeta-debito' />
+                  Divisa
                 </label>
               </section>
             </section>
-            <section class='container-opacidad'>
-              <h1 class='titulo-pago'>¿El Cliente Realizo el Pago?</h1>
-              <section class='contenedor-pago'>
-                <label class='label-pago'>
-                  <input type='checkbox' id='cbox1' value='tarjeta-debito' />
+            <section className={styles.containerOpacidad}>
+              <h1 className={styles.tituloPago}>¿El Cliente Realizo el Pago?</h1>
+              <section className={styles.contenedorPago}>
+                <label className={styles.labelPago}>
+                  <input className={styles.input} type='checkbox' id='cbox1' value='tarjeta-debito' />
                   Si
                 </label>
-                <label class='label-pago'>
-                  <input type='checkbox' id='cbox1' value='tarjeta-debito' />
+                <label className={styles.labelPago}>
+                  <input className={styles.input} type='checkbox' id='cbox1' value='tarjeta-debito' />
                   No
                 </label>
               </section>
             </section>
-            <button name='facturar' class='boton-factura'>
-              Facturar
-            </button>
+            <EnlaceFactura />
           </form>
         </article>
       </section>
-      <script type='text/javascript' src='Assets/JS/buscador.mjs'></script>
-      <script type='text/javascript' src='Assets/JS/fecha.mjs'></script>
     </body>
     </>
   );

@@ -12,7 +12,7 @@ export default function Index() {
         <title>Inicio de Usuario - Sistema de Facturación</title>
         <link rel="favicon" href="./favicon.ico" type="image/ico" />
       </head>
-      <body>
+      <body className={styles.body}>
         <header className={styles.cabezera}>
           <section className={styles.contenedorTitulo}>
             <h1 className={styles.tituloHeader}>Inicio de Usuario</h1>

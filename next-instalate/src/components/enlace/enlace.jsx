@@ -3,6 +3,7 @@ import Image from "next/image";
 import stylesIndex from '../../app/styles-index.module.css';
 import styleClienteRegistrado from '../../app/cliente-registrado/styles-clienteregistrado.module.css';
 import styleClienteNoRegistrado from '../../app/registro-de-cliente/styles-registrodecliente.module.css';
+import stylesFacturar from '../../app/facturar/styles-facturar.module.css';
 import styleListaDeCodigos from '../../app/lista-de-codigos/styles-listadecodigos.module.css';
 
 export function EnlaceIngresarCliente() {
@@ -53,32 +54,47 @@ export function EnlaceRegistrado() {
   );
 }
 
-export function ListadoCodigos() {
+export function VolverRegistroCliente() {
   return (
-    <Link class='dropdown-link' styleClienteRegistrado={{ textDecoration: 'none' }} href='/listadecodigos'>
+    <Link className={stylesFacturar.dropdownLink} styleClienteRegistrado={{ textDecoration: 'none' }} href='/cliente-registrado'>
                  <Image
                     width={20}
                     height={20}
                     alt='projects.svg'
                     src='/IMG/SVG/projects.svg'
-                    class='dropdown-icon'
+                    className={stylesFacturar.dropdownIcon}
                   />
-      <span class="dropdown-span" styleClienteRegistrado={{ color: 'rgb(184, 187, 191)' }}>Listado de Codigos</span>
+      <span className={stylesFacturar.dropdownSpan} styleClienteRegistrado={{ color: 'rgb(184, 187, 191)' }}>Volver a Cliente Ya Registrado</span>
+    </Link>
+  );
+}
+
+export function ListadoCodigos() {
+  return (
+    <Link className={stylesFacturar.dropdownLink} styleClienteRegistrado={{ textDecoration: 'none' }} href='/lista-de-codigos'>
+                 <Image
+                    width={20}
+                    height={20}
+                    alt='projects.svg'
+                    src='/IMG/SVG/projects.svg'
+                    className={stylesFacturar.dropdownIcon}
+                  />
+      <span className={stylesFacturar.dropdownSpan} styleClienteRegistrado={{ color: 'rgb(184, 187, 191)' }}>Listado de Codigos</span>
     </Link>
   );
 }
 
 export function CerrarSesionMenu() {
   return (
-    <Link class='dropdown-link' styleClienteRegistrado={{ textDecoration: 'none' }} href='/'>
+    <Link className={stylesFacturar.dropdownLink} styleClienteRegistrado={{ textDecoration: 'none' }} href='/'>
                       <Image
                     width={20}
                     height={20}
                     alt='exit.png'
                     src='/IMG/SVG/exit.png'
-                    class='dropdown-icon'
+                    className={stylesFacturar.dropdownIcon}
                   />
-      <span class="dropdown-span" styleClienteRegistrado={{ color: 'rgb(184, 187, 191)' }}>Cerrar Sesion</span>
+      <span className={stylesFacturar.dropdownSpan} styleClienteRegistrado={{ color: 'rgb(184, 187, 191)' }}>Cerrar Sesión</span>
     </Link>
   );
 }
@@ -86,7 +102,18 @@ export function CerrarSesionMenu() {
 export function EnlaceCerrarSesion() {
     return (
     <Link href='/'>
-      <button type="submit" className={styleClienteNoRegistrado.botonRegcliente}>Cerrar Sesion</button>
+      <button type="submit" className={styleClienteNoRegistrado.botonRegcliente}>Cerrar Sesión</button>
     </Link>
   );
+}
+
+export function EnlaceFactura() {
+  return (
+    <Link href='/factura'>
+      <button type="submit" name='facturar' className={stylesIndex.botonEnviar} style={{ width: "14rem" }}>
+              Facturar
+      </button>
+      </Link>
+
+  )
 }

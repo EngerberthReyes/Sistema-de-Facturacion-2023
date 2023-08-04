@@ -1,35 +1,9 @@
 @font-face {
   font-family: ProximaNovaFont;
-  src: url(../Fonts/ProximaNovaFont.otf) format("opentype");
+  src: url(../ProximaNovaFont.otf) format("opentype");
 }
 
-::-webkit-scrollbar {
-  width: 18px;
-}
-
-::-webkit-scrollbar-track {
-  border: 2px solid #00f;
-  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5) inset;
-}
-
-::-webkit-scrollbar-thumb {
-  border-radius: 5px;
-  border: 2px dashed #ffffff;
-  background: linear-gradient(45deg, #0f1785, #1e4aaa);
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-* {
-  margin: 0;
-  box-sizing: border-box;
-  padding: 0;
-  word-break: break-all;
-}
-
-body {
+.body {
   font-family: ProximaNovaFont, sans-serif, arial;
   background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
   background-size: cover;
@@ -38,7 +12,7 @@ body {
   overflow: hidden;
 }
 
-.contenedor-principal {
+.contenedorPrincipal {
   width: 99%;
   display: flex;
   flex-direction: column;
@@ -51,17 +25,17 @@ body {
   border: 1px solid #ffffff;
 }
 
-.tabla-contenedor {
+.tablaContenedor {
   margin: 10px 0 10px 0;
   text-align: center;
   overflow-y: scroll;
   height: 37rem;
 }
 
-table,
-td,
-tr,
-th {
+.table,
+.td,
+.tr,
+.th {
   border: 2px solid #ffffff;
   background: black;
   border-collapse: collapse;
@@ -72,17 +46,17 @@ th {
   color: #ffffff;
 }
 
-.celda-sinbordes {
+.celdaSinbordes {
   border: none;
 }
 
-.celda-sinbordes-total {
+.celdaSinbordesTotal {
   width: 19%;
   border: none;
 }
 
-p,
-h1 {
+.p,
+.h1 {
   color: #ffffff;
   text-align: center;
   margin-bottom: 10px;
@@ -90,7 +64,7 @@ h1 {
   font-size: 20px;
 }
 
-.contenedor-flex {
+.contenedorFlex {
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -99,7 +73,7 @@ h1 {
   margin-bottom: 10px;
 }
 
-.titulos-contenedor {
+.titulosContenedor {
   width: 95%;
   height: 40px;
   display: flex;
@@ -108,13 +82,13 @@ h1 {
   align-items: center;
 }
 
-h1,
+.h1,
 .titulo {
   margin-top: 10px;
   font-size: 35px;
 }
 
-.titulo-h1 {
+.tituloH1 {
   margin-bottom: 16px;
 }
 
@@ -125,14 +99,14 @@ h1,
   border: 2px solid #ffffff;
 }
 
-.titulo-factura {
+.tituloFactura {
   font-size: 25px;
   background: #000000;
   padding: 10px;
   border: 2px solid #ffffff;
 }
 
-.boton-factura {
+.botonFactura {
   font-weight: bold;
   color: #000;
   font-size: 1rem;
@@ -144,24 +118,24 @@ h1,
   box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
 }
 
-.boton-factura:hover {
+.botonFactura:hover {
   box-shadow: 0.5em 0.5rem 1rem #fff, -0.5em -0.5rem 1rem #ccc;
   background: #000;
   color: #fff;
 }
 
-.boton-factura:active {
+.botonFactura:active {
   transform: scale(0.9);
   box-shadow: 0.2rem 0.2rem 1rem #fff, inset -0.2rem -0.2rem 1rem #ccc;
 }
 
 @media screen and (max-width: 1260px) {
-  .contenedor-principal {
+  .contenedorPrincipal {
     display: flex;
     flex-wrap: wrap;
   }
 
-  .tabla-contenedor {
+  .tablaContenedor {
     margin: 0 0 10px 0;
     display: flex;
     justify-content: center;

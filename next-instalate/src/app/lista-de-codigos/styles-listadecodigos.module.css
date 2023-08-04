@@ -13,7 +13,7 @@
 }
 
 .contenedorPrincipal {
-  width: 99%;
+  width: 79rem;
   display: flex;
   flex-direction: column;
   background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
