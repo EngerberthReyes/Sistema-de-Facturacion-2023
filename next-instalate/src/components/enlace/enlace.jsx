@@ -17,7 +17,7 @@ export function EnlaceIngresarCliente() {
 export function EnlaceIngresarClienteDos() {
   return (
     <Link href='/cliente-registrado'>
-      <button type="submit" className={styleClienteNoRegistrado.btnEnviar}>Ingresar</button>
+      <button type="submit" className={styleClienteNoRegistrado.btnEnviar}>Registrar</button>
     </Link>
   );
 }
