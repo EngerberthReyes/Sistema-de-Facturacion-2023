@@ -4,22 +4,25 @@ import head from "next/head";
 import styles from "./styles-index.module.css";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useForm } from 'react-hook-form';
 
 export default function Index() {
 
-  const [nombreUsuario, setNombreUsuario] = useState();
+  const { register, handleSubmit, formState: {
+    errors
+  }, reset } = useForm();
 
-  const handleChange = (e) => {
-    e.preventDefault();
-    setNombreUsuario({...nombreUsuario, [e.target.name]: e.target.value});
-  };
+  const enrutador = useRouter();
 
-  const router = useRouter();
+  const onSubmit = handleSubmit((data) => {
+              console.log(data)
 
-    const handleSubmit = () => {
-    router.push("/cliente-registrado");
-    console.log(nombreUsuario)
-  };
+                reset();
+
+                enrutador.push("/cliente-registrado")
+            })
+
+  console.log(errors)
 
   return (
     <>
@@ -35,22 +38,30 @@ export default function Index() {
         </header>
         <section className={styles.contenedorGeneral}>
           <section className={styles.contenedorInicio}>
-            <form method="POST" onSubmit={handleSubmit}>
+            <form method="POST" onSubmit={onSubmit}>
               <section className={styles.contenedorFormulario}>
                 <section className={styles.contenedorInputs}>
                   <h1 className={styles.titulo}>Iniciar Usuario</h1>
-                  <label className={styles.label} for="Nombre">
+                  <label className={styles.label} htmlFor="Nombre">
                     Nombre de Usuario
                   </label>
                   <input
-                    onChange={handleChange}
+                    { ...register('nombreUsuario', {
+                      required: {
+                        value: true,
+                        message: "El Nombre de Usuario es Requerido"
+                      },
+                      minLength: {
+                        value: 2,
+                        message: "El Nombre de Usuario Debe Tener Como Minimo 2 Caracteres"
+                      }
+                    }) }
                     className={styles.input}
                     id="Nombre"
-                    name="Nombre de Usuario"
                     type="text"
                     placeholder="Introduzca Su Nombre de Usuario"
-                    required
                   />
+                  {errors.nombreUsuario && <p className={styles.errorInput}>{errors.nombreUsuario.message}</p>}
                   <section className={styles.contenedorBotonFormulario}>
                     <button className={styles.botonEnviar}>Ingresar</button>
                   </section>
@@ -61,7 +72,7 @@ export default function Index() {
         </section>
         <footer className={styles.footer}>
           <p className={styles.textoFooter}>
-            Sistema de Factuación. Versión 0.6 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 0.7 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>

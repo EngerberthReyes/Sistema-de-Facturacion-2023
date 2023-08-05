@@ -192,6 +192,7 @@
   justify-self: center;
   align-self: center;
   text-align: center;
+  word-break: break-word;
   color: #ffffff;
   font-size: 20px;
   margin: 0 10px;
@@ -199,6 +200,16 @@
 
 .label:hover {
   color: #fffffff;
+}
+
+.errorInput {
+    color: #ff0000;
+    background: #000000e8;
+    font-size: 20px;
+    font-size: 1rem;
+    border-radius: 14px;
+    padding: 10px;
+    word-break: break-word;
 }
 
 @media screen and (max-width: 1066px) {
