@@ -54,6 +54,29 @@
   color: #ffffff;
 }
 
+.contenedorCedulaInput {
+      width: 37.5rem;
+    display: flex;
+    align-items: center;
+    column-gap: 1rem;
+}
+
+.selecion {
+    width: 5rem;
+  background: #e5e1e1;
+  font-weight: bold;
+  color: #000;
+  font-size: 1rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 1s ease;
+  box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
+  margin: 17px 0 10px 0;
+  outline: none;
+  font-family: "ProximaNovaFont";
+}
+
 .contenedorGeneral {
   display: flex;
   position: relative;
@@ -127,7 +150,7 @@
   position: relative;
   bottom: 0.5rem;
   text-align: center;
-  width: 21rem;
+  width: 26rem;
   font-size: 17px;
   padding: 4px;
   margin-bottom: -9px;

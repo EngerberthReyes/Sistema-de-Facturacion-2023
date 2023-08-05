@@ -25,6 +25,14 @@ export default function ClienteRegistrado() {
     enrutador.push("/facturar");
   });
 
+  const destruirSesion = () => {
+
+    enrutador.push('/')
+
+  }
+
+  const nuevoCliente = () => { enrutador.push("/registro-de-cliente") }
+ 
   console.log(errors);
 
   return (
@@ -43,21 +51,17 @@ export default function ClienteRegistrado() {
           <section className={style.contenedorBotonesEnlace}>
             <button className={style.botonUsuario}>Usuario:</button>
             <section>
-              <form method="POST" onSubmit={onSubmit}>
-                <Link href="/registro-de-cliente">
+              <form method="POST"  onSubmit={nuevoCliente} /* onSubmit={onSubmit} */>
                   <button className={style.botonRegcliente}>
                     ¿Nuevo Cliente?
                   </button>
-                </Link>
               </form>
             </section>
             <section>
-              <form method="POST" onSubmit={onSubmit}>
-                <Link href="/">
+              <form method="POST" onSubmit={destruirSesion}>
                   <button className={style.botonRegcliente}>
                     Cerrar Sesión
                   </button>
-                </Link>
               </form>
             </section>
           </section>
@@ -70,27 +74,34 @@ export default function ClienteRegistrado() {
                   <h1 className={style.titulo}>
                     Ingresar Cliente Ya Registrado
                   </h1>
-                  <label className={style.label} htmlFor="Cedula">
-                    Nro de Cédula: [V - E]
-                  </label>
-                  <input
-                    className={style.input}
-                    {...register("cedula", {
-                      required: {
-                        value: true,
-                        message: "La Cedula es Requerida",
-                      },
-                      minLength: {
+                  <label className={style.label} for="Cedula">Nro de Cédula del Cliente: (8 Caracteres Min - Max)</label>
+<section className={style.contenedorCedulaInput}>
+<select className={style.selecion}>
+  <option>V</option>
+  <option>E</option>
+</select>
+<input className={style.input}
+  {...register("cedula", {
+    required: {
+      value: true,
+      message: "Debe Introducir Una Cedula",
+    },
+    minLength: {
+      value: 8,
+        message: "La Cedula Debe Tener 8 Caracteres Numericos [Caracter Oficial]"
+    },
+                          maxLength: {
                         value: 8,
-                        message:
-                          "La Cedula Debe Tener Como Minimo 8 Caracteres [Caracter Oficial]",
-                      },
-                    })}
+                                                message:
+                          "La Cedula Debe Tener 8 Caracteres Numericos [Caracter Oficial]",
+                      }
+  })}
                     type="number"
                     id="Cedula"
-                    placeholder="Numero de Cédula del Cliente"
+                    placeholder="Ejem: 30434485"
                   />
-                  {errors.cedula && (
+                                                      </section>
+                                    {errors.cedula && (
                     <p className={style.errorInput}>{errors.cedula.message}</p>
                   )}
                   <section className={style.contenedorBotonFormulario}>

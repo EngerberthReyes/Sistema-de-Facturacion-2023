@@ -3,10 +3,6 @@
 import Image from "next/image";
 import head from "next/head";
 import style from "./styles-registrodecliente.module.css";
-import {
-  EnlaceCerrarSesion,
-  EnlaceRegistrado
-} from "@/components/enlace/enlace.jsx";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import Link from "next/link";
@@ -29,6 +25,13 @@ export default function RegistroDeCliente() {
     enrutador.push("/facturar");
   });
 
+  const romperSesion = () => { enrutador.push("/"); }
+
+  const clienteRegistrado = () => {
+
+    enrutador.push("/cliente-registrado");
+  };
+
   console.log(errors);
 
   return (
@@ -47,10 +50,14 @@ export default function RegistroDeCliente() {
               Usuario:
             </button>
             <section>
-              <EnlaceRegistrado />
+            <form method="POST" onSubmit={clienteRegistrado}>
+              <button className={style.botonRegcliente}>¿Cliente Ya Registrado?</button>
+              </form>
             </section>
             <section>
-              <EnlaceCerrarSesion />
+            <form method="POST" onSubmit={romperSesion}>
+               <button className={style.botonRegcliente}>Cerrar Sesión</button>
+            </form>
             </section>
           </section>
         </header>
@@ -166,7 +173,7 @@ export default function RegistroDeCliente() {
         </section>
         <footer className={style.footer}>
           <p className={style.textoFooter}>
-            Sistema de Factuación. Versión 0.6 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 0.7 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>
