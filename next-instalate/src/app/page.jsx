@@ -7,18 +7,18 @@ import { useRouter } from "next/navigation";
 
 export default function Index() {
 
-  const [mensaje, setMensaje] = useState();
+  const [nombreUsuario, setNombreUsuario] = useState();
 
   const handleChange = (e) => {
     e.preventDefault();
-    setMensaje({ ...mensaje, [e.target.name]: e.target.value });
+    setNombreUsuario({...nombreUsuario, [e.target.name]: e.target.value});
   };
 
   const router = useRouter();
 
     const handleSubmit = () => {
-    router.push("../cliente-registrado");
-        console.log(mensaje)
+    router.push("/cliente-registrado");
+    console.log(nombreUsuario)
   };
 
   return (
