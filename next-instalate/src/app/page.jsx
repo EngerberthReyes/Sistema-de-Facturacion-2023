@@ -1,11 +1,26 @@
 "use client";
 
-import Image from "next/image";
 import head from "next/head";
 import styles from "./styles-index.module.css";
-import { EnlaceIngresarCliente } from "@/components/enlace/enlace.jsx";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function Index() {
+
+  const [mensaje, setMensaje] = useState();
+
+  const handleChange = (e) => {
+    e.preventDefault();
+    setMensaje({ ...mensaje, [e.target.name]: e.target.value });
+  };
+
+  const router = useRouter();
+
+    const handleSubmit = () => {
+    router.push("../cliente-registrado");
+        console.log(mensaje)
+  };
+
   return (
     <>
       <head>
@@ -20,21 +35,24 @@ export default function Index() {
         </header>
         <section className={styles.contenedorGeneral}>
           <section className={styles.contenedorInicio}>
-            <form>
+            <form method="POST" onSubmit={handleSubmit}>
               <section className={styles.contenedorFormulario}>
                 <section className={styles.contenedorInputs}>
                   <h1 className={styles.titulo}>Iniciar Usuario</h1>
-                  <label className={styles.label} for="Nombre">Nombre de Usuario</label>
+                  <label className={styles.label} for="Nombre">
+                    Nombre de Usuario
+                  </label>
                   <input
+                    onChange={handleChange}
                     className={styles.input}
                     id="Nombre"
-                    name="nombre"
+                    name="Nombre de Usuario"
                     type="text"
                     placeholder="Introduzca Su Nombre de Usuario"
                     required
                   />
                   <section className={styles.contenedorBotonFormulario}>
-                    <EnlaceIngresarCliente />
+                    <button className={styles.botonEnviar}>Ingresar</button>
                   </section>
                 </section>
               </section>

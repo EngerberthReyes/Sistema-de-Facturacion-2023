@@ -14,7 +14,7 @@ export default function RegistroDeCliente() {
         <title>Registro de Cliente - Sistema de Facturación</title>
         <link rel="favicon" href="./icon.png" type="image/png" />
       </head>
-      <body>
+      <body className={style.body}>
         <header className={style.cabezera}>
           <section className={style.contenedorTitulo}>
             <h1 className={style.tituloHeader}>Registro de Cliente</h1>

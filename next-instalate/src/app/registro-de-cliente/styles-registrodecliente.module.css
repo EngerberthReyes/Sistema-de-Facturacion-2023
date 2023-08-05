@@ -15,7 +15,7 @@
   margin: 0;
   height: 100vh;
   text-align: justify;
-  background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
+  background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
   background-size: cover;
   min-height: 100vh;
   overflow: hidden;
@@ -61,8 +61,6 @@
 .contenedorGeneral {
   display: flex;
   position: relative;
-  background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
-  background-size: cover;
   width: 100%;
   height: 84vh;
   justify-content: center;
@@ -73,13 +71,13 @@
   background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
   background-size: cover;
   display: flex;
-  position: absolute;
-  top: 21.5rem;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  align-items: center;
-  justify-content: center;
-  width: 97%;
+    position: relative;
+    top: 19.7rem;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    align-items: center;
+    justify-content: center;
+    width: 78rem;
   padding: 13px;
   height: 94%;
   flex-flow: column wrap;
@@ -99,6 +97,7 @@
 
 .contenedorInputs {
   display: flex;
+  margin: 1rem 0 0 0;
   flex-flow: column wrap;
 }
 
@@ -238,6 +237,7 @@
     display: flex;
     flex-wrap: wrap;
     height: auto;
+    padding: 5px 0;
   }
 
   .titulo {
@@ -254,10 +254,13 @@
   }
 
   .contenedorFormulario {
-    width: 90%;
+        height: 38rem;
     display: flex;
-    height: 46%;
+    position: relative;
+    overflow-y: scroll;
     flex-direction: row;
+    top: 17.4rem;
+    width: 30rem;
   }
 
   .contenedorInputs {
@@ -265,11 +268,11 @@
     display: flex;
     align-items: center;
     position: relative;
-    right: 12px;
+    justify-content: center;
   }
 
   .label[for="Cedula"] {
-    width: 48%;
+    width: 52%;
     margin-top: 10px;
     text-align: center;
   }
