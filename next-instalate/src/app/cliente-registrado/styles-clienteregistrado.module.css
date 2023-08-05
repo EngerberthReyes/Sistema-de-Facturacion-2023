@@ -127,7 +127,7 @@
   position: relative;
   bottom: 0.5rem;
   text-align: center;
-  width: 18rem;
+  width: 21rem;
   font-size: 17px;
   padding: 4px;
   margin-bottom: -9px;
@@ -216,11 +216,11 @@
 }
 
 .errorInput {
-    color: #ff0000;
+    color: #ffeb3b;
     background: #000000e8;
-    font-size: 20px;
     font-size: 1rem;
     border-radius: 14px;
+    align-self: center;
     padding: 10px;
     word-break: break-word;
 }
