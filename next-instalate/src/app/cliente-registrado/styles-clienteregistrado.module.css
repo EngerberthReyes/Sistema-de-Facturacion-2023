@@ -94,7 +94,7 @@
   background-size: cover;
   display: flex;
   position: absolute;
-  top: 48%;
+  top: 20rem;
   left: 50%;
   transform: translate(-50%, -50%);
   align-items: center;
@@ -273,8 +273,12 @@
     width: 100%;
   }
 
-  .contenedorFormulario {
+  .contenedorCedulaInput {
     width: 25.5rem;
+  }
+
+  .contenedorFormulario {
+    width: 29.5rem;
     display: flex;
     height: 33rem;
     flex-direction: row;
