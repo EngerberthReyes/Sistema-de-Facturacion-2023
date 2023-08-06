@@ -8,9 +8,9 @@ import {
   ListadoCodigos,
   CerrarSesionMenu,
   VolverRegistroCliente,
-  EnlaceFactura,
 } from '@/components/enlace/enlace.jsx';
 import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation"
 
 export default function Facturar() {
 
@@ -19,6 +19,7 @@ export default function Facturar() {
     handleSubmit,
     formState: { errors },
     reset,
+    watch
   } = useForm();
 
   const enturador = useRouter();
@@ -30,6 +31,10 @@ export default function Facturar() {
     enturador.push("/factura");
 
   })
+
+  console.log(errors)
+
+  const detruirSesion = () => enturador.push("/");
 
 
   return (
@@ -72,7 +77,30 @@ export default function Facturar() {
                   <ListadoCodigos />
                 </li>
                 <li className={styles.dropdownLista}>
-                  <CerrarSesionMenu />
+
+                      <a
+      className={styles.dropdownLink}
+      styleClienteRegistrado={{ textDecoration: "none" }}
+      href="/"
+    >
+      <Image
+        width={20}
+        height={20}
+        alt="exit.png"
+        src="/IMG/SVG/exit.png"
+        className={styles.dropdownIcon}
+      />
+      <span
+        className={styles.dropdownSpan}
+        styleClienteRegistrado={{ color: "rgb(184, 187, 191)" }}
+      >
+      <form method="POST" onSubmit={detruirSesion}>
+      <button>
+        Cerrar Sesión
+         </button>
+         </form>
+      </span>
+    </a>
                 </li>
               </ul>
             </section>
@@ -520,36 +548,50 @@ export default function Facturar() {
                 <section className={styles.contenedorMetodoPago}>
                   <label className={styles.label}>
                     <input
-                    onSubmit={onSubmit}
+                                        { ...register("metodo", {
+                      required: {
+                        value: true,
+                        message: "xd"
+                      }
+                    })}
                       className={styles.input}
                       type='checkbox'
-                      id='cbox1'
-                      value='tarjeta-debito'
+                      value='Tarjeta'
                     />
                     Tarjeta
                   </label>
                   <label className={styles.label}>
                     <input
-                    onSubmit={onSubmit}
+                      { ...register("metodo", {
+                      required: {
+                        value: true,
+                        message: "xd"
+                      }
+                    })}
                       className={styles.input}
                       type='checkbox'
-                      id='cbox1'
-                      value='tarjeta-debito'
+                      value='Pagomovil'
                     />
                     Pagomovil
                   </label>
                   <label className={styles.label}>
                     <input
-                    onSubmit={onSubmit}
+                                        { ...register("metodo", {
+                      required: {
+                        value: true,
+                        message: "Es necesario seleccionar una"
+                      }
+                    })}
                       className={styles.input}
                       type='checkbox'
-                      id='cbox1'
-                      value='tarjeta-debito'
+                      value='Divisa'
                     />
                     Divisa
                   </label>
                 </section>
+                {  errors.metodo && (<p className={styles.errorInput}>Debe Seleccionar Un Metodo de Pago</p>)}
               </section>
+              
               <section className={styles.containerOpacidad}>
                 <h1 className={styles.tituloPago}>
                   ¿El Cliente Realizo el Pago?
@@ -557,25 +599,62 @@ export default function Facturar() {
                 <section className={styles.contenedorPago}>
                   <label className={styles.labelPago}>
                     <input
-                    onSubmit={onSubmit}
+                    { ...register("pagoUno", {
+                      required: {
+                        value: true,
+
+                      }
+                  })}
                       className={styles.input}
                       type='checkbox'
-                      id='cbox1'
-                      value='tarjeta-debito'
+                      value='Si'
                     />
                     Si
                   </label>
                   <label className={styles.labelPago}>
                     <input
-                    onSubmit={onSubmit}
+                            { ...register("pagoDos", {
+                      required: false
+                    })}
                       className={styles.input}
                       type='checkbox'
-                      id='cbox1'
-                      value='tarjeta-debito'
+                      value='No'
                     />
                     No
                   </label>
                 </section>
+
+{(() => {
+  if     (watch("pagoUno") === 'Si' && watch("pagoDos") === 'No') {
+    
+    return (
+      <>
+      <p className={styles.errorInput}>No Puedes Seleccionar Ambas Opciones</p>
+      </>
+    );
+      
+  } else if (watch("pagoUno") === 'Si') {
+    return (
+      <p className={styles.errorInput}>El Cliente Sí Cancelo Su Compra</p>
+    );
+  } else if (watch("pagoDos") === 'No') {
+    return (
+      <>
+        <p className={styles.errorInput}>El Cliente No Ha Cancelado Su Compra</p>
+      </>
+    );
+
+  } else if (errors.pagoUno || errors.pagoDos) {
+    return (
+      <>
+      <p className={styles.errorInput}>¿El Cliente Cancelo Su Compra?</p>
+      </>
+    );
+  } else {
+    return null;
+  }
+})()}
+
               </section>
                     <button
                     onSubmit={onSubmit}

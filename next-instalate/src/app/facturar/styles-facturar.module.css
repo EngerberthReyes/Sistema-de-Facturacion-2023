@@ -307,6 +307,7 @@
 
 .contenedorPago {
   display: flex;
+  margin-bottom: 1rem;
   justify-content: space-around;
 }
 
@@ -448,10 +449,6 @@
   font-size: 1.6rem;
 }
 
-#fecha {
-  font-family: math;
-}
-
 .linkProducto {
   text-decoration: none;
 }
@@ -544,6 +541,16 @@
 .botonFactura:active {
   transform: scale(0.9);
   box-shadow: 0.2rem 0.2rem 1rem #fff, inset -0.2rem -0.2rem 1rem #ccc;
+}
+
+.errorInput {
+  color: #ffeb3b;
+  background: #000000e8;
+  font-size: 1rem;
+  align-self: center;
+  border-radius: 14px;
+  padding: 10px;
+  word-break: break-word;
 }
 
 @media screen and (max-width: 1260px) {
