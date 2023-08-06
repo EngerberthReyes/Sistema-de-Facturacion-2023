@@ -4,25 +4,27 @@ import head from "next/head";
 import styles from "./styles-index.module.css";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useForm } from 'react-hook-form';
+import { useForm } from "react-hook-form";
 
 export default function Index() {
-
-  const { register, handleSubmit, formState: {
-    errors
-  }, reset } = useForm();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm();
 
   const enrutador = useRouter();
 
   const onSubmit = handleSubmit((data) => {
-              console.log(data)
+    console.log(data);
 
-                reset();
+    reset();
 
-                enrutador.push("/cliente-registrado")
-            })
+    enrutador.push("/cliente-registrado");
+  });
 
-  console.log(errors)
+  console.log(errors);
 
   return (
     <>
@@ -46,22 +48,27 @@ export default function Index() {
                     Nombre de Usuario
                   </label>
                   <input
-                    { ...register('nombreUsuario', {
+                    {...register("nombreUsuario", {
                       required: {
                         value: true,
-                        message: "El Nombre de Usuario es Requerido"
+                        message: "El Nombre de Usuario es Requerido",
                       },
                       minLength: {
                         value: 2,
-                        message: "El Nombre de Usuario Debe Tener Como Minimo 2 Caracteres"
-                      }
-                    }) }
+                        message:
+                          "El Nombre de Usuario Debe Tener Como Minimo 2 Caracteres",
+                      },
+                    })}
                     className={styles.input}
                     id="Nombre"
                     type="text"
                     placeholder="Introduzca Su Nombre de Usuario"
                   />
-                  {errors.nombreUsuario && <p className={styles.errorInput}>{errors.nombreUsuario.message}</p>}
+                  {errors.nombreUsuario && (
+                    <p className={styles.errorInput}>
+                      {errors.nombreUsuario.message}
+                    </p>
+                  )}
                   <section className={styles.contenedorBotonFormulario}>
                     <button className={styles.botonEnviar}>Ingresar</button>
                   </section>

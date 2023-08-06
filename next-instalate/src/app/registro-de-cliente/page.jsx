@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import Image from "next/image";
 import head from "next/head";
@@ -8,7 +8,7 @@ import { useForm } from "react-hook-form";
 import Link from "next/link";
 
 export default function RegistroDeCliente() {
-    const {
+  const {
     register,
     handleSubmit,
     formState: { errors },
@@ -25,10 +25,11 @@ export default function RegistroDeCliente() {
     enrutador.push("/facturar");
   });
 
-  const romperSesion = () => { enrutador.push("/"); }
+  const romperSesion = () => {
+    enrutador.push("/");
+  };
 
   const clienteRegistrado = () => {
-
     enrutador.push("/cliente-registrado");
   };
 
@@ -46,18 +47,23 @@ export default function RegistroDeCliente() {
             <h1 className={style.tituloHeader}>Registro de Cliente</h1>
           </section>
           <section className={style.contenedorBotonesEnlace}>
-            <button className={style.botonUsuario} href="./clienteregistrado.html">
+            <button
+              className={style.botonUsuario}
+              href="./clienteregistrado.html"
+            >
               Usuario:
             </button>
             <section>
-            <form method="POST" onSubmit={clienteRegistrado}>
-              <button className={style.botonRegcliente}>¿Cliente Ya Registrado?</button>
+              <form method="POST" onSubmit={clienteRegistrado}>
+                <button className={style.botonRegcliente}>
+                  ¿Cliente Ya Registrado?
+                </button>
               </form>
             </section>
             <section>
-            <form method="POST" onSubmit={romperSesion}>
-               <button className={style.botonRegcliente}>Cerrar Sesión</button>
-            </form>
+              <form method="POST" onSubmit={romperSesion}>
+                <button className={style.botonRegcliente}>Cerrar Sesión</button>
+              </form>
             </section>
           </section>
         </header>
@@ -67,8 +73,11 @@ export default function RegistroDeCliente() {
               <section className={style.contenedorFormulario}>
                 <section className={style.contenedorInputs}>
                   <h1 className={style.titulo}>Registrar Un Nuevo Cliente</h1>
-                  <label className={style.label} for="Nombre">Nombre del Cliente (5 Caracteres Minimo)</label>
-                  <input className={style.input}
+                  <label className={style.label} for="Nombre">
+                    Nombre del Cliente (5 Caracteres Minimo)
+                  </label>
+                  <input
+                    className={style.input}
                     {...register("nombre", {
                       required: {
                         value: true,
@@ -87,9 +96,12 @@ export default function RegistroDeCliente() {
                   {errors.nombre && (
                     <p className={style.errorInput}>{errors.nombre.message}</p>
                   )}
-                  <label className={style.label} for="Apellido">Apellido del Cliente (5 Caracteres Minimo)</label>
-                  <input className={style.input}
-                                      {...register("apellido", {
+                  <label className={style.label} for="Apellido">
+                    Apellido del Cliente (5 Caracteres Minimo)
+                  </label>
+                  <input
+                    className={style.input}
+                    {...register("apellido", {
                       required: {
                         value: true,
                         message: "Debe Ingresar un Apellido",
@@ -97,50 +109,59 @@ export default function RegistroDeCliente() {
                       minLength: {
                         value: 5,
                         message:
-                          "El Apellido Debe Tener Como Minimo 5 Caracteres"
-                      }
+                          "El Apellido Debe Tener Como Minimo 5 Caracteres",
+                      },
                     })}
                     type="text"
                     id="Apellido"
                     placeholder="Ingrese el Apellido del Cliente"
                   />
-                                     {errors.apellido && (
-                    <p className={style.errorInput}>{errors.apellido.message}</p>
+                  {errors.apellido && (
+                    <p className={style.errorInput}>
+                      {errors.apellido.message}
+                    </p>
                   )}
-                  <label className={style.label} for="Cedula">Nro de Cédula del Cliente: (8 Caracteres Min - Max)</label>
-<section className={style.contenedorCedulaInput}>
-<select className={style.selecion}>
-  <option>V</option>
-  <option>E</option>
-</select>
-<input className={style.input}
-  {...register("cedula", {
-    required: {
-      value: true,
-      message: "Debe Introducir Una Cedula",
-    },
-    minLength: {
-      value: 8,
-        message: "La Cedula Debe Tener 8 Caracteres Numericos [Caracter Oficial]"
-    },
-                          maxLength: {
-                        value: 8,
-                                                message:
-                          "La Cedula Debe Tener 8 Caracteres Numericos [Caracter Oficial]",
-                      }
-  })}
-                    type="number"
-                    id="Cedula"
-                    placeholder="Ejem: 30434485"
-                  />
-                                                      </section>
-                                    {errors.cedula && (
+                  <label className={style.label} for="Cedula">
+                    Nro de Cédula del Cliente: (8 Caracteres Min - Max)
+                  </label>
+                  <section className={style.contenedorCedulaInput}>
+                    <select className={style.selecion}>
+                      <option>V</option>
+                      <option>E</option>
+                    </select>
+                    <input
+                      className={style.input}
+                      {...register("cedula", {
+                        required: {
+                          value: true,
+                          message: "Debe Introducir Una Cedula",
+                        },
+                        minLength: {
+                          value: 8,
+                          message:
+                            "La Cedula Debe Tener 8 Caracteres Numericos [Caracter Oficial]",
+                        },
+                        maxLength: {
+                          value: 8,
+                          message:
+                            "La Cedula Debe Tener 8 Caracteres Numericos [Caracter Oficial]",
+                        },
+                      })}
+                      type="number"
+                      id="Cedula"
+                      placeholder="Ejem: 30434485"
+                    />
+                  </section>
+                  {errors.cedula && (
                     <p className={style.errorInput}>{errors.cedula.message}</p>
                   )}
 
-                  <label className={style.label} for="Telefono">Nro de Telefono del Cliente: (11 Caracteres Min - Max)</label>
-                  <input className={style.input}
-                                      {...register("telefono", {
+                  <label className={style.label} for="Telefono">
+                    Nro de Telefono del Cliente: (11 Caracteres Min - Max)
+                  </label>
+                  <input
+                    className={style.input}
+                    {...register("telefono", {
                       required: {
                         value: true,
                         message: "Debe Introducir un Numero de Tenefono",
@@ -150,9 +171,9 @@ export default function RegistroDeCliente() {
                         message:
                           "El Numero de telefono debe tener 11 Caracteres Numericos",
                       },
-                                            maxLength: {
+                      maxLength: {
                         value: 11,
-                                                message:
+                        message:
                           "El Numero de telefono debe tener 11 Caracteres Numericos",
                       },
                     })}
@@ -160,11 +181,15 @@ export default function RegistroDeCliente() {
                     id="Telefono"
                     placeholder="Ejem: 04129999999"
                   />
-                                    {errors.telefono && (
-                    <p className={style.errorInput}>{errors.telefono.message}</p>
+                  {errors.telefono && (
+                    <p className={style.errorInput}>
+                      {errors.telefono.message}
+                    </p>
                   )}
                   <section className={style.contenedorBotonFormulario}>
-                     <button type="submit" className={style.btnEnviar}>Registrar</button>
+                    <button type="submit" className={style.btnEnviar}>
+                      Registrar
+                    </button>
                   </section>
                 </section>
               </section>
@@ -177,7 +202,6 @@ export default function RegistroDeCliente() {
             Reyes &copy;
           </p>
         </footer>
-        <script type="text/javascript" src="Assets/JS/main.js"></script>
       </body>
     </>
   );

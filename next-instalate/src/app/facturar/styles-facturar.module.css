@@ -3,7 +3,6 @@
   src: url(../ProximaNovaFont.otf) format("opentype");
 }
 
-
 .contenedorPosteriorInput::placeholder {
   text-align: center;
 }

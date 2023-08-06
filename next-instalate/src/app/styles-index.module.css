@@ -1,5 +1,3 @@
-/* Actualización Global 0.4 */
-
 /* @font-face se utiliza para precargar fuentes descargadas y guardadas en una carpeta para mostrarlas en un HTML sin recurrir a etiqueta <link> */
 
 @font-face {
@@ -10,8 +8,6 @@
 .input::placeholder {
   color: #000000;
 }
-
-/* Etiqueta Body, llamada por su etiqueta originaria, servira para agregar varias propiedades al mismo */
 
 .body {
   word-break: break-all;
@@ -199,21 +195,20 @@
 }
 
 .label:hover {
-  color: #fffffff;
+  color: #ffffff;
 }
 
 .errorInput {
-    color: #ffeb3b;
-    background: #000000e8;
-    font-size: 1rem;
-    align-self: center;
-    border-radius: 14px;
-    padding: 10px;
-    word-break: break-word;
+  color: #ffeb3b;
+  background: #000000e8;
+  font-size: 1rem;
+  align-self: center;
+  border-radius: 14px;
+  padding: 10px;
+  word-break: break-word;
 }
 
 @media screen and (max-width: 1066px) {
-  
   .body {
     text-align: center;
   }

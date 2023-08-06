@@ -26,13 +26,13 @@ export default function ClienteRegistrado() {
   });
 
   const destruirSesion = () => {
+    enrutador.push("/");
+  };
 
-    enrutador.push('/')
+  const nuevoCliente = () => {
+    enrutador.push("/registro-de-cliente");
+  };
 
-  }
-
-  const nuevoCliente = () => { enrutador.push("/registro-de-cliente") }
- 
   console.log(errors);
 
   return (
@@ -51,17 +51,18 @@ export default function ClienteRegistrado() {
           <section className={style.contenedorBotonesEnlace}>
             <button className={style.botonUsuario}>Usuario:</button>
             <section>
-              <form method="POST"  onSubmit={nuevoCliente} /* onSubmit={onSubmit} */>
-                  <button className={style.botonRegcliente}>
-                    ¿Nuevo Cliente?
-                  </button>
+              <form
+                method="POST"
+                onSubmit={nuevoCliente} /* onSubmit={onSubmit} */
+              >
+                <button className={style.botonRegcliente}>
+                  ¿Nuevo Cliente?
+                </button>
               </form>
             </section>
             <section>
               <form method="POST" onSubmit={destruirSesion}>
-                  <button className={style.botonRegcliente}>
-                    Cerrar Sesión
-                  </button>
+                <button className={style.botonRegcliente}>Cerrar Sesión</button>
               </form>
             </section>
           </section>
@@ -74,34 +75,38 @@ export default function ClienteRegistrado() {
                   <h1 className={style.titulo}>
                     Ingresar Cliente Ya Registrado
                   </h1>
-                  <label className={style.label} for="Cedula">Nro de Cédula del Cliente: (8 Caracteres Min - Max)</label>
-<section className={style.contenedorCedulaInput}>
-<select className={style.selecion}>
-  <option>V</option>
-  <option>E</option>
-</select>
-<input className={style.input}
-  {...register("cedula", {
-    required: {
-      value: true,
-      message: "Debe Introducir Una Cedula",
-    },
-    minLength: {
-      value: 8,
-        message: "La Cedula Debe Tener 8 Caracteres Numericos [Caracter Oficial]"
-    },
-                          maxLength: {
-                        value: 8,
-                                                message:
-                          "La Cedula Debe Tener 8 Caracteres Numericos [Caracter Oficial]",
-                      }
-  })}
-                    type="number"
-                    id="Cedula"
-                    placeholder="Ejem: 30434485"
-                  />
-                                                      </section>
-                                    {errors.cedula && (
+                  <label className={style.label} for="Cedula">
+                    Nro de Cédula del Cliente: (8 Caracteres Min - Max)
+                  </label>
+                  <section className={style.contenedorCedulaInput}>
+                    <select className={style.selecion}>
+                      <option>V</option>
+                      <option>E</option>
+                    </select>
+                    <input
+                      className={style.input}
+                      {...register("cedula", {
+                        required: {
+                          value: true,
+                          message: "Debe Introducir Una Cedula",
+                        },
+                        minLength: {
+                          value: 8,
+                          message:
+                            "La Cedula Debe Tener 8 Caracteres Numericos [Caracter Oficial]",
+                        },
+                        maxLength: {
+                          value: 8,
+                          message:
+                            "La Cedula Debe Tener 8 Caracteres Numericos [Caracter Oficial]",
+                        },
+                      })}
+                      type="number"
+                      id="Cedula"
+                      placeholder="Ejem: 30434485"
+                    />
+                  </section>
+                  {errors.cedula && (
                     <p className={style.errorInput}>{errors.cedula.message}</p>
                   )}
                   <section className={style.contenedorBotonFormulario}>

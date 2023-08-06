@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 
 const Reloj = () => {
-  const [hora, setHora] = useState('');
+  const [hora, setHora] = useState("");
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -13,8 +13,16 @@ const Reloj = () => {
       const hora = fechaActual.getHours() % 12 || 12;
       const minutos = fechaActual.getMinutes();
       const segundos = fechaActual.getSeconds();
-      const amPm = fechaActual.getHours() < 12 ? 'AM' : 'PM';
-      const horaFormateada = `${obtenerNumeroConCeros(dia)}-${obtenerNumeroConCeros(mes)}-${anio} ${diaEnLetras} ${obtenerNumeroConCeros(hora)}:${obtenerNumeroConCeros(minutos)}:${obtenerNumeroConCeros(segundos)} ${amPm}`;
+      const amPm = fechaActual.getHours() < 12 ? "AM" : "PM";
+      const horaFormateada = `${obtenerNumeroConCeros(
+        dia
+      )}-${obtenerNumeroConCeros(
+        mes
+      )}-${anio} ${diaEnLetras} ${obtenerNumeroConCeros(
+        hora
+      )}:${obtenerNumeroConCeros(minutos)}:${obtenerNumeroConCeros(
+        segundos
+      )} ${amPm}`;
       setHora(horaFormateada);
     }, 1000);
 
@@ -22,15 +30,19 @@ const Reloj = () => {
   }, []);
 
   const obtenerNumeroConCeros = (numero) => {
-    return numero.toString().padStart(2, '0');
+    return numero.toString().padStart(2, "0");
   };
 
   const obtenerDiaEnLetras = (dia) => {
-    const diasEnLetras = ['Dom', 'Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab'];
+    const diasEnLetras = ["Dom", "Lun", "Mar", "Mie", "Jue", "Vie", "Sab"];
     return diasEnLetras[dia];
   };
 
-  return <h2 class="titulo-posterior" style={{ fontFamily: 'math' }}>Fecha: {hora}</h2>;
+  return (
+    <h2 class="titulo-posterior" style={{ fontFamily: "math" }}>
+      Fecha: {hora}
+    </h2>
+  );
 };
 
 export default Reloj;
