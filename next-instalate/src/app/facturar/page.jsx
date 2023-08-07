@@ -9,6 +9,7 @@ import {
   CerrarSesionMenu,
   VolverRegistroCliente,
 } from '@/components/enlace/enlace.jsx';
+  import { useState } from 'react';
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation"
 
@@ -36,6 +37,16 @@ export default function Facturar() {
 
   const detruirSesion = () => enturador.push("/");
 
+  const [isButtonDisabled, setIsButtonDisabled] = useState(false);
+
+  const [checkBoxHabilitado, setCheckBoxHabilitado] = useState("funciona");
+
+  const handleChange = e => {
+
+    console.log(e.target.value)
+
+
+  }
 
   return (
     <>
@@ -548,10 +559,10 @@ export default function Facturar() {
                 <section className={styles.contenedorMetodoPago}>
                   <label className={styles.label}>
                     <input
+                    onChange={handleChange}
                                         { ...register("metodo", {
                       required: {
                         value: true,
-                        message: "xd"
                       }
                     })}
                       className={styles.input}
@@ -562,10 +573,10 @@ export default function Facturar() {
                   </label>
                   <label className={styles.label}>
                     <input
+                    onChange={handleChange}
                       { ...register("metodo", {
                       required: {
                         value: true,
-                        message: "xd"
                       }
                     })}
                       className={styles.input}
@@ -576,10 +587,10 @@ export default function Facturar() {
                   </label>
                   <label className={styles.label}>
                     <input
+                    onChange={() => handleChange}
                                         { ...register("metodo", {
                       required: {
                         value: true,
-                        message: "Es necesario seleccionar una"
                       }
                     })}
                       className={styles.input}
@@ -630,6 +641,7 @@ export default function Facturar() {
     return (
       <>
       <p className={styles.errorInput}>No Puedes Seleccionar Ambas Opciones</p>
+
       </>
     );
       
@@ -657,10 +669,10 @@ export default function Facturar() {
 
               </section>
                     <button
-                    onSubmit={onSubmit}
         name="facturar"
         className={styles.botonFactura}
         style={{ width: "14rem" }}
+        disabled={!isButtonDisabled}
       >
         Facturar
       </button>

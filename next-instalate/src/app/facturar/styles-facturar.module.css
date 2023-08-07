@@ -20,7 +20,7 @@
   background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
   background-size: cover;
   min-height: 100vh;
-  backdrop-filter: blur(2px);
+  /* backdrop-filter: blur(2px); */
   display: flex;
   justify-content: center;
   align-items: center;
