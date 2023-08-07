@@ -39,7 +39,7 @@ const [checkedElements, setCheckedElements] = useState([]);
 const [disableButtonPago, setDisableButtonPago] = useState(true);
 const [checkedElementsPago, setCheckedElementsPago] = useState([]);
 
-const falsexd = () => {
+const cancelarFacturar = () => {
     setDisableButton(true)
  
 }
@@ -665,7 +665,7 @@ const handleChangeCheckBoxPago = (e) => {
                       {...register("pagoDos", {
                         required: false,
                       })}
-                                          onClick={falsexd}
+                                          onClick={cancelarFacturar}
                       id="checkboxNo"
                       className={styles.input}
                       type="checkbox"
@@ -675,7 +675,7 @@ const handleChangeCheckBoxPago = (e) => {
                 </section>
                                 {watch("pagoDos") === "No" && (
                   <p className={styles.errorInput}>
-                    El Cliente No Ha Cancelado Su Compra y No Puede Facturar y Ambas Opciones Estan Marcadas.
+                    El Cliente No Ha Cancelado Su Compra y Por Favor No Tenga Ambas Opciones Estan Marcadas.
                   </p>
                 )}
               </section>
@@ -683,7 +683,7 @@ const handleChangeCheckBoxPago = (e) => {
                 name="facturar"
                 className={styles.botonFactura}
                 style={{ width: "14rem" }}
-                disabled={disableButton || disableButtonPago || falsexd}
+                disabled={disableButton || disableButtonPago}
               >
                 Facturar
               </button>
