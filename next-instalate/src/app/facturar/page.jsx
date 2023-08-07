@@ -1,86 +1,122 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import head from 'next/head';
-import styles from './styles-facturar.module.css';
-import Reloj from '@/components/fecha/Fecha.jsx';
+import Image from "next/image";
+import head from "next/head";
+import styles from "./styles-facturar.module.css";
+import Reloj from "@/components/fecha/Fecha.jsx";
 import {
   ListadoCodigos,
   CerrarSesionMenu,
   VolverRegistroCliente,
-} from '@/components/enlace/enlace.jsx';
-  import { useState } from 'react';
+} from "@/components/enlace/enlace.jsx";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { useRouter } from "next/navigation"
+import { useRouter } from "next/navigation";
 
 export default function Facturar() {
-
-    const {
+  const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
-    watch
+    watch,
   } = useForm();
 
   const enturador = useRouter();
 
   const onSubmit = handleSubmit((data) => {
-
     console.log(data);
 
     enturador.push("/factura");
+  });
 
-  })
-
-  console.log(errors)
+  console.log(errors);
 
   const detruirSesion = () => enturador.push("/");
 
-  const [isButtonDisabled, setIsButtonDisabled] = useState(false);
+const [disableButton, setDisableButton] = useState(true);
+const [checkedElements, setCheckedElements] = useState([]);
+const [disableButtonPago, setDisableButtonPago] = useState(true);
+const [checkedElementsPago, setCheckedElementsPago] = useState([]);
 
-  const [checkBoxHabilitado, setCheckBoxHabilitado] = useState("funciona");
+const falsexd = () => {
+    setDisableButton(true)
+ 
+}
 
-  const handleChange = e => {
+const handleChangeCheckBoxMetodo = (e) => {
+  const value = e.target.value;
+  let updatedCheckedElements = [];
 
-    console.log(e.target.value)
-
-
+  if (checkedElements.includes(value)) {
+    updatedCheckedElements = checkedElements.filter((element) => element !== value);
+  } else {
+    updatedCheckedElements = [...checkedElements, value];
   }
+
+  setCheckedElements(updatedCheckedElements);
+
+  if (updatedCheckedElements.length >= 2) {
+    setDisableButton(true);
+  } else {
+    setDisableButton(false);
+  }
+};
+
+const handleChangeCheckBoxPago = (e) => {
+  const value = e.target.value;
+  let updatedCheckedElementsPago = [];
+
+  if (checkedElementsPago.includes(value)) {
+    updatedCheckedElementsPago = checkedElementsPago.filter((element) => element !== value);
+  } else {
+    updatedCheckedElementsPago = [...checkedElementsPago, value];
+  }
+
+  setCheckedElementsPago(updatedCheckedElementsPago);
+
+  if (updatedCheckedElementsPago.length >= 1) {
+    setDisableButtonPago(false);
+  } else {
+    setDisableButtonPago(true);
+  }
+};
+
+
 
   return (
     <>
       <head>
         <title>Facturación - Sistema de Facturación</title>
-        <link rel='favicon' href='/icon.png' type='image/png' />
+        <link rel="favicon" href="/icon.png" type="image/png" />
       </head>
       <body className={styles.body}>
         <header className={styles.header}>
           <nav className={styles.navegacion}>
             <section className={styles.navegacionContenedor}>
               <h1 className={styles.navegacionTitulo}>Facturación. &copy;</h1>
-              <a href='#menu' className={styles.navegacionMenu}>
+              <a href="#menu" className={styles.navegacionMenu}>
                 <Image
                   width={20}
                   height={20}
-                  alt='menu.svg'
-                  src='/IMG/SVG/menu.svg'
+                  alt="menu.svg"
+                  src="/IMG/SVG/menu.svg"
                   className={styles.navIcon}
                 />
               </a>
               <a
-                href='#'
+                href="#"
                 className={`${styles.navegacionMenu} ${styles.navegacionMenuSegundo}`}
               >
                 <Image
                   width={20}
                   height={20}
-                  alt='close.svg'
-                  src='/IMG/SVG/close.svg'
+                  alt="close.svg"
+                  src="/IMG/SVG/close.svg"
                   className={styles.navegacionIcono}
                 />
               </a>
-              <ul className={styles.dropdown} id='menu'>
+              <ul className={styles.dropdown} id="menu">
                 <li className={styles.dropdownLista}>
                   <VolverRegistroCliente />
                 </li>
@@ -88,30 +124,27 @@ export default function Facturar() {
                   <ListadoCodigos />
                 </li>
                 <li className={styles.dropdownLista}>
-
-                      <a
-      className={styles.dropdownLink}
-      styleClienteRegistrado={{ textDecoration: "none" }}
-      href="/"
-    >
-      <Image
-        width={20}
-        height={20}
-        alt="exit.png"
-        src="/IMG/SVG/exit.png"
-        className={styles.dropdownIcon}
-      />
-      <span
-        className={styles.dropdownSpan}
-        styleClienteRegistrado={{ color: "rgb(184, 187, 191)" }}
-      >
-      <form method="POST" onSubmit={detruirSesion}>
-      <button>
-        Cerrar Sesión
-         </button>
-         </form>
-      </span>
-    </a>
+                  <a
+                    className={styles.dropdownLink}
+                    styleClienteRegistrado={{ textDecoration: "none" }}
+                    href="/"
+                  >
+                    <Image
+                      width={20}
+                      height={20}
+                      alt="exit.png"
+                      src="/IMG/SVG/exit.png"
+                      className={styles.dropdownIcon}
+                    />
+                    <span
+                      className={styles.dropdownSpan}
+                      styleClienteRegistrado={{ color: "rgb(184, 187, 191)" }}
+                    >
+                      <form method="POST" onSubmit={detruirSesion}>
+                        <button>Cerrar Sesión</button>
+                      </form>
+                    </span>
+                  </a>
                 </li>
               </ul>
             </section>
@@ -132,37 +165,37 @@ export default function Facturar() {
           <article className={styles.productoContenedor}>
             <input
               className={`${styles.input} ${styles.contenedorPosteriorInput}`}
-              id='buscador'
-              type='text'
-              placeholder='Buscar Productos y/o Codigo del Producto...'
+              id="buscador"
+              type="text"
+              placeholder="Buscar Productos y/o Codigo del Producto..."
             />
             <article className={styles.marcoProducto}>
               <a
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href='./registrodeproducto.html'
+                href="./registrodeproducto.html"
               >
                 <section className={styles.gridCuadradoProductoAgregar}>
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Banner/Patron.png'
+                    src="/IMG/Banner/Patron.png"
                     width={200}
                     height={200}
-                    alt='Agregar Producto.png'
+                    alt="Agregar Producto.png"
                   />
                   <p className={styles.pTituloProducto}>Agregar Producto</p>
                 </section>
               </a>
               <a
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href='./registrodeproducto.html'
+                href="./registrodeproducto.html"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Muerte.jpg'
+                    src="/IMG/Productos-Img/Muerte.jpg"
                     width={200}
                     height={200}
-                    alt='Muerte.jpg'
+                    alt="Muerte.jpg"
                   />
                   <h4 className={styles.h4}>Producto: Muerte</h4>
                   <h4 className={styles.h4}>[Album Musical]</h4>
@@ -173,15 +206,15 @@ export default function Facturar() {
               </a>
               <a
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href='./registrodeproducto.html'
+                href="./registrodeproducto.html"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Vida.jpg'
+                    src="/IMG/Productos-Img/Vida.jpg"
                     width={200}
                     height={200}
-                    alt='Vida.jpg'
+                    alt="Vida.jpg"
                   />
                   <h4 className={styles.h4}>Producto: Vida</h4>
                   <h4 className={styles.h4}>[Album Musica]</h4>
@@ -192,15 +225,15 @@ export default function Facturar() {
               </a>
               <a
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href='Porfiado'
+                href="Porfiado"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Porfiado.jpg'
+                    src="/IMG/Productos-Img/Porfiado.jpg"
                     width={200}
                     height={200}
-                    alt='Porfiado.jpg'
+                    alt="Porfiado.jpg"
                   />
                   <h4 className={styles.h4}>Producto: Porfiado</h4>
                   <h4 className={styles.h4}>[Album Musical]</h4>
@@ -213,15 +246,15 @@ export default function Facturar() {
               </a>
               <a
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href='./registrodeproducto.html'
+                href="./registrodeproducto.html"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/SX Vintage ST 57 Vintage.png'
+                    src="/IMG/Productos-Img/SX Vintage ST 57 Vintage.png"
                     width={200}
                     height={200}
-                    alt='SX Vintage ST 57 Vintage.png'
+                    alt="SX Vintage ST 57 Vintage.png"
                   />
                   <h4 className={styles.h4}>Producto:</h4>
                   <h4 className={styles.h4}>SX Vintage ST 57</h4>
@@ -232,15 +265,15 @@ export default function Facturar() {
               </a>
               <a
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href='./Descripciones/Bateria.html'
+                href="./Descripciones/Bateria.html"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Bateria.jpg'
+                    src="/IMG/Productos-Img/Bateria.jpg"
                     width={200}
                     height={200}
-                    alt='Bateria.jpg'
+                    alt="Bateria.jpg"
                   />
                   <h4 className={styles.h4}>Producto: Bateria</h4>
                   <p className={styles.pTituloProducto}>Precio: 473$</p>
@@ -249,15 +282,15 @@ export default function Facturar() {
               </a>
               <a
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href='./Descripciones/Piano.html'
+                href="./Descripciones/Piano.html"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Piano.jpg'
+                    src="/IMG/Productos-Img/Piano.jpg"
                     width={200}
                     height={200}
-                    alt='Piano.jpg'
+                    alt="Piano.jpg"
                   />
                   <h4 className={styles.h4}>Producto:</h4>
                   <h4 className={styles.h4}>Piano</h4>
@@ -267,15 +300,15 @@ export default function Facturar() {
               </a>
               <a
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href='Descripciones/Microfono.html'
+                href="Descripciones/Microfono.html"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Microfono.jpg'
+                    src="/IMG/Productos-Img/Microfono.jpg"
                     width={200}
                     height={200}
-                    alt='Microfono.jpg'
+                    alt="Microfono.jpg"
                   />
                   <h4 className={styles.h4}>Producto:</h4>
                   <h4 className={styles.h4}>Microfono</h4>
@@ -285,15 +318,15 @@ export default function Facturar() {
               </a>
               <a
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href='./Descripciones/Trompeta.html'
+                href="./Descripciones/Trompeta.html"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Trompeta.jpg'
+                    src="/IMG/Productos-Img/Trompeta.jpg"
                     width={200}
                     height={200}
-                    alt='Trompeta.jpg'
+                    alt="Trompeta.jpg"
                   />
                   <h4 className={styles.h4}>Producto: Trompeta</h4>
                   <p className={styles.pTituloProducto}>Precio: 820$</p>
@@ -303,7 +336,7 @@ export default function Facturar() {
             </article>
           </article>
           <article className={styles.tablaContenedor}>
-            <form method='POST' onSubmit={onSubmit} htmlFor='facturar'>
+            <form method="POST" onSubmit={onSubmit} htmlFor="facturar">
               <table className={styles.table}>
                 <thead>
                   <tr className={styles.tr}>
@@ -326,11 +359,11 @@ export default function Facturar() {
                     <td className={styles.td}>1.000$</td>
                     <td className={`${styles.td} ${styles.celdaEspecial}`}>
                       <Image
-                        alt='xd'
+                        alt="xd"
                         className={styles.imgQuitar}
-                                          width={20}
-                  height={20}
-                        src='/IMG/SVG/x-square.svg'
+                        width={20}
+                        height={20}
+                        src="/IMG/SVG/x-square.svg"
                       />
                     </td>
                   </tr>
@@ -345,11 +378,11 @@ export default function Facturar() {
                     <td className={styles.td}>1.000$</td>
                     <td className={`${styles.td} ${styles.celdaEspecial}`}>
                       <Image
-                        alt='xd'
+                        alt="xd"
                         className={styles.imgQuitar}
-                                          width={20}
-                  height={20}
-                        src='/IMG/SVG/x-square.svg'
+                        width={20}
+                        height={20}
+                        src="/IMG/SVG/x-square.svg"
                       />
                     </td>
                   </tr>
@@ -364,11 +397,11 @@ export default function Facturar() {
                     <td className={styles.td}>1.000$</td>
                     <td className={`${styles.td} ${styles.celdaEspecial}`}>
                       <Image
-                        alt='xd'
+                        alt="xd"
                         className={styles.imgQuitar}
-                                          width={20}
-                  height={20}
-                        src='/IMG/SVG/x-square.svg'
+                        width={20}
+                        height={20}
+                        src="/IMG/SVG/x-square.svg"
                       />
                     </td>
                   </tr>
@@ -383,11 +416,11 @@ export default function Facturar() {
                     <td className={styles.td}>1.000$</td>
                     <td className={`${styles.td} ${styles.celdaEspecial}`}>
                       <Image
-                        alt='xd'
+                        alt="xd"
                         className={styles.imgQuitar}
-                                          width={20}
-                  height={20}
-                        src='/IMG/SVG/x-square.svg'
+                        width={20}
+                        height={20}
+                        src="/IMG/SVG/x-square.svg"
                       />
                     </td>
                   </tr>
@@ -402,11 +435,11 @@ export default function Facturar() {
                     <td className={styles.td}>1.000$</td>
                     <td className={`${styles.td} ${styles.celdaEspecial}`}>
                       <Image
-                        alt='xd'
+                        alt="xd"
                         className={styles.imgQuitar}
-                                          width={20}
-                  height={20}
-                        src='/IMG/SVG/x-square.svg'
+                        width={20}
+                        height={20}
+                        src="/IMG/SVG/x-square.svg"
                       />
                     </td>
                   </tr>
@@ -421,11 +454,11 @@ export default function Facturar() {
                     <td className={styles.td}>1.000$</td>
                     <td className={`${styles.td} ${styles.celdaEspecial}`}>
                       <Image
-                        alt='xd'
+                        alt="xd"
                         className={styles.imgQuitar}
-                                          width={20}
-                  height={20}
-                        src='/IMG/SVG/x-square.svg'
+                        width={20}
+                        height={20}
+                        src="/IMG/SVG/x-square.svg"
                       />
                     </td>
                   </tr>
@@ -440,11 +473,11 @@ export default function Facturar() {
                     <td className={styles.td}>1.000$</td>
                     <td className={`${styles.td} ${styles.celdaEspecial}`}>
                       <Image
-                        alt='xd'
+                        alt="xd"
                         className={styles.imgQuitar}
-                                          width={20}
-                  height={20}
-                        src='/IMG/SVG/x-square.svg'
+                        width={20}
+                        height={20}
+                        src="/IMG/SVG/x-square.svg"
                       />
                     </td>
                   </tr>
@@ -459,11 +492,11 @@ export default function Facturar() {
                     <td className={styles.td}>1.000$</td>
                     <td className={`${styles.td} ${styles.celdaEspecial}`}>
                       <Image
-                        alt='xd'
+                        alt="xd"
                         className={styles.imgQuitar}
-                                          width={20}
-                  height={20}
-                        src='/IMG/SVG/x-square.svg'
+                        width={20}
+                        height={20}
+                        src="/IMG/SVG/x-square.svg"
                       />
                     </td>
                   </tr>
@@ -478,11 +511,11 @@ export default function Facturar() {
                     <td className={styles.td}>1.000$</td>
                     <td className={`${styles.td} ${styles.celdaEspecial}`}>
                       <Image
-                        alt='xd'
+                        alt="xd"
                         className={styles.imgQuitar}
-                                          width={20}
-                  height={20}
-                        src='/IMG/SVG/x-square.svg'
+                        width={20}
+                        height={20}
+                        src="/IMG/SVG/x-square.svg"
                       />
                     </td>
                   </tr>
@@ -497,11 +530,11 @@ export default function Facturar() {
                     <td className={styles.td}>1.000$</td>
                     <td className={`${styles.td} ${styles.celdaEspecial}`}>
                       <Image
-                        alt='xd'
+                        alt="xd"
                         className={styles.imgQuitar}
-                                          width={20}
-                  height={20}
-                        src='/IMG/SVG/x-square.svg'
+                        width={20}
+                        height={20}
+                        src="/IMG/SVG/x-square.svg"
                       />
                     </td>
                   </tr>
@@ -516,11 +549,11 @@ export default function Facturar() {
                     <td className={styles.td}>1.000$</td>
                     <td className={`${styles.td} ${styles.celdaEspecial}`}>
                       <Image
-                        alt='xd'
+                        alt="xd"
                         className={styles.imgQuitar}
-                                          width={20}
-                  height={20}
-                        src='/IMG/SVG/x-square.svg'
+                        width={20}
+                        height={20}
+                        src="/IMG/SVG/x-square.svg"
                       />
                     </td>
                   </tr>
@@ -557,125 +590,103 @@ export default function Facturar() {
               <section className={styles.containerOpacidad}>
                 <h1 className={styles.tituloMetodoPago}>Metodo de Pago</h1>
                 <section className={styles.contenedorMetodoPago}>
-                  <label className={styles.label}>
+
+                  
                     <input
-                    onChange={handleChange}
-                                        { ...register("metodo", {
-                      required: {
-                        value: true,
-                      }
-                    })}
+                      {...register("metodo", {
+                        required: {
+                          value: true,
+                        },
+                      })}
+                       onChange={handleChangeCheckBoxMetodo}
+                      id="checkboxUno"
                       className={styles.input}
-                      type='checkbox'
-                      value='Tarjeta'
+                      type="checkbox"
+                      value="Tarjeta"
                     />
-                    Tarjeta
-                  </label>
-                  <label className={styles.label}>
+<label htmlFor="checkboxUno" className={styles.label}>Tarjeta</label>
+                  
                     <input
-                    onChange={handleChange}
-                      { ...register("metodo", {
-                      required: {
-                        value: true,
-                      }
-                    })}
+                      {...register("metodo", {
+                        required: {
+                          value: true,
+                        },
+                      })}
+                     onChange={handleChangeCheckBoxMetodo}
+                      id="checkboxDos"
                       className={styles.input}
-                      type='checkbox'
-                      value='Pagomovil'
+                      type="checkbox"
+                      value="Pagomovil"
                     />
-                    Pagomovil
-                  </label>
-                  <label className={styles.label}>
+                    <label htmlFor="checkboxDos" className={styles.label}>Pagomovil</label>
                     <input
-                    onChange={() => handleChange}
-                                        { ...register("metodo", {
-                      required: {
-                        value: true,
-                      }
-                    })}
+                      {...register("metodo", {
+                        required: {
+                          value: true,
+                        },
+                      })}
+                      onChange={handleChangeCheckBoxMetodo}
+                      id="checkboxTres"
                       className={styles.input}
-                      type='checkbox'
-                      value='Divisa'
+                      type="checkbox"
+                      value="Divisa"
                     />
-                    Divisa
-                  </label>
+                    <label htmlFor="checkboxTres" className={styles.label}>Divisa</label>
                 </section>
-                {  errors.metodo && (<p className={styles.errorInput}>Debe Seleccionar Un Metodo de Pago</p>)}
+                {errors.metodo && (
+                  <p className={styles.errorInput}>
+                    Debe Seleccionar Un Metodo de Pago.
+                  </p>
+                )}
               </section>
-              
+
               <section className={styles.containerOpacidad}>
                 <h1 className={styles.tituloPago}>
                   ¿El Cliente Realizo el Pago?
                 </h1>
                 <section className={styles.contenedorPago}>
-                  <label className={styles.labelPago}>
+                  
                     <input
-                    { ...register("pagoUno", {
-                      required: {
-                        value: true,
+                      {...register("pagoUno", {
+                        required: {
+                          value: true,
+                        },
+                      })}
+                      onChange={handleChangeCheckBoxPago}
+                      id="checkboxSi"
+                      className={styles.input}
+                      type="checkbox"
+                      value="Si"
+                    />
+                    <label htmlFor="checkboxSi" className={styles.labelPago}>Si</label>
+                 
+                    <input
 
-                      }
-                  })}
+                      {...register("pagoDos", {
+                        required: false,
+                      })}
+                                          onClick={falsexd}
+                      id="checkboxNo"
                       className={styles.input}
-                      type='checkbox'
-                      value='Si'
+                      type="checkbox"
+                      value="No"     
                     />
-                    Si
-                  </label>
-                  <label className={styles.labelPago}>
-                    <input
-                            { ...register("pagoDos", {
-                      required: false
-                    })}
-                      className={styles.input}
-                      type='checkbox'
-                      value='No'
-                    />
-                    No
-                  </label>
+                     <label htmlFor="checkboxNo" className={styles.labelPago}>No</label>
                 </section>
-
-{(() => {
-  if     (watch("pagoUno") === 'Si' && watch("pagoDos") === 'No') {
-    
-    return (
-      <>
-      <p className={styles.errorInput}>No Puedes Seleccionar Ambas Opciones</p>
-
-      </>
-    );
-      
-  } else if (watch("pagoUno") === 'Si') {
-    return (
-      <p className={styles.errorInput}>El Cliente Sí Cancelo Su Compra</p>
-    );
-  } else if (watch("pagoDos") === 'No') {
-    return (
-      <>
-        <p className={styles.errorInput}>El Cliente No Ha Cancelado Su Compra</p>
-      </>
-    );
-
-  } else if (errors.pagoUno || errors.pagoDos) {
-    return (
-      <>
-      <p className={styles.errorInput}>¿El Cliente Cancelo Su Compra?</p>
-      </>
-    );
-  } else {
-    return null;
-  }
-})()}
-
+                                {watch("pagoDos") === "No" && (
+                  <p className={styles.errorInput}>
+                    El Cliente No Ha Cancelado Su Compra y No Puede Facturar y Ambas Opciones Estan Marcadas.
+                  </p>
+                )}
               </section>
-                    <button
-        name="facturar"
-        className={styles.botonFactura}
-        style={{ width: "14rem" }}
-        disabled={!isButtonDisabled}
-      >
-        Facturar
-      </button>
+              <button
+                name="facturar"
+                className={styles.botonFactura}
+                style={{ width: "14rem" }}
+                disabled={disableButton || disableButtonPago || falsexd}
+              >
+                Facturar
+              </button>
             </form>
           </article>
         </section>

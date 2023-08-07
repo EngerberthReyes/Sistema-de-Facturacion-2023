@@ -302,7 +302,7 @@
   display: flex;
   border-radius: 4%;
   align-items: center;
-  transition: box-shadow 0.4s ease, transform 1s ease;
+  transition: box-shadow 0.4s ease, transform 1s ease, background 0.3s ease;
 }
 
 .contenedorPago {
@@ -320,7 +320,7 @@
 .label:hover,
 .labelPago:hover {
   box-shadow: 0.5em 0.5rem 1rem #fff, -0.5em -0.5rem 1rem #ccc;
-  background: #000000;
+  background: fuchsia;
   cursor: pointer;
   border-color: #ffffff;
   color: #eeeeee;
@@ -543,6 +543,10 @@
   box-shadow: 0.2rem 0.2rem 1rem #fff, inset -0.2rem -0.2rem 1rem #ccc;
 }
 
+.botonFactura:disabled {
+  background: dimgray;
+}
+
 .errorInput {
   color: #ffeb3b;
   background: #000000e8;
@@ -551,6 +555,13 @@
   border-radius: 14px;
   padding: 10px;
   word-break: break-word;
+}
+
+.input:checked + .label, .input:checked + .labelPago {
+  -webkit-transition: all 0.3s ease;
+  -o-transition: all 0.3s ease;
+  transition: all 0.3s ease;
+  background: blue;
 }
 
 @media screen and (max-width: 1260px) {
