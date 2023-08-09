@@ -39,7 +39,7 @@ const [checkedElements, setCheckedElements] = useState([]);
 const [disableButtonPago, setDisableButtonPago] = useState(true);
 const [checkedElementsPago, setCheckedElementsPago] = useState([]);
 
-const cancelarFacturar = () => {
+const cancelarFactura = () => {
     setDisableButton(true)
  
 }
@@ -81,6 +81,67 @@ const handleChangeCheckBoxPago = (e) => {
     setDisableButtonPago(true);
   }
 };
+
+// useState - Contador
+
+  const [elementos, setElementos] = useState([]);
+  const [contador, setContador] = useState(0);
+      const [nombre, setNombre] = useState("");
+  const [precio, setPrecio] = useState("");
+  const [codigo, setCodigo] = useState("");
+
+  const agregarElemento = () => {
+    const nombreElemento = document.querySelector('#nombre').innerText;
+    const codigoElemento = document.querySelector('#codigo').innerText;
+         const precioElemento = document.querySelector('#precio').innerText;
+
+    setNombre(nombreElemento);
+    setPrecio(codigoElemento);
+    setCodigo(precioElemento)
+
+
+    const elementoNuevo = {
+      nombre: nombreElemento,
+      cantidad: contador,
+      codigo: codigoElemento,
+      precio: precioElemento
+    }
+
+    setElementos([...elementos, elementoNuevo]);
+    setContador(0); // Reiniciar el contador después de agregar el elemento
+        setNombre("");
+    setPrecio("");
+    setCodigo("");
+  };
+
+    const decrementarCantidad = (index) => {
+    const nuevosElementos = elementos.map((elemento, i) => {
+      if (i === index) {
+        return {
+          ...elemento,
+          cantidad: Math.max(elemento.cantidad - 1, 0),
+        };
+      }
+      return elemento;
+    });
+
+    setElementos(nuevosElementos);
+  };
+
+  const incrementarCantidad = (index) => {
+    const nuevosElementos = elementos.map((elemento, i) => {
+      if (i === index) {
+        return {
+          ...elemento,
+          cantidad: elemento.cantidad + 1,
+        };
+      }
+      return elemento;
+    });
+
+    setElementos(nuevosElementos);
+  };
+
 
 
 
@@ -170,9 +231,8 @@ const handleChangeCheckBoxPago = (e) => {
               placeholder="Buscar Productos y/o Codigo del Producto..."
             />
             <article className={styles.marcoProducto}>
-              <a
+              <section
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href="./registrodeproducto.html"
               >
                 <section className={styles.gridCuadradoProductoAgregar}>
                   <Image
@@ -184,12 +244,14 @@ const handleChangeCheckBoxPago = (e) => {
                   />
                   <p className={styles.pTituloProducto}>Agregar Producto</p>
                 </section>
-              </a>
-              <a
+              </section>
+              <section
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href="./registrodeproducto.html"
+                              onClick={agregarElemento}
               >
-                <section className={styles.gridCuadradoProducto}>
+                <section className={styles.gridCuadradoProducto}
+                >
+
                   <Image
                     className={styles.imgProducto}
                     src="/IMG/Productos-Img/Muerte.jpg"
@@ -197,13 +259,13 @@ const handleChangeCheckBoxPago = (e) => {
                     height={200}
                     alt="Muerte.jpg"
                   />
-                  <h4 className={styles.h4}>Producto: Muerte</h4>
+                  <h4 className={styles.h4}>Producto: <span id="nombre">Muerte</span></h4>
                   <h4 className={styles.h4}>[Album Musical]</h4>
                   <p className={styles.pTituloProducto}>Disco CD [Original]</p>
-                  <p className={styles.pTituloProducto}>Precio: 1$</p>
-                  <p className={styles.pTituloProducto}>Codigo: Code-01</p>
+                  <p className={styles.pTituloProducto}>Precio: <span id="precio">1$</span></p>
+                  <p className={styles.pTituloProducto}>Codigo: <span id="codigo">Code-01</span></p>
                 </section>
-              </a>
+              </section>
               <a
                 className={`${styles.linkProducto} ${styles.producto}`}
                 href="./registrodeproducto.html"
@@ -336,7 +398,6 @@ const handleChangeCheckBoxPago = (e) => {
             </article>
           </article>
           <article className={styles.tablaContenedor}>
-            <form method="POST" onSubmit={onSubmit} htmlFor="facturar">
               <table className={styles.table}>
                 <thead>
                   <tr className={styles.tr}>
@@ -348,245 +409,30 @@ const handleChangeCheckBoxPago = (e) => {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className={styles.tr}>
-                    <td className={styles.td}>1</td>
-                    <td className={styles.td}>Agregado</td>
-                    <td className={`${styles.td} ${styles.cantidad}`}>
-                      <button className={styles.decremento}>-</button>
-                      <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
-                      <button className={styles.incremento}>+</button>
-                    </td>
-                    <td className={styles.td}>1.000$</td>
-                    <td className={`${styles.td} ${styles.celdaEspecial}`}>
-                      <Image
-                        alt="xd"
-                        className={styles.imgQuitar}
-                        width={20}
-                        height={20}
-                        src="/IMG/SVG/x-square.svg"
-                      />
-                    </td>
-                  </tr>
-                  <tr className={styles.tr}>
-                    <td className={styles.td}>1</td>
-                    <td className={styles.td}>Agregado</td>
-                    <td className={`${styles.td} ${styles.cantidad}`}>
-                      <button className={styles.decremento}>-</button>
-                      <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
-                      <button className={styles.incremento}>+</button>
-                    </td>
-                    <td className={styles.td}>1.000$</td>
-                    <td className={`${styles.td} ${styles.celdaEspecial}`}>
-                      <Image
-                        alt="xd"
-                        className={styles.imgQuitar}
-                        width={20}
-                        height={20}
-                        src="/IMG/SVG/x-square.svg"
-                      />
-                    </td>
-                  </tr>
-                  <tr className={styles.tr}>
-                    <td className={styles.td}>1</td>
-                    <td className={styles.td}>Agregado</td>
-                    <td className={`${styles.td} ${styles.cantidad}`}>
-                      <button className={styles.decremento}>-</button>
-                      <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
-                      <button className={styles.incremento}>+</button>
-                    </td>
-                    <td className={styles.td}>1.000$</td>
-                    <td className={`${styles.td} ${styles.celdaEspecial}`}>
-                      <Image
-                        alt="xd"
-                        className={styles.imgQuitar}
-                        width={20}
-                        height={20}
-                        src="/IMG/SVG/x-square.svg"
-                      />
-                    </td>
-                  </tr>
-                  <tr className={styles.tr}>
-                    <td className={styles.td}>1</td>
-                    <td className={styles.td}>Agregado</td>
-                    <td className={`${styles.td} ${styles.cantidad}`}>
-                      <button className={styles.decremento}>-</button>
-                      <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
-                      <button className={styles.incremento}>+</button>
-                    </td>
-                    <td className={styles.td}>1.000$</td>
-                    <td className={`${styles.td} ${styles.celdaEspecial}`}>
-                      <Image
-                        alt="xd"
-                        className={styles.imgQuitar}
-                        width={20}
-                        height={20}
-                        src="/IMG/SVG/x-square.svg"
-                      />
-                    </td>
-                  </tr>
-                  <tr className={styles.tr}>
-                    <td className={styles.td}>1</td>
-                    <td className={styles.td}>Agregado</td>
-                    <td className={`${styles.td} ${styles.cantidad}`}>
-                      <button className={styles.decremento}>-</button>
-                      <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
-                      <button className={styles.incremento}>+</button>
-                    </td>
-                    <td className={styles.td}>1.000$</td>
-                    <td className={`${styles.td} ${styles.celdaEspecial}`}>
-                      <Image
-                        alt="xd"
-                        className={styles.imgQuitar}
-                        width={20}
-                        height={20}
-                        src="/IMG/SVG/x-square.svg"
-                      />
-                    </td>
-                  </tr>
-                  <tr className={styles.tr}>
-                    <td className={styles.td}>1</td>
-                    <td className={styles.td}>Agregado</td>
-                    <td className={`${styles.td} ${styles.cantidad}`}>
-                      <button className={styles.decremento}>-</button>
-                      <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
-                      <button className={styles.incremento}>+</button>
-                    </td>
-                    <td className={styles.td}>1.000$</td>
-                    <td className={`${styles.td} ${styles.celdaEspecial}`}>
-                      <Image
-                        alt="xd"
-                        className={styles.imgQuitar}
-                        width={20}
-                        height={20}
-                        src="/IMG/SVG/x-square.svg"
-                      />
-                    </td>
-                  </tr>
-                  <tr className={styles.tr}>
-                    <td className={styles.td}>1</td>
-                    <td className={styles.td}>Agregado</td>
-                    <td className={`${styles.td} ${styles.cantidad}`}>
-                      <button className={styles.decremento}>-</button>
-                      <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
-                      <button className={styles.incremento}>+</button>
-                    </td>
-                    <td className={styles.td}>1.000$</td>
-                    <td className={`${styles.td} ${styles.celdaEspecial}`}>
-                      <Image
-                        alt="xd"
-                        className={styles.imgQuitar}
-                        width={20}
-                        height={20}
-                        src="/IMG/SVG/x-square.svg"
-                      />
-                    </td>
-                  </tr>
-                  <tr className={styles.tr}>
-                    <td className={styles.td}>1</td>
-                    <td className={styles.td}>Agregado</td>
-                    <td className={`${styles.td} ${styles.cantidad}`}>
-                      <button className={styles.decremento}>-</button>
-                      <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
-                      <button className={styles.incremento}>+</button>
-                    </td>
-                    <td className={styles.td}>1.000$</td>
-                    <td className={`${styles.td} ${styles.celdaEspecial}`}>
-                      <Image
-                        alt="xd"
-                        className={styles.imgQuitar}
-                        width={20}
-                        height={20}
-                        src="/IMG/SVG/x-square.svg"
-                      />
-                    </td>
-                  </tr>
-                  <tr className={styles.tr}>
-                    <td className={styles.td}>1</td>
-                    <td className={styles.td}>Agregado</td>
-                    <td className={`${styles.td} ${styles.cantidad}`}>
-                      <button className={styles.decremento}>-</button>
-                      <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
-                      <button className={styles.incremento}>+</button>
-                    </td>
-                    <td className={styles.td}>1.000$</td>
-                    <td className={`${styles.td} ${styles.celdaEspecial}`}>
-                      <Image
-                        alt="xd"
-                        className={styles.imgQuitar}
-                        width={20}
-                        height={20}
-                        src="/IMG/SVG/x-square.svg"
-                      />
-                    </td>
-                  </tr>
-                  <tr className={styles.tr}>
-                    <td className={styles.td}>1</td>
-                    <td className={styles.td}>Agregado</td>
-                    <td className={`${styles.td} ${styles.cantidad}`}>
-                      <button className={styles.decremento}>-</button>
-                      <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
-                      <button className={styles.incremento}>+</button>
-                    </td>
-                    <td className={styles.td}>1.000$</td>
-                    <td className={`${styles.td} ${styles.celdaEspecial}`}>
-                      <Image
-                        alt="xd"
-                        className={styles.imgQuitar}
-                        width={20}
-                        height={20}
-                        src="/IMG/SVG/x-square.svg"
-                      />
-                    </td>
-                  </tr>
-                  <tr className={styles.tr}>
-                    <td className={styles.td}>1</td>
-                    <td className={styles.td}>Agregado</td>
-                    <td className={`${styles.td} ${styles.cantidad}`}>
-                      <button className={styles.decremento}>-</button>
-                      <p className={`${styles.p} ${styles.textoCantidad}`}>0</p>
-                      <button className={styles.incremento}>+</button>
-                    </td>
-                    <td className={styles.td}>1.000$</td>
-                    <td className={`${styles.td} ${styles.celdaEspecial}`}>
-                      <Image
-                        alt="xd"
-                        className={styles.imgQuitar}
-                        width={20}
-                        height={20}
-                        src="/IMG/SVG/x-square.svg"
-                      />
-                    </td>
-                  </tr>
-                  <tr className={styles.tr}>
-                    <td className={styles.td}>IVA</td>
-                    <td
-                      className={`${styles.td} ${styles.celdasSinBordes}`}
-                    ></td>
-                    <td
-                      className={`${styles.td} ${styles.celdasSinBordes}`}
-                    ></td>
-                    <td
-                      className={`${styles.td} ${styles.celdasSinBordesTotal}`}
-                    >
-                      16%
-                    </td>
-                  </tr>
-                  <tr className={styles.tr}>
-                    <td className={styles.td}>Total</td>
-                    <td
-                      className={`${styles.td} ${styles.celdasSinBordes}`}
-                    ></td>
-                    <td
-                      className={`${styles.td} ${styles.celdasSinBordes}`}
-                    ></td>
-                    <td
-                      className={`${styles.td} ${styles.celdasSinBordesTotal}`}
-                    >
-                      Total
-                    </td>
-                  </tr>
+          {elementos.map((elemento, index) => (
+            <tr key={index}>
+                      <td className={styles.td}>{elemento.codigo}</td>
+        <td className={styles.td}>{elemento.nombre}</td>
+        <td className={`${styles.td} ${styles.cantidad}`}>
+          <button className={styles.decremento} onClick={() => decrementarCantidad(index)}>-</button>
+          <p className={`${styles.p} ${styles.textoCantidad}`}>{elemento.cantidad}</p>
+          <button className={styles.incremento} onClick={() => incrementarCantidad(index)}>+</button>
+        </td>
+        <td className={styles.td}>{elemento.precio}</td>
+        <td className={styles.celdaEspecial}>
+          <Image
+            alt="xd"
+            className={styles.imgQuitar}
+            width={20}
+            height={34}
+            src="/IMG/SVG/x-square.svg"
+          />
+        </td>
+            </tr>
+          ))}
                 </tbody>
               </table>
+                          <form method="POST" onSubmit={onSubmit} htmlFor="facturar">
               <section className={styles.containerOpacidad}>
                 <h1 className={styles.tituloMetodoPago}>Metodo de Pago</h1>
                 <section className={styles.contenedorMetodoPago}>
@@ -665,7 +511,7 @@ const handleChangeCheckBoxPago = (e) => {
                       {...register("pagoDos", {
                         required: false,
                       })}
-                                          onClick={cancelarFacturar}
+                                          onClick={cancelarFactura}
                       id="checkboxNo"
                       className={styles.input}
                       type="checkbox"
