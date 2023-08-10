@@ -1,3 +1,4 @@
+import style from "./fecha.module.css";
 import React, { useState, useEffect } from "react";
 
 const Reloj = () => {
@@ -39,8 +40,8 @@ const Reloj = () => {
   };
 
   return (
-    <h2 class="titulo-posterior" style={{ fontFamily: "math" }}>
-      Fecha: {hora}
+    <h2 className={style.tituloPosterior}>
+      <span className={style.fechaParrafo}>Fecha:</span> {hora}
     </h2>
   );
 };

@@ -285,6 +285,7 @@ table {
   align-items: center;
   justify-content: center;
   border: none;
+  height: 3rem;
 }
 
 .celda-especial:hover {

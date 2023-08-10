@@ -6,7 +6,6 @@ import styles from "./styles-facturar.module.css";
 import Reloj from "@/components/fecha/Fecha.jsx";
 import {
   ListadoCodigos,
-  CerrarSesionMenu,
   VolverRegistroCliente,
 } from "@/components/enlace/enlace.jsx";
 import { useState } from "react";
@@ -34,87 +33,89 @@ export default function Facturar() {
 
   const detruirSesion = () => enturador.push("/");
 
-const [disableButton, setDisableButton] = useState(true);
-const [checkedElements, setCheckedElements] = useState([]);
-const [disableButtonPago, setDisableButtonPago] = useState(true);
-const [checkedElementsPago, setCheckedElementsPago] = useState([]);
+  const [disableButton, setDisableButton] = useState(true);
+  const [checkedElements, setCheckedElements] = useState([]);
+  const [disableButtonPago, setDisableButtonPago] = useState(true);
+  const [checkedElementsPago, setCheckedElementsPago] = useState([]);
 
-const cancelarFactura = () => {
-    setDisableButton(true)
- 
-}
-
-const handleChangeCheckBoxMetodo = (e) => {
-  const value = e.target.value;
-  let updatedCheckedElements = [];
-
-  if (checkedElements.includes(value)) {
-    updatedCheckedElements = checkedElements.filter((element) => element !== value);
-  } else {
-    updatedCheckedElements = [...checkedElements, value];
-  }
-
-  setCheckedElements(updatedCheckedElements);
-
-  if (updatedCheckedElements.length >= 2) {
+  const cancelarFactura = () => {
     setDisableButton(true);
-  } else {
-    setDisableButton(false);
-  }
-};
+  };
 
-const handleChangeCheckBoxPago = (e) => {
-  const value = e.target.value;
-  let updatedCheckedElementsPago = [];
+  const handleChangeCheckBoxMetodo = (e) => {
+    const value = e.target.value;
+    let updatedCheckedElements = [];
 
-  if (checkedElementsPago.includes(value)) {
-    updatedCheckedElementsPago = checkedElementsPago.filter((element) => element !== value);
-  } else {
-    updatedCheckedElementsPago = [...checkedElementsPago, value];
-  }
+    if (checkedElements.includes(value)) {
+      updatedCheckedElements = checkedElements.filter(
+        (element) => element !== value
+      );
+    } else {
+      updatedCheckedElements = [...checkedElements, value];
+    }
 
-  setCheckedElementsPago(updatedCheckedElementsPago);
+    setCheckedElements(updatedCheckedElements);
 
-  if (updatedCheckedElementsPago.length >= 1) {
-    setDisableButtonPago(false);
-  } else {
-    setDisableButtonPago(true);
-  }
-};
+    if (updatedCheckedElements.length >= 2) {
+      setDisableButton(true);
+    } else {
+      setDisableButton(false);
+    }
+  };
 
-// useState - Contador
+  const handleChangeCheckBoxPago = (e) => {
+    const value = e.target.value;
+    let updatedCheckedElementsPago = [];
+
+    if (checkedElementsPago.includes(value)) {
+      updatedCheckedElementsPago = checkedElementsPago.filter(
+        (element) => element !== value
+      );
+    } else {
+      updatedCheckedElementsPago = [...checkedElementsPago, value];
+    }
+
+    setCheckedElementsPago(updatedCheckedElementsPago);
+
+    if (updatedCheckedElementsPago.length >= 1) {
+      setDisableButtonPago(false);
+    } else {
+      setDisableButtonPago(true);
+    }
+  };
+
+  // useState - Contador
 
   const [elementos, setElementos] = useState([]);
   const [contador, setContador] = useState(0);
-      const [nombre, setNombre] = useState("");
+  const [nombre, setNombre] = useState("");
   const [precio, setPrecio] = useState("");
   const [codigo, setCodigo] = useState("");
 
-  const agregarElemento = () => {
-    const nombreElemento = document.querySelector('#nombre').innerText;
-    const codigoElemento = document.querySelector('#codigo').innerText;
-         const precioElemento = document.querySelector('#precio').innerText;
+  const agregarElemento = (event) => {
+    const nombreElemento = event.currentTarget.getAttribute("data-nombre");
+    const codigoElemento = event.currentTarget.getAttribute("data-codigo");
+    const precioElemento = event.currentTarget.getAttribute("data-precio");
 
     setNombre(nombreElemento);
-    setPrecio(codigoElemento);
-    setCodigo(precioElemento)
-
+    setPrecio(precioElemento);
+    setCodigo(codigoElemento);
 
     const elementoNuevo = {
       nombre: nombreElemento,
       cantidad: contador,
       codigo: codigoElemento,
       precio: precioElemento
-    }
+    };
 
     setElementos([...elementos, elementoNuevo]);
     setContador(0); // Reiniciar el contador después de agregar el elemento
-        setNombre("");
+    setNombre("");
     setPrecio("");
     setCodigo("");
   };
 
-    const decrementarCantidad = (index) => {
+  const decrementarCantidad = (index) => {
     const nuevosElementos = elementos.map((elemento, i) => {
       if (i === index) {
         return {
@@ -141,9 +142,6 @@ const handleChangeCheckBoxPago = (e) => {
 
     setElementos(nuevosElementos);
   };
-
-
-
 
   return (
     <>
@@ -202,7 +200,9 @@ const handleChangeCheckBoxPago = (e) => {
                       styleClienteRegistrado={{ color: "rgb(184, 187, 191)" }}
                     >
                       <form method="POST" onSubmit={detruirSesion}>
-                        <button>Cerrar Sesión</button>
+                        <button className={styles.botonCerrarSesion}>
+                          Cerrar Sesión
+                        </button>
                       </form>
                     </span>
                   </a>
@@ -231,9 +231,7 @@ const handleChangeCheckBoxPago = (e) => {
               placeholder="Buscar Productos y/o Codigo del Producto..."
             />
             <article className={styles.marcoProducto}>
-              <section
-                className={`${styles.linkProducto} ${styles.producto}`}
-              >
+              <section className={`${styles.linkProducto} ${styles.producto}`}>
                 <section className={styles.gridCuadradoProductoAgregar}>
                   <Image
                     className={styles.imgProducto}
@@ -242,16 +240,17 @@ const handleChangeCheckBoxPago = (e) => {
                     height={200}
                     alt="Agregar Producto.png"
                   />
-                  <p className={styles.pTituloProducto}>Agregar Producto</p>
+                  <p className={styles.TituloProducto}>Agregar Producto</p>
                 </section>
               </section>
               <section
                 className={`${styles.linkProducto} ${styles.producto}`}
-                              onClick={agregarElemento}
+                onClick={agregarElemento}
+                data-nombre="Muerte"
+                data-precio="1$"
+                data-codigo="Code-01"
               >
-                <section className={styles.gridCuadradoProducto}
-                >
-
+                <section className={styles.gridCuadradoProducto}>
                   <Image
                     className={styles.imgProducto}
                     src="/IMG/Productos-Img/Muerte.jpg"
@@ -259,16 +258,28 @@ const handleChangeCheckBoxPago = (e) => {
                     height={200}
                     alt="Muerte.jpg"
                   />
-                  <h4 className={styles.h4}>Producto: <span id="nombre">Muerte</span></h4>
+                  <h4 className={styles.h4}>
+                    Producto: <span>Muerte</span>
+                  </h4>
                   <h4 className={styles.h4}>[Album Musical]</h4>
-                  <p className={styles.pTituloProducto}>Disco CD [Original]</p>
-                  <p className={styles.pTituloProducto}>Precio: <span id="precio">1$</span></p>
-                  <p className={styles.pTituloProducto}>Codigo: <span id="codigo">Code-01</span></p>
+                  <p className={styles.TituloProducto}>Disco CD [Original]</p>
+                  <p className={styles.TituloProducto}>
+                    Precio:
+                    <span>
+                      <sup> US$</sup>1
+                    </span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span>Code-01</span>
+                  </p>
                 </section>
               </section>
-              <a
+              <section
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href="./registrodeproducto.html"
+                onClick={agregarElemento}
+                data-nombre="Vida"
+                data-precio="1$"
+                data-codigo="Code-02"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
@@ -278,16 +289,28 @@ const handleChangeCheckBoxPago = (e) => {
                     height={200}
                     alt="Vida.jpg"
                   />
-                  <h4 className={styles.h4}>Producto: Vida</h4>
-                  <h4 className={styles.h4}>[Album Musica]</h4>
-                  <p className={styles.pTituloProducto}>Disco CD [Original]</p>
-                  <p className={styles.pTituloProducto}>Precio: 1$</p>
-                  <p className={styles.pTituloProducto}>Codigo: Code-02</p>
+                  <h4 className={styles.h4}>
+                    Producto: <span>Vida</span>
+                  </h4>
+                  <h4 className={styles.h4}>[Album Musical]</h4>
+                  <p className={styles.TituloProducto}>Disco CD [Original]</p>
+                  <p className={styles.TituloProducto}>
+                    Precio: 
+                    <span>
+                      <sup> US$</sup>1
+                    </span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span>Code-02</span>
+                  </p>
                 </section>
-              </a>
-              <a
+              </section>
+              <section
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href="Porfiado"
+                onClick={agregarElemento}
+                data-nombre="Porfiado"
+                data-precio="40$"
+                data-codigo="Code-03"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
@@ -297,18 +320,30 @@ const handleChangeCheckBoxPago = (e) => {
                     height={200}
                     alt="Porfiado.jpg"
                   />
-                  <h4 className={styles.h4}>Producto: Porfiado</h4>
+                  <h4 className={styles.h4}>
+                    Producto: <span>Porfiado</span>
+                  </h4>
                   <h4 className={styles.h4}>[Album Musical]</h4>
-                  <p className={styles.pTituloProducto}>
+                  <p className={styles.TituloProducto}>
                     Disco Vinilo [Original]
                   </p>
-                  <p className={styles.pTituloProducto}>Precio: 40$</p>
-                  <p className={styles.pTituloProducto}>Codigo: Code-03</p>
+                  <p className={styles.TituloProducto}>
+                    Precio: 
+                    <span>
+                      <sup> US$</sup>40
+                    </span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span>Code-03</span>
+                  </p>
                 </section>
-              </a>
-              <a
+              </section>
+              <section
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href="./registrodeproducto.html"
+                onClick={agregarElemento}
+                data-nombre="SX Vintage ST 57 Vintage"
+                data-precio="250$"
+                data-codigo="Code-04"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
@@ -318,16 +353,26 @@ const handleChangeCheckBoxPago = (e) => {
                     height={200}
                     alt="SX Vintage ST 57 Vintage.png"
                   />
-                  <h4 className={styles.h4}>Producto:</h4>
-                  <h4 className={styles.h4}>SX Vintage ST 57</h4>
-                  <h4 className={styles.h4}>Vintage</h4>
-                  <p className={styles.pTituloProducto}>Precio: 250$</p>
-                  <p className={styles.pTituloProducto}>Codigo: Code-04</p>
+                  <h4 className={styles.h4}>
+                    Producto: <span>SX Vintage ST 57 Vintage</span>
+                  </h4>
+                  <p className={styles.TituloProducto}>
+                    Precio: 
+                    <span>
+                      <sup> US$</sup>250
+                    </span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span>Code-04</span>
+                  </p>
                 </section>
-              </a>
-              <a
+              </section>
+              <section
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href="./Descripciones/Bateria.html"
+                onClick={agregarElemento}
+                data-nombre="Bateria"
+                data-precio="473$"
+                data-codigo="Code-05"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
@@ -337,14 +382,26 @@ const handleChangeCheckBoxPago = (e) => {
                     height={200}
                     alt="Bateria.jpg"
                   />
-                  <h4 className={styles.h4}>Producto: Bateria</h4>
-                  <p className={styles.pTituloProducto}>Precio: 473$</p>
-                  <p className={styles.pTituloProducto}>Codigo: Code-05</p>
+                  <h4 className={styles.h4}>
+                    Producto: <span>Bateria</span>
+                  </h4>
+                  <p className={styles.TituloProducto}>
+                    Precio: 
+                    <span>
+                      <sup> US$</sup>473
+                    </span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span>Code-05</span>
+                  </p>
                 </section>
-              </a>
-              <a
+              </section>
+              <section
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href="./Descripciones/Piano.html"
+                onClick={agregarElemento}
+                data-nombre="Piano"
+                data-precio="760$"
+                data-codigo="Code-06"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
@@ -354,15 +411,26 @@ const handleChangeCheckBoxPago = (e) => {
                     height={200}
                     alt="Piano.jpg"
                   />
-                  <h4 className={styles.h4}>Producto:</h4>
-                  <h4 className={styles.h4}>Piano</h4>
-                  <p className={styles.pTituloProducto}>Precio: 760$</p>
-                  <p className={styles.pTituloProducto}>Codigo: Code-06</p>
+                  <h4 className={styles.h4}>
+                    Producto: <span>Piano</span>
+                  </h4>
+                  <p className={styles.TituloProducto}>
+                    Precio: 
+                    <span>
+                      <sup> US$</sup>760
+                    </span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span data-codigo="Code-">Code-06</span>
+                  </p>
                 </section>
-              </a>
-              <a
+              </section>
+              <section
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href="Descripciones/Microfono.html"
+                onClick={agregarElemento}
+                data-nombre="Microfono"
+                data-precio="100$"
+                data-codigo="Code-07"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
@@ -372,15 +440,26 @@ const handleChangeCheckBoxPago = (e) => {
                     height={200}
                     alt="Microfono.jpg"
                   />
-                  <h4 className={styles.h4}>Producto:</h4>
-                  <h4 className={styles.h4}>Microfono</h4>
-                  <p className={styles.pTituloProducto}>Precio: 100$</p>
-                  <p className={styles.pTituloProducto}>Codigo: Code-07</p>
+                  <h4 className={styles.h4}>
+                    Producto: <span>Microfono</span>
+                  </h4>
+                  <p className={styles.TituloProducto}>
+                    Precio: 
+                    <span>
+                      <sup> US$</sup>100
+                    </span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span>Code-07</span>
+                  </p>
                 </section>
-              </a>
-              <a
+              </section>
+              <section
                 className={`${styles.linkProducto} ${styles.producto}`}
-                href="./Descripciones/Trompeta.html"
+                onClick={agregarElemento}
+                data-nombre="Trompeta"
+                data-precio="820$"
+                data-codigo="Code-08"
               >
                 <section className={styles.gridCuadradoProducto}>
                   <Image
@@ -390,94 +469,119 @@ const handleChangeCheckBoxPago = (e) => {
                     height={200}
                     alt="Trompeta.jpg"
                   />
-                  <h4 className={styles.h4}>Producto: Trompeta</h4>
-                  <p className={styles.pTituloProducto}>Precio: 820$</p>
-                  <p className={styles.pTituloProducto}>Codigo: Code-08</p>
+                  <h4 className={styles.h4}>
+                    Producto: <span>Trompeta</span>
+                  </h4>
+                  <p className={styles.TituloProducto}>
+                    Precio: 
+                    <span>
+                      <sup> US$</sup>820
+                    </span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span>Code-08</span>
+                  </p>
                 </section>
-              </a>
+              </section>
             </article>
           </article>
           <article className={styles.tablaContenedor}>
-              <table className={styles.table}>
-                <thead>
-                  <tr className={styles.tr}>
-                    <th className={styles.th}>Codigo</th>
-                    <th className={styles.th}>Nombre del Producto</th>
-                    <th className={styles.cantidad}>Cantidad</th>
-                    <th className={styles.th}>Precio</th>
-                    <th className={styles.th}>Eliminar</th>
+            <table className={styles.table}>
+              <thead>
+                <tr className={styles.tr}>
+                  <th className={styles.th}>Codigo</th>
+                  <th className={styles.th}>Nombre del Producto</th>
+                  <th className={styles.cantidad}>Cantidad</th>
+                  <th className={styles.th}>Precio</th>
+                  <th className={styles.th}>Eliminar</th>
+                </tr>
+              </thead>
+              <tbody>
+                {elementos.map((elemento, index) => (
+                  <tr key={index}>
+                    <td className={styles.td}>{elemento.codigo}</td>
+                    <td className={styles.td}>{elemento.nombre}</td>
+                    <td className={`${styles.td} ${styles.cantidad}`}>
+                      <button
+                        className={styles.decremento}
+                        onClick={() => decrementarCantidad(index)}
+                      >
+                        -
+                      </button>
+                      <p className={styles.textoCantidad}>
+                        {elemento.cantidad}
+                      </p>
+                      <button
+                        className={styles.incremento}
+                        onClick={() => incrementarCantidad(index)}
+                      >
+                        +
+                      </button>
+                    </td>
+                    <td className={styles.td}>{elemento.precio}</td>
+                    <td className={styles.celdaEspecial}>
+                      <Image
+                        alt="xd"
+                        className={styles.imgQuitar}
+                        width={20}
+                        height={34}
+                        src="/IMG/SVG/x-square.svg"
+                      />
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-          {elementos.map((elemento, index) => (
-            <tr key={index}>
-                      <td className={styles.td}>{elemento.codigo}</td>
-        <td className={styles.td}>{elemento.nombre}</td>
-        <td className={`${styles.td} ${styles.cantidad}`}>
-          <button className={styles.decremento} onClick={() => decrementarCantidad(index)}>-</button>
-          <p className={`${styles.p} ${styles.textoCantidad}`}>{elemento.cantidad}</p>
-          <button className={styles.incremento} onClick={() => incrementarCantidad(index)}>+</button>
-        </td>
-        <td className={styles.td}>{elemento.precio}</td>
-        <td className={styles.celdaEspecial}>
-          <Image
-            alt="xd"
-            className={styles.imgQuitar}
-            width={20}
-            height={34}
-            src="/IMG/SVG/x-square.svg"
-          />
-        </td>
-            </tr>
-          ))}
-                </tbody>
-              </table>
-                          <form method="POST" onSubmit={onSubmit} htmlFor="facturar">
+                ))}
+              </tbody>
+            </table>
+            <form method="POST" onSubmit={onSubmit} htmlFor="facturar">
               <section className={styles.containerOpacidad}>
                 <h1 className={styles.tituloMetodoPago}>Metodo de Pago</h1>
                 <section className={styles.contenedorMetodoPago}>
+                  <input
+                    {...register("metodo", {
+                      required: {
+                        value: true,
+                      },
+                    })}
+                    onChange={handleChangeCheckBoxMetodo}
+                    id="checkboxUno"
+                    className={styles.input}
+                    type="checkbox"
+                    value="Tarjeta"
+                  />
+                  <label htmlFor="checkboxUno" className={styles.label}>
+                    Tarjeta
+                  </label>
 
-                  
-                    <input
-                      {...register("metodo", {
-                        required: {
-                          value: true,
-                        },
-                      })}
-                       onChange={handleChangeCheckBoxMetodo}
-                      id="checkboxUno"
-                      className={styles.input}
-                      type="checkbox"
-                      value="Tarjeta"
-                    />
-<label htmlFor="checkboxUno" className={styles.label}>Tarjeta</label>
-                  
-                    <input
-                      {...register("metodo", {
-                        required: {
-                          value: true,
-                        },
-                      })}
-                     onChange={handleChangeCheckBoxMetodo}
-                      id="checkboxDos"
-                      className={styles.input}
-                      type="checkbox"
-                      value="Pagomovil"
-                    />
-                    <label htmlFor="checkboxDos" className={styles.label}>Pagomovil</label>
-                    <input
-                      {...register("metodo", {
-                        required: {
-                          value: true,
-                        },
-                      })}
-                      onChange={handleChangeCheckBoxMetodo}
-                      id="checkboxTres"
-                      className={styles.input}
-                      type="checkbox"
-                      value="Divisa"
-                    />
-                    <label htmlFor="checkboxTres" className={styles.label}>Divisa</label>
+                  <input
+                    {...register("metodo", {
+                      required: {
+                        value: true,
+                      },
+                    })}
+                    onChange={handleChangeCheckBoxMetodo}
+                    id="checkboxDos"
+                    className={styles.input}
+                    type="checkbox"
+                    value="Pagomovil"
+                  />
+                  <label htmlFor="checkboxDos" className={styles.label}>
+                    Pagomovil
+                  </label>
+                  <input
+                    {...register("metodo", {
+                      required: {
+                        value: true,
+                      },
+                    })}
+                    onChange={handleChangeCheckBoxMetodo}
+                    id="checkboxTres"
+                    className={styles.input}
+                    type="checkbox"
+                    value="Divisa"
+                  />
+                  <label htmlFor="checkboxTres" className={styles.label}>
+                    Divisa
+                  </label>
                 </section>
                 {errors.metodo && (
                   <p className={styles.errorInput}>
@@ -490,38 +594,43 @@ const handleChangeCheckBoxPago = (e) => {
                 <h1 className={styles.tituloPago}>
                   ¿El Cliente Realizo el Pago?
                 </h1>
+                <span className={styles.spanTexto}>
+                  Por Favor, Procure No Tener Ambas Opciones Marcadas.
+                </span>
                 <section className={styles.contenedorPago}>
-                  
-                    <input
-                      {...register("pagoUno", {
-                        required: {
-                          value: true,
-                        },
-                      })}
-                      onChange={handleChangeCheckBoxPago}
-                      id="checkboxSi"
-                      className={styles.input}
-                      type="checkbox"
-                      value="Si"
-                    />
-                    <label htmlFor="checkboxSi" className={styles.labelPago}>Si</label>
-                 
-                    <input
+                  <input
+                    {...register("pagoUno", {
+                      required: {
+                        value: true,
+                      },
+                    })}
+                    onChange={handleChangeCheckBoxPago}
+                    id="checkboxSi"
+                    className={styles.input}
+                    type="checkbox"
+                    value="Si"
+                  />
+                  <label htmlFor="checkboxSi" className={styles.labelPago}>
+                    Si
+                  </label>
 
-                      {...register("pagoDos", {
-                        required: false,
-                      })}
-                                          onClick={cancelarFactura}
-                      id="checkboxNo"
-                      className={styles.input}
-                      type="checkbox"
-                      value="No"     
-                    />
-                     <label htmlFor="checkboxNo" className={styles.labelPago}>No</label>
+                  <input
+                    {...register("pagoDos", {
+                      required: false,
+                    })}
+                    onClick={cancelarFactura}
+                    id="checkboxNo"
+                    className={styles.input}
+                    type="checkbox"
+                    value="No"
+                  />
+                  <label htmlFor="checkboxNo" className={styles.labelPago}>
+                    No
+                  </label>
                 </section>
-                                {watch("pagoDos") === "No" && (
+                {watch("pagoDos") === "No" && (
                   <p className={styles.errorInput}>
-                    El Cliente No Ha Cancelado Su Compra y Por Favor No Tenga Ambas Opciones Estan Marcadas.
+                    El Cliente No Ha Cancelado Su Compra.
                   </p>
                 )}
               </section>

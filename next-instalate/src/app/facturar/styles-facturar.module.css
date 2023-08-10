@@ -199,7 +199,7 @@
   font-weight: bold;
   border-collapse: collapse;
   padding: 10px 14px;
-  font-size: 16px;
+  font-size: 14px;
   text-align: center;
   word-break: break-all;
   max-width: 600px;
@@ -221,8 +221,8 @@
   display: inline-block;
   position: relative;
   color: #000000;
-  bottom: -4.5px;
-  font-size: 1rem;
+  bottom: -3.5px;
+  font-size: 16px;
 }
 
 .incremento,
@@ -264,6 +264,16 @@
   align-items: center;
   justify-content: center;
   border: none;
+  height: 3rem;
+}
+
+.spanTexto {
+        position: relative;
+    bottom: 1.2rem;
+    background: #ffffff;
+    padding: 5px;
+    border: 0.2rem dashed #000000;
+    font-weight: bold;
 }
 
 .celdaEspecial:hover {
@@ -307,7 +317,7 @@
 
 .contenedorPago {
   display: flex;
-  margin-bottom: 1rem;
+  margin-top: 0.5rem;
   justify-content: space-around;
 }
 
@@ -328,7 +338,7 @@
 }
 
 .input {
-  width: 0;
+  display: none;
 }
 
 .input[type="checkbox"] {
@@ -453,9 +463,18 @@
   text-decoration: none;
 }
 
+.botonCerrarSesion {
+  background: transparent;
+    color: rgb(184, 187, 191);
+    border: none;
+    font-size: 1rem;
+    margin: 0 0 0 3px;
+    cursor: pointer;
+}
+
 .p,
 .h4,
-.pTituloProducto {
+.TituloProducto {
   color: #000;
   text-align: center;
   margin-bottom: 10px;
@@ -464,7 +483,7 @@
 }
 
 .h4,
-.pTituloProducto {
+.TituloProducto {
   color: #ffffff;
 }
 
