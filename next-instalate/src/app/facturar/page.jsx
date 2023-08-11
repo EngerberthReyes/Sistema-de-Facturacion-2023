@@ -4,6 +4,7 @@ import Image from 'next/image';
 import head from 'next/head';
 import styles from './styles-facturar.module.css';
 import Reloj from '@/components/fecha/Fecha.jsx';
+import ElementosTabla from '@/components/crearElementosTabla/elementosTabla.jsx';
 import {
   ListadoCodigos,
   VolverRegistroCliente,
@@ -33,74 +34,84 @@ export default function Facturar() {
 
   const detruirSesion = () => enturador.push('/');
 
-  const [disableButton, setDisableButton] = useState(true);
-  const [checkedElements, setCheckedElements] = useState([]);
-  const [disableButtonPago, setDisableButtonPago] = useState(true);
-  const [checkedElementsPago, setCheckedElementsPago] = useState([]);
+  const [deshabilitarBoton, setDeshabilitarBoton] = useState(true);
+  const [elementosMarcados, setElementosMarcados] = useState([]);
+  const [deshabilitarBotonPago, setDeshabilitarBotonPago] = useState(true);
+  const [elementosMarcadosPago, setElementosMarcadosPago] = useState([]);
 
   const cancelarFactura = () => {
-    setDisableButton(true);
+    setDeshabilitarBoton(true);
   };
 
   const handleChangeCheckBoxMetodo = (e) => {
-    const value = e.target.value;
-    let updatedCheckedElements = [];
+    const valor = e.target.value;
+    let updatedelementosMarcados = [];
 
-    if (checkedElements.includes(value)) {
-      updatedCheckedElements = checkedElements.filter(
-        (element) => element !== value
+    if (elementosMarcados.includes(valor)) {
+      updatedelementosMarcados = elementosMarcados.filter(
+        (element) => element !== valor
       );
     } else {
-      updatedCheckedElements = [...checkedElements, value];
+      updatedelementosMarcados = [...elementosMarcados, valor];
     }
 
-    setCheckedElements(updatedCheckedElements);
+    setElementosMarcados(updatedelementosMarcados);
 
-    if (updatedCheckedElements.length >= 2) {
-      setDisableButton(true);
+    if (updatedelementosMarcados.length >= 2) {
+      setDeshabilitarBoton(true);
     } else {
-      setDisableButton(false);
+      setDeshabilitarBoton(false);
     }
   };
 
   const handleChangeCheckBoxPago = (e) => {
     const value = e.target.value;
-    let updatedCheckedElementsPago = [];
+    let updatedelementosMarcadosPago = [];
 
-    if (checkedElementsPago.includes(value)) {
-      updatedCheckedElementsPago = checkedElementsPago.filter(
-        (element) => element !== value
+    if (elementosMarcadosPago.includes(value)) {
+      updatedelementosMarcadosPago = elementosMarcadosPago.filter(
+        (element) => element !== valor
       );
     } else {
-      updatedCheckedElementsPago = [...checkedElementsPago, value];
+      updatedelementosMarcadosPago = [...elementosMarcadosPago, valor];
     }
 
-    setCheckedElementsPago(updatedCheckedElementsPago);
+    setElementosMarcadosPago(updatedelementosMarcadosPago);
 
-    if (updatedCheckedElementsPago.length >= 1) {
-      setDisableButtonPago(false);
+    if (updatedelementosMarcadosPago.length >= 1) {
+      setDeshabilitarBotonPago(false);
     } else {
-      setDisableButtonPago(true);
+      setDeshabilitarBotonPago(true);
     }
   };
 
   // useState - Incrementador y obtener datos del producto
 
+
+
   const [elementos, setElementos] = useState([]);
-  const [contador, setContador] = useState(0);
+  const [contador, setContador] = useState(`01`);
   const [nombre, setNombre] = useState('');
   const [precio, setPrecio] = useState('');
   const [codigo, setCodigo] = useState('');
 
-  const agregarElemento = (event) => {
-    const nombreElemento = event.currentTarget.getAttribute('data-nombre');
-    const codigoElemento = event.currentTarget.getAttribute('data-codigo');
-    const precioElemento = event.currentTarget.getAttribute('data-precio');
+const agregarElemento = (event) => {
+  const nombreElemento = event.currentTarget.getAttribute('data-nombre');
+  const codigoElemento = event.currentTarget.getAttribute('data-codigo');
+  const precioElemento = event.currentTarget.getAttribute('data-precio');
 
-    setNombre(nombreElemento);
-    setPrecio(precioElemento);
-    setCodigo(codigoElemento);
+  const elementoExistenteIndex = elementos.findIndex(
+    (elemento) => elemento.nombre === nombreElemento && elemento.codigo === codigoElemento
+  );
 
+if (elementoExistenteIndex !== -1) {
+  const elementosActualizados = [...elementos];
+  const cantidadExistente = Number(elementosActualizados[elementoExistenteIndex].cantidad);
+  const nuevaCantidad = cantidadExistente + Number(contador);
+
+  elementosActualizados[elementoExistenteIndex].cantidad = nuevaCantidad < 10 ? `0${nuevaCantidad}` : nuevaCantidad.toString();
+  setElementos(elementosActualizados);
+} else {
     const elementoNuevo = {
       nombre: nombreElemento,
       cantidad: contador,
@@ -109,46 +120,68 @@ export default function Facturar() {
     };
 
     setElementos([...elementos, elementoNuevo]);
-    setContador(0);
-    setNombre('');
-    setPrecio('');
-    setCodigo('');
-  };
+  }
 
-  const decrementarCantidad = (index) => {
-    const nuevosElementos = elementos.map((elemento, i) => {
-      if (i === index) {
-        return {
-          ...elemento,
-          cantidad: Math.max(elemento.cantidad - 1, 0),
-        };
+  setContador(`01`);
+  setNombre('');
+  setPrecio('');
+  setCodigo('');
+};
+
+const decrementarCantidad = (index) => {
+  const nuevosElementos = elementos.map((elemento, i) => {
+    if (i === index) {
+      let nuevaCantidad = elemento.cantidad;
+      
+      if (nuevaCantidad === '01') {
+        return elemento;
       }
-      return elemento;
-    });
+      
+      nuevaCantidad = Math.max(Number(nuevaCantidad) - 1, 0)
+        .toString()
+        .padStart(2, '0');
+      
+      return {
+        ...elemento,
+        cantidad: nuevaCantidad,
+      };
+    }
+    return elemento;
+  });
 
-    setElementos(nuevosElementos);
-  };
+  setElementos(nuevosElementos);
+};
 
-  const incrementarCantidad = (index) => {
-    const nuevosElementos = elementos.map((elemento, i) => {
-      if (i === index) {
-        return {
-          ...elemento,
-          cantidad: elemento.cantidad + 1,
-        };
-      }
-      return elemento;
-    });
+const incrementarCantidad = (index) => {
+  const nuevosElementos = elementos.map((elemento, i) => {
+    if (i === index) {
+      let nuevaCantidad = elemento.cantidad;
 
-    setElementos(nuevosElementos);
-  };
+        nuevaCantidad = Number(nuevaCantidad) + 1;
+        if (nuevaCantidad < 10) {
+          nuevaCantidad = nuevaCantidad.toString().padStart(2, '0');
+        } else {
+          nuevaCantidad = nuevaCantidad.toString();
+        }
+
+      return {
+        ...elemento,
+        cantidad: nuevaCantidad,
+      };
+    }
+
+    return elemento;
+  });
+
+  setElementos(nuevosElementos);
+};
 
   useEffect(() => {
     const buscarProducto = (e) => {
-      if (e.target.matches("#buscador")) {
-        if (e.key === "Escape") e.target.value = "";
+      if (e.target.matches('#buscador')) {
+        if (e.key === 'Escape') e.target.value = '';
 
-        const productos = document.querySelectorAll(".producto");
+        const productos = document.querySelectorAll('.producto');
 
         productos.forEach((elementoProducto) => {
           elementoProducto.textContent
@@ -160,12 +193,20 @@ export default function Facturar() {
       }
     };
 
-    document.addEventListener("keyup", buscarProducto);
+    document.addEventListener('keyup', buscarProducto);
 
     return () => {
-      document.removeEventListener("keyup", buscarProducto);
+      document.removeEventListener('keyup', buscarProducto);
     };
   }, []);
+
+const quitarProducto = (index) => {
+  const nuevosElementos = [...elementos];
+
+  nuevosElementos.splice(index, 1);
+
+  setElementos(nuevosElementos);
+};
 
   return (
     <>
@@ -505,39 +546,7 @@ export default function Facturar() {
                 </tr>
               </thead>
               <tbody>
-                {elementos.map((elemento, index) => (
-                  <tr key={index}>
-                    <td className={styles.td}>{elemento.codigo}</td>
-                    <td className={styles.td}>{elemento.nombre}</td>
-                    <td className={`${styles.td} ${styles.cantidad}`}>
-                      <button
-                        className={styles.decremento}
-                        onClick={() => decrementarCantidad(index)}
-                      >
-                        -
-                      </button>
-                      <p className={styles.textoCantidad}>
-                        {elemento.cantidad}
-                      </p>
-                      <button
-                        className={styles.incremento}
-                        onClick={() => incrementarCantidad(index)}
-                      >
-                        +
-                      </button>
-                    </td>
-                    <td className={styles.td}>{elemento.precio}</td>
-                    <td className={styles.celdaEspecial}>
-                      <Image
-                        alt='xd'
-                        className={styles.imgQuitar}
-                        width={20}
-                        height={34}
-                        src='/IMG/SVG/x-square.svg'
-                      />
-                    </td>
-                  </tr>
-                ))}
+              <ElementosTabla svg='/IMG/SVG/x-square.svg' elementos={elementos} incrementarCantidad={incrementarCantidad} decrementarCantidad={decrementarCantidad} quitarProducto={quitarProducto} />
               </tbody>
             </table>
             <form method='POST' onSubmit={onSubmit} htmlFor='facturar'>
@@ -646,7 +655,7 @@ export default function Facturar() {
                 name='facturar'
                 className={styles.botonFactura}
                 style={{ width: '14rem' }}
-                disabled={disableButton || disableButtonPago}
+                disabled={deshabilitarBoton || deshabilitarBotonPago}
               >
                 Facturar
               </button>

@@ -43,7 +43,7 @@ const Reloj = () => {
   };
 
   const obtenerDiaEnLetras = (dia) => {
-    const diasEnLetras = ['Dom', 'Lun', 'Mar', 'Mie', 'Jue', 'Vie', 'Sab'];
+    const diasEnLetras = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
     return diasEnLetras[dia];
   };
 
@@ -56,7 +56,7 @@ const Reloj = () => {
       <h2 className={style.tituloPosterior}>
         <span className={style.fechaParrafo}>Fecha:</span> {hora}
       </h2>
-      <button className={stylesFacturar.botonFactura} style={{ width: "16rem" }} onClick={cambioDeFormato}>Cambiar Formato</button>
+      <button className={stylesFacturar.botonFactura} style={{ width: "19rem", padding: "1rem 3rem" }} onClick={cambioDeFormato}>Cambiar Formato de Hora</button>
     </>
   );
 };
