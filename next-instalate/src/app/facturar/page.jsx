@@ -5,6 +5,7 @@ import head from 'next/head';
 import styles from './styles-facturar.module.css';
 import Reloj from '@/components/fecha/Fecha.jsx';
 import ElementosTabla from '@/components/crearElementosTabla/elementosTabla.jsx';
+import MetodoPago from '@/components/metodoPago/metodoPago.jsx';
 import {
   ListadoCodigos,
   VolverRegistroCliente,
@@ -24,51 +25,29 @@ export default function Facturar() {
 
   const enturador = useRouter();
 
-  const onSubmit = handleSubmit((data) => {
+  const enviar = data => {
     console.log(data);
 
     enturador.push('/factura');
-  });
+  };
 
   console.log(errors);
 
   const detruirSesion = () => enturador.push('/');
 
   const [deshabilitarBoton, setDeshabilitarBoton] = useState(true);
-  const [elementosMarcados, setElementosMarcados] = useState([]);
-  const [deshabilitarBotonPago, setDeshabilitarBotonPago] = useState(true);
+  
   const [elementosMarcadosPago, setElementosMarcadosPago] = useState([]);
 
   const cancelarFactura = () => {
     setDeshabilitarBoton(true);
   };
 
-  const handleChangeCheckBoxMetodo = (e) => {
-    const valor = e.target.value;
-    let updatedelementosMarcados = [];
-
-    if (elementosMarcados.includes(valor)) {
-      updatedelementosMarcados = elementosMarcados.filter(
-        (element) => element !== valor
-      );
-    } else {
-      updatedelementosMarcados = [...elementosMarcados, valor];
-    }
-
-    setElementosMarcados(updatedelementosMarcados);
-
-    if (updatedelementosMarcados.length >= 2) {
-      setDeshabilitarBoton(true);
-    } else {
-      setDeshabilitarBoton(false);
-    }
-  };
-
   const handleChangeCheckBoxPago = (e) => {
-    const value = e.target.value;
+    const valor = e.target.value;
     let updatedelementosMarcadosPago = [];
 
-    if (elementosMarcadosPago.includes(value)) {
+    if (elementosMarcadosPago.includes(valor)) {
       updatedelementosMarcadosPago = elementosMarcadosPago.filter(
         (element) => element !== valor
       );
@@ -84,10 +63,6 @@ export default function Facturar() {
       setDeshabilitarBotonPago(true);
     }
   };
-
-  // useState - Incrementador y obtener datos del producto
-
-
 
   const [elementos, setElementos] = useState([]);
   const [contador, setContador] = useState(`01`);
@@ -200,7 +175,7 @@ const incrementarCantidad = (index) => {
     };
   }, []);
 
-const quitarProducto = (index) => {
+  const quitarProducto = (index) => {
   const nuevosElementos = [...elementos];
 
   nuevosElementos.splice(index, 1);
@@ -534,135 +509,35 @@ const quitarProducto = (index) => {
               </section>
             </article>
           </article>
-          <article className={styles.tablaContenedor}>
-            <table className={styles.table}>
-              <thead>
-                <tr className={styles.tr}>
-                  <th className={styles.th}>Codigo</th>
-                  <th className={styles.th}>Nombre del Producto</th>
-                  <th className={styles.cantidad}>Cantidad</th>
-                  <th className={styles.th}>Precio</th>
-                  <th className={styles.th}>Eliminar</th>
-                </tr>
-              </thead>
-              <tbody>
-              <ElementosTabla svg='/IMG/SVG/x-square.svg' elementos={elementos} incrementarCantidad={incrementarCantidad} decrementarCantidad={decrementarCantidad} quitarProducto={quitarProducto} />
-              </tbody>
-            </table>
-            <form method='POST' onSubmit={onSubmit} htmlFor='facturar'>
-              <section className={styles.containerOpacidad}>
-                <h1 className={styles.tituloMetodoPago}>Metodo de Pago</h1>
-                <section className={styles.contenedorMetodoPago}>
-                  <input
-                    {...register('metodo', {
-                      required: {
-                        value: true,
-                      },
-                    })}
-                    onChange={handleChangeCheckBoxMetodo}
-                    id='checkboxUno'
-                    className={styles.input}
-                    type='checkbox'
-                    value='Tarjeta'
-                  />
-                  <label htmlFor='checkboxUno' className={styles.label}>
-                    Tarjeta
-                  </label>
+     <form method='POST' onSubmit={handleSubmit(enviar)} htmlFor='facturar'>
+  <article className={styles.tablaContenedor}>
+    <table className={styles.table}>
+      <thead>
+        <tr className={styles.tr}>
+          <th className={styles.th}>Codigo</th>
+          <th className={styles.th}>Nombre del Producto</th>
+          <th className={styles.cantidad}>Cantidad</th>
+          <th className={styles.th}>Precio</th>
+          <th className={styles.th}>Eliminar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ElementosTabla svg='/IMG/SVG/x-square.svg' elementos={elementos} incrementarCantidad={incrementarCantidad} decrementarCantidad={decrementarCantidad} quitarProducto={quitarProducto} />
+      </tbody>
+    </table>
 
-                  <input
-                    {...register('metodo', {
-                      required: {
-                        value: true,
-                      },
-                    })}
-                    onChange={handleChangeCheckBoxMetodo}
-                    id='checkboxDos'
-                    className={styles.input}
-                    type='checkbox'
-                    value='Pagomovil'
-                  />
-                  <label htmlFor='checkboxDos' className={styles.label}>
-                    Pagomovil
-                  </label>
-                  <input
-                    {...register('metodo', {
-                      required: {
-                        value: true,
-                      },
-                    })}
-                    onChange={handleChangeCheckBoxMetodo}
-                    id='checkboxTres'
-                    className={styles.input}
-                    type='checkbox'
-                    value='Divisa'
-                  />
-                  <label htmlFor='checkboxTres' className={styles.label}>
-                    Divisa
-                  </label>
-                </section>
-                {errors.metodo && (
-                  <p className={styles.errorInput}>
-                    Debe Seleccionar Un Metodo de Pago.
-                  </p>
-                )}
-              </section>
-
-              <section className={styles.containerOpacidad}>
-                <h1 className={styles.tituloPago}>
-                  ¿El Cliente Realizo el Pago?
-                </h1>
-                <span className={styles.spanTexto}>
-                  Por Favor, Procure No Tener Ambas Opciones Marcadas.
-                </span>
-                <section className={styles.contenedorPago}>
-                  <input
-                    {...register('pagoUno', {
-                      required: {
-                        value: true,
-                      },
-                    })}
-                    onChange={handleChangeCheckBoxPago}
-                    id='checkboxSi'
-                    className={styles.input}
-                    type='checkbox'
-                    value='Si'
-                  />
-                  <label htmlFor='checkboxSi' className={styles.labelPago}>
-                    Si
-                  </label>
-
-                  <input
-                    {...register('pagoDos', {
-                      required: false,
-                    })}
-                    onClick={cancelarFactura}
-                    id='checkboxNo'
-                    className={styles.input}
-                    type='checkbox'
-                    value='No'
-                  />
-                  <label htmlFor='checkboxNo' className={styles.labelPago}>
-                    No
-                  </label>
-                </section>
-                {watch('pagoDos') === 'No' && (
-                  <p className={styles.errorInput}>
-                    El Cliente No Ha Cancelado Su Compra.
-                  </p>
-                )}
-              </section>
-              <button
-                name='facturar'
-                className={styles.botonFactura}
-                style={{ width: '14rem' }}
-                disabled={deshabilitarBoton || deshabilitarBotonPago}
-              >
-                Facturar
-              </button>
-            </form>
-          </article>
-        </section>
-      </body>
-    </>
+    <MetodoPago 
+      quitarProducto={quitarProducto}
+      register={register}
+      errors={errors}
+      reset={reset}
+      watch={watch}
+      elementos={elementos}
+    />
+  </article>
+</form>
+</section>
+</body>
+      </>
   );
 }

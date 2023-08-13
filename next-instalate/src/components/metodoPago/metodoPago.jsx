@@ -1,0 +1,173 @@
+import styles from "../../app/facturar/styles-facturar.module.css";
+import { useState } from 'react';
+
+const MetodoPago = ({
+  register,
+  errors,
+  watch,
+  elementos,
+  quitarProducto
+}) => {  
+    const [checkboxSiChecked, setCheckboxSiChecked] = useState(false);
+  const [checkboxNoChecked, setCheckboxNoChecked] = useState(false);
+  const [deshabilitarBotonFacturar, setDeshabilitarBotonFacturar] = useState(true);
+  
+  const [checkboxUnoChecked, setCheckboxUnoChecked] = useState(false);
+  const [checkboxDosChecked, setCheckboxDosChecked] = useState(false);
+  const [checkboxTresChecked, setCheckboxTresChecked] = useState(false);
+
+  const handleChangeCheckBoxMetodo = (e) => {
+    const id = e.target.id;
+    if (id === 'checkboxUno') {
+      setCheckboxUnoChecked(e.target.checked);
+      setCheckboxDosChecked(false);
+      setCheckboxTresChecked(false);
+    } else if (id === 'checkboxDos') {
+      setCheckboxUnoChecked(false);
+      setCheckboxDosChecked(e.target.checked);
+      setCheckboxTresChecked(false);
+    } else if (id === 'checkboxTres') {
+      setCheckboxUnoChecked(false);
+      setCheckboxDosChecked(false);
+      setCheckboxTresChecked(e.target.checked);
+    }
+  };
+
+
+
+  const handleChangeCheckBoxPago = (e) => {
+    if (e.target.value === "Si") {
+      setCheckboxSiChecked(e.target.checked);
+      setCheckboxNoChecked(false);
+      setDeshabilitarBotonFacturar(!e.target.checked);
+    } else if (e.target.value === "No") {
+      setCheckboxNoChecked(e.target.checked);
+      setCheckboxSiChecked(false);
+      setDeshabilitarBotonFacturar(e.target.checked);
+    }
+
+};
+  return (
+    <>
+    {elementos.length === 0 && (
+    <h1 className={styles.textoEsperaDeProductos}>En Espera de Productos...</h1>
+    )}
+      {elementos.length > 0 && (
+        <>
+          <section className={styles.containerOpacidad}>
+            <h1 className={styles.tituloMetodoPago}>Metodo de Pago</h1>
+            <section className={styles.contenedorMetodoPago}>
+      <input
+        {...register("metodo", {
+          required: {
+            value: false,
+          },
+        })}
+        onChange={handleChangeCheckBoxMetodo}
+        id="checkboxUno"
+        className={styles.input}
+        type="checkbox"
+        value="Tarjeta"
+        checked={checkboxUnoChecked}
+      />
+      <label htmlFor="checkboxUno" className={styles.label}>
+        Tarjeta
+      </label>
+
+      <input
+        {...register("metodo", {
+          required: {
+            value: false,
+          },
+        })}
+        onChange={handleChangeCheckBoxMetodo}
+        id="checkboxDos"
+        className={styles.input}
+        type="checkbox"
+        value="Pagomovil"
+        checked={checkboxDosChecked}
+      />
+      <label htmlFor="checkboxDos" className={styles.label}>
+        Pagomovil
+      </label>
+
+      <input
+        {...register("metodo", {
+          required: {
+            value: false,
+          },
+        })}
+        onChange={handleChangeCheckBoxMetodo}
+        id="checkboxTres"
+        className={styles.input}
+        type="checkbox"
+        value="Divisa"
+        checked={checkboxTresChecked}
+      />
+      <label htmlFor="checkboxTres" className={styles.label}>
+        Divisa
+      </label>
+            </section>
+          </section>
+        </>
+      )}
+
+      {(checkboxUnoChecked || checkboxDosChecked || checkboxTresChecked) && elementos.length > 0 && (
+        <>
+          <section className={styles.containerOpacidad}>
+            <h1 className={styles.tituloPago}>¿El Cliente Realizo el Pago?</h1>
+            <section className={styles.contenedorPago}>
+        <input
+          {...register("pagoUno", {
+            required: {
+              value: false,
+            },
+          })}
+          onChange={handleChangeCheckBoxPago}
+          id="checkboxSi"
+          className={styles.input}
+          type="checkbox"
+          value="Si"
+          checked={checkboxSiChecked}
+        />
+              <label htmlFor="checkboxSi" className={styles.labelPago}>
+                Si
+              </label>
+
+        <input
+          {...register("pagoDos", {
+            required: false,
+          })}
+          onChange={handleChangeCheckBoxPago}
+          id="checkboxNo"
+          className={styles.input}
+          type="checkbox"
+          value="No"
+          checked={checkboxNoChecked}
+        />
+              <label htmlFor="checkboxNo" className={styles.labelPago}>
+                No
+              </label>
+            </section>
+
+          </section>
+
+                {(checkboxUnoChecked || checkboxDosChecked || checkboxTresChecked) && elementos.length > 0 && (
+      <button
+        name="facturar"
+        id="botonFacturar"
+        type="submit"
+        className={styles.botonFactura}
+        style={{ width: "14rem" }}
+        disabled={deshabilitarBotonFacturar}
+      >
+        Facturar
+      </button>
+    )}
+        </>
+      )}
+    </>
+  );
+};
+
+export default MetodoPago;

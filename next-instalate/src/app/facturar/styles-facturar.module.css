@@ -149,9 +149,9 @@
 }
 .contenedorPrincipal {
   width: 99.5%;
-  height: 39rem;
+  height: 66vh;
   display: grid;
-  overflow: auto;
+  overflow: hidden;
   grid-template-areas: 'producto tabla';
   background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
   background-size: cover;
@@ -181,9 +181,9 @@
   grid-area: tabla;
   text-align: center;
   margin: 10px 0 10px 0;
-  overflow-y: scroll;
   width: 37.3rem;
-  height: 37rem;
+  height: 64vh;
+  overflow-x: hidden;
 }
 
 .table,
@@ -259,17 +259,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-top: 2px solid #000000;
-  height: 3rem;
+  border-bottom: 2px solid #000000;
+  height: 3rem
 }
 
-.spanTexto {
-        position: relative;
-    bottom: 1.2rem;
-    background: #ffffff;
-    padding: 5px;
-    border: 0.2rem dashed #000000;
-    font-weight: bold;
+.textoEsperaDeProductos {
+    color: #ffffff;
+    position: relative;
+    transform: translate(-50%, -50%);
+    top: 42%;
+    left: 52%;
+    font-size: 40px;
+    width: 35rem;
 }
 
 .celdaEspecial:hover {
@@ -365,15 +366,15 @@
 }
 
 .marcoProducto {
-  display: grid;
-  gap: 3px;
-  justify-items: center;
-  overflow-x: hidden;
-  height: 34rem;
-  margin-top: 10px;
-  word-break: break-all;
-  grid-template-columns: repeat(3, 215px);
-  margin-bottom: 10px;
+display: grid;
+    gap: 3px;
+    justify-items: center;
+    overflow-x: hidden;
+    height: 57.9vh;
+    margin-top: 10px;
+    word-break: break-all;
+    grid-template-columns: repeat(3, 215px);
+    margin-bottom: 10px;
 }
 
 .contenedorPosteriorFecha,

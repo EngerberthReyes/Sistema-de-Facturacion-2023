@@ -14,6 +14,7 @@
 
 .contenedorPrincipal {
   width: 99%;
+  height: 96vh;
   display: flex;
   flex-direction: column;
   background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
@@ -28,7 +29,7 @@
 .tablaContenedor {
   margin: 10px 0 10px 0;
   text-align: center;
-  overflow-y: scroll;
+  overflow-x: hidden;
   height: 37rem;
 }
 
