@@ -1,7 +1,35 @@
 import styles from '../../app/facturar/styles-facturar.module.css';
 import Image from 'next/image';
+import React, { useEffect, useState } from 'react';
 
-const ElementosTabla = ( { svg, elementos, incrementarCantidad, decrementarCantidad, quitarProducto } ) => {
+const ElementosTabla = ( { svg, elementos, incrementarCantidad, decrementarCantidad, quitarProducto, nuevoPrecioClick } ) => {
+
+  const [totalConIva, setTotalConIva] = useState(0);
+
+  const [totalSinIva, setTotalSinIva] = useState(0);
+
+useEffect(() => {
+  const calcularPrecioTotal = () => {
+    const total = elementos.reduce((acumuladoPrecio, elemento) => {
+      return acumuladoPrecio + elemento.precio;
+    }, 0);
+
+    const totalConIva = (total * 1.16).toFixed(2); /* Aqui le sumanos el 16% del IVA y hacemos que los decimales se coloquen en solo dos */
+
+    setTotalSinIva(total)
+
+    setTotalConIva(totalConIva);
+
+  };
+
+  calcularPrecioTotal();
+}, [elementos]);
+
+let cantidad = elementos.reduce((acumuladoCantidad, elemento) => {
+  return acumuladoCantidad + Number(elemento.cantidad);
+}, 0);
+
+cantidad = cantidad < 10 ? `0${cantidad}` : cantidad;
 
   return (
             <>
@@ -30,7 +58,7 @@ const ElementosTabla = ( { svg, elementos, incrementarCantidad, decrementarCanti
                         +
                       </button>
                     </td>
-                    <td className={styles.td}>{elemento.precio}</td>
+                    <td className={styles.td}>{`${elemento.precio} US$`}</td>
                     <td className={styles.celdaEspecial} onClick={() => quitarProducto(index)}>
                       <Image
                         alt='x-square.svg'
@@ -47,6 +75,13 @@ const ElementosTabla = ( { svg, elementos, incrementarCantidad, decrementarCanti
 
       {elementos.length > 0 && (
         <>
+                  <tr>
+            <td className={styles.td}>Cantidad Total</td>
+            <td className={styles.celdasSinBordes} style={{ borderBottom: "2px solid #000000" }}></td>
+            <td className={styles.celdasSinBordes} style={{ borderBottom: "2px solid #000000" }}>{cantidad}</td>
+            <td className={styles.celdasSinBordesTotal} style={{ borderBottom: "2px solid #000000" }}></td>
+            <td style={{ borderTop: "none", borderBottom: "2px solid #000000" }}></td>
+          </tr>
           <tr>
             <td className={styles.td}>IVA</td>
             <td className={styles.celdasSinBordes}></td>
@@ -55,10 +90,10 @@ const ElementosTabla = ( { svg, elementos, incrementarCantidad, decrementarCanti
             <td style={{ borderTop: "none" }}></td>
           </tr>
           <tr>
-            <td className={styles.td} style={{ padding: "14px 0" }}>Total</td>
+            <td className={styles.td} style={{ padding: "14px 0" }}>Total a Pagar</td>
+            <td className={styles.celdasSinBordes} style={{ borderTop: "2px solid #000000" }}>{`Precio Neto: ${totalSinIva.toFixed(2)} US$`}</td>
             <td className={styles.celdasSinBordes} style={{ borderTop: "2px solid #000000" }}></td>
-            <td className={styles.celdasSinBordes} style={{ borderTop: "2px solid #000000" }}></td>
-            <td className={styles.celdasSinBordesTotal} style={{ borderTop: "2px solid #000000" }}>Total</td>
+            <td className={styles.celdasSinBordesTotal} style={{ borderTop: "2px solid #000000" }}>Total: <span style={{ color: "#008000", fontSize: "15px" }}>{`${totalConIva} US$`}</span></td>
             <td style={{ borderTop: "2px solid #000000" }}></td>
           </tr>
         </>

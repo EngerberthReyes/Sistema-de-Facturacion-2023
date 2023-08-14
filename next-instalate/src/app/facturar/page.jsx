@@ -39,10 +39,6 @@ export default function Facturar() {
   
   const [elementosMarcadosPago, setElementosMarcadosPago] = useState([]);
 
-  const cancelarFactura = () => {
-    setDeshabilitarBoton(true);
-  };
-
   const handleChangeCheckBoxPago = (e) => {
     const valor = e.target.value;
     let updatedelementosMarcadosPago = [];
@@ -67,13 +63,13 @@ export default function Facturar() {
   const [elementos, setElementos] = useState([]);
   const [contador, setContador] = useState(`01`);
   const [nombre, setNombre] = useState('');
-  const [precio, setPrecio] = useState('');
+  const [precio, setPrecio] = useState(0);
   const [codigo, setCodigo] = useState('');
 
 const agregarElemento = (event) => {
   const nombreElemento = event.currentTarget.getAttribute('data-nombre');
   const codigoElemento = event.currentTarget.getAttribute('data-codigo');
-  const precioElemento = event.currentTarget.getAttribute('data-precio');
+  const precioElemento = Number(event.currentTarget.getAttribute('data-precio'));
 
   const elementoExistenteIndex = elementos.findIndex(
     (elemento) => elemento.nombre === nombreElemento && elemento.codigo === codigoElemento
@@ -82,10 +78,15 @@ const agregarElemento = (event) => {
 if (elementoExistenteIndex !== -1) {
   const elementosActualizados = [...elementos];
   const cantidadExistente = Number(elementosActualizados[elementoExistenteIndex].cantidad);
+  const precioExistente = Number(elementosActualizados[elementoExistenteIndex].precio)
+  const nuevoPrecio = precioExistente + Number(precioElemento);
   const nuevaCantidad = cantidadExistente + Number(contador);
+
+  elementosActualizados[elementoExistenteIndex].precio = nuevoPrecio;
 
   elementosActualizados[elementoExistenteIndex].cantidad = nuevaCantidad < 10 ? `0${nuevaCantidad}` : nuevaCantidad.toString();
   setElementos(elementosActualizados);
+
 } else {
     const elementoNuevo = {
       nombre: nombreElemento,
@@ -99,26 +100,29 @@ if (elementoExistenteIndex !== -1) {
 
   setContador(`01`);
   setNombre('');
-  setPrecio('');
+  setPrecio(0);
   setCodigo('');
+
 };
 
 const decrementarCantidad = (index) => {
   const nuevosElementos = elementos.map((elemento, i) => {
     if (i === index) {
       let nuevaCantidad = elemento.cantidad;
-      
       if (nuevaCantidad === '01') {
         return elemento;
       }
+           const precioElemento = Number(elemento.precio) / Number(elemento.cantidad);
+      const nuevoPrecio = precioElemento * (Number(nuevaCantidad) - 1);
       
       nuevaCantidad = Math.max(Number(nuevaCantidad) - 1, 0)
         .toString()
         .padStart(2, '0');
-      
+  
       return {
         ...elemento,
         cantidad: nuevaCantidad,
+        precio: nuevoPrecio
       };
     }
     return elemento;
@@ -139,9 +143,13 @@ const incrementarCantidad = (index) => {
           nuevaCantidad = nuevaCantidad.toString();
         }
 
+     const precioElemento = Number(elemento.precio) / Number(elemento.cantidad);
+      const nuevoPrecio = precioElemento * nuevaCantidad;
+      
       return {
         ...elemento,
         cantidad: nuevaCantidad,
+        precio: nuevoPrecio
       };
     }
 
@@ -288,7 +296,7 @@ const incrementarCantidad = (index) => {
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
                 data-nombre='Muerte'
-                data-precio='1 US$'
+                data-precio='1'
                 data-codigo='Code-01'
               >
                 <section className={`producto ${styles.producto} ${styles.gridCuadradoProducto}`}>
@@ -317,7 +325,7 @@ const incrementarCantidad = (index) => {
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
                 data-nombre='Vida'
-                data-precio='1 US$'
+                data-precio='1'
                 data-codigo='Code-02'
               >
                 <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>
@@ -346,7 +354,7 @@ const incrementarCantidad = (index) => {
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
                 data-nombre='Porfiado'
-                data-precio='40 US$'
+                data-precio='40'
                 data-codigo='Code-03'
               >
                 <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>
@@ -377,7 +385,7 @@ const incrementarCantidad = (index) => {
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
                 data-nombre='SX Vintage ST 57 Vintage'
-                data-precio='250 US$'
+                data-precio='250'
                 data-codigo='Code-04'
               >
                 <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>
@@ -404,7 +412,7 @@ const incrementarCantidad = (index) => {
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
                 data-nombre='Bateria'
-                data-precio='473 US$'
+                data-precio='473'
                 data-codigo='Code-05'
               >
                 <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>
@@ -431,7 +439,7 @@ const incrementarCantidad = (index) => {
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
                 data-nombre='Piano'
-                data-precio='760 US$'
+                data-precio='760'
                 data-codigo='Code-06'
               >
                 <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>
@@ -458,7 +466,7 @@ const incrementarCantidad = (index) => {
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
                 data-nombre='Microfono'
-                data-precio='100 US$'
+                data-precio='100'
                 data-codigo='Code-07'
               >
                 <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>
@@ -485,7 +493,7 @@ const incrementarCantidad = (index) => {
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
                 data-nombre='Trompeta'
-                data-precio='820 US$'
+                data-precio='820'
                 data-codigo='Code-08'
               >
                 <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>

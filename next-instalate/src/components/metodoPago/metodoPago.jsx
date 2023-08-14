@@ -1,5 +1,5 @@
 import styles from "../../app/facturar/styles-facturar.module.css";
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 const MetodoPago = ({
   register,
@@ -47,10 +47,23 @@ const MetodoPago = ({
     }
 
 };
+
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const intervalo = setInterval(() => {
+      setVisible((visibilidad) => !visibilidad);
+    }, 1000);
+
+    return () => {
+      clearInterval(intervalo);
+    };
+  }, []);
+
   return (
     <>
     {elementos.length === 0 && (
-    <h1 className={styles.textoEsperaDeProductos}>En Espera de Productos...</h1>
+    <h1 className={styles.textoEsperaDeProductos} style={{ visibility: visible ? 'visible' : 'hidden' }}>En Espera de Productos...</h1>
     )}
       {elementos.length > 0 && (
         <>
