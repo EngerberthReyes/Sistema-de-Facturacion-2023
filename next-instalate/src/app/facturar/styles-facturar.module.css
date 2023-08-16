@@ -206,7 +206,7 @@
   position: relative;
   border-radius: 5px;
   box-shadow: rgba(100, 100, 111, 0.2) 8px 7px 29px 8px;
-  padding: 20px;
+  padding: 20px 30px;
 }
 
 .modalCabezera {
@@ -248,7 +248,7 @@
   font-weight: bold;
   border-collapse: collapse;
   padding: 16px 0px;
-  font-size: 14px;
+  font-size: 13px;
   text-align: center;
   word-break: break-word;
   max-width: 600px;

@@ -151,7 +151,8 @@
 .label[for="Cedula"],
 .label[for="Telefono"],
 .label[for="Nombre"],
-.label[for="Apellido"] {
+.label[for="Apellido"],
+.label[for="Precio"] {
   border: 2px solid #eee;
   border-radius: 0.5rem;
   transition: all 1s ease;
