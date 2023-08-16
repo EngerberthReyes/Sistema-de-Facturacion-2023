@@ -83,7 +83,7 @@ cantidad = cantidad < 10 ? `0${cantidad}` : cantidad;
             <td style={{ borderTop: "none", borderBottom: "2px solid #000000" }}></td>
           </tr>
           <tr>
-            <td className={styles.td}>IVA</td>
+            <td className={styles.td} style={{ wordBreak: 'breakWord' }}>Impuestos [IVA]</td>
             <td className={styles.celdasSinBordes}></td>
             <td className={styles.celdasSinBordes}></td>
             <td className={styles.celdasSinBordesTotal}>16%</td>

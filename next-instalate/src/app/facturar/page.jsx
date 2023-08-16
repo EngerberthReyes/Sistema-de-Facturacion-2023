@@ -2,8 +2,9 @@
 
 import Image from 'next/image';
 import head from 'next/head';
-import styles from './styles-facturar.module.css';
+import styles from "../../app/facturar/styles-facturar.module.css";
 import Reloj from '@/components/fecha/Fecha.jsx';
+import VentanaModal from '@/components/ventanaModal/VentanaModal.jsx';
 import ElementosTabla from '@/components/crearElementosTabla/elementosTabla.jsx';
 import MetodoPago from '@/components/metodoPago/metodoPago.jsx';
 import {
@@ -191,6 +192,10 @@ const incrementarCantidad = (index) => {
   setElementos(nuevosElementos);
 };
 
+// Ventana Modal - Click
+
+  const [estadoModal, setEstadoModal] = useState(false)
+
   return (
     <>
       <head>
@@ -279,7 +284,7 @@ const incrementarCantidad = (index) => {
               placeholder='Buscar Productos y/o Codigo del Producto...'
             />
             <article className={styles.marcoProducto}>
-              <section className={`producto ${styles.producto}`}>
+              <section className={`producto ${styles.producto}`} onClick={() => setEstadoModal(!estadoModal)}>
                 <section className={styles.gridCuadradoProductoAgregar}>
                   <Image
                     className={styles.imgProducto}
@@ -291,6 +296,7 @@ const incrementarCantidad = (index) => {
                   <p className={styles.TituloProducto}>Agregar Producto</p>
                 </section>
               </section>
+              <VentanaModal estadoModal={estadoModal} modificadorEstadoModal={setEstadoModal} />
               <section
              
                 className={`producto ${styles.producto}`}

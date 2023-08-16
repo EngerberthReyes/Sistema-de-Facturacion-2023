@@ -186,6 +186,59 @@
   overflow-x: hidden;
 }
 
+.contenedorModal {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  position: fixed;
+  background: rgba(0, 0, 0, .5);
+  padding: 40px; 
+}
+
+.contenedorInternoModal {
+  width: 500px;
+  min-height: 100px;
+  background: #fff;
+  position: relative;
+  border-radius: 5px;
+  box-shadow: rgba(100, 100, 111, 0.2) 8px 7px 29px 8px;
+  padding: 20px;
+}
+
+.modalCabezera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-botton: 1px solid #e8e8e8;
+}
+
+.tituloModal {
+  color: #000;
+  font-weight: 500;
+  font-size: 16px;
+  color: #1766DC;
+}
+
+.botonCierre {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  width: 30px;
+  height: 30px;
+  background: none;
+  cursor: pointer;
+  transtion: .3 ease all;
+  border-radius: 5px;
+  color: #1766DC;
+}
+
 .table,
 .td,
 .tr,
@@ -197,7 +250,7 @@
   padding: 16px 0px;
   font-size: 14px;
   text-align: center;
-  word-break: break-all;
+  word-break: break-word;
   max-width: 600px;
   color: #000000;
   margin: auto;

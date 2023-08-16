@@ -89,21 +89,20 @@
 }
 
 .contenedorFormulario {
-  background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
-  background-size: auto;
-  background-size: cover;
-  display: flex;
-  position: absolute;
-  top: 20rem;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  align-items: center;
-  justify-content: center;
-  width: 97%;
-  padding: 13px;
-  height: 39rem;
-  flex-flow: column wrap;
-  clip-path: polygon(
+    background: url(/_next/static/media/Rosas.8e951bfe.png) no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    position: absolute;
+    top: 19.3rem;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    align-items: center;
+    justify-content: center;
+    width: 97%;
+    padding: 13px;
+    height: 37rem;
+    flex-flow: column wrap;
+    -webkit-clip-path: polygon(
     0 20px,
     20px 0,
     calc(100% - 20px) 0,
@@ -113,13 +112,24 @@
     20px 100%,
     0 calc(100% - 20px)
   );
-  border-style: dashed solid;
-  border-color: #ffffff;
+    clip-path: polygon(
+    0 20px,
+    20px 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    20px 100%,
+    0 calc(100% - 20px)
+  );
+    border-style: dashed solid;
+    border-color: #ffffff;
 }
 
 .contenedorInputs {
   display: flex;
   flex-flow: column wrap;
+  max-width: 38rem;
 }
 
 .input {
@@ -150,7 +160,7 @@
   position: relative;
   bottom: 0.5rem;
   text-align: center;
-  width: 26rem;
+  max-width: 33vw;
   font-size: 17px;
   padding: 4px;
   margin-bottom: -9px;

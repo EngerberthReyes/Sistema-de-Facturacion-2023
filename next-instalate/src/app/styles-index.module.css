@@ -104,6 +104,7 @@
 .contenedorInputs {
   display: flex;
   flex-flow: column wrap;
+  width: 38rem;
 }
 
 .input {

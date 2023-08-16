@@ -43,7 +43,7 @@
   border-radius: 0.5rem;
   transition: all 1s ease;
   box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
-  margin: 15rem 0 10px 0;
+  margin: 2rem 0 10px 0;
   position: relative;
   bottom: 21px;
   padding: 4px;
@@ -75,16 +75,11 @@
   background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
   background-size: cover;
   display: flex;
-  position: relative;
-  top: 19.7rem;
-  left: 50%;
-  transform: translate(-50%, -50%);
   align-items: center;
-  justify-content: center;
-  width: 78rem;
+  width: 99vw;
   padding: 13px;
   overflow-y: scroll;
-  height: 40.6rem;
+  height: 75vh;
   flex-flow: column wrap;
   clip-path: polygon(
     0 20px,
@@ -103,6 +98,7 @@
 .contenedorInputs {
   display: flex;
   flex-flow: column wrap;
+  width: 38rem;
 }
 
 .input {
@@ -154,7 +150,7 @@
   position: relative;
   bottom: 0.5rem;
   text-align: center;
-  width: 15rem;
+  max-width: 33vw;
   font-size: 17px;
   padding: 4px;
   word-break: break-word;
@@ -253,6 +249,11 @@
   padding: 10px;
   word-break: break-word;
 }
+
+ .contenedorInicio {
+    position: relative;
+    top: -10px;
+  }
 
 @media screen and (max-width: 800px) {
   .body {
