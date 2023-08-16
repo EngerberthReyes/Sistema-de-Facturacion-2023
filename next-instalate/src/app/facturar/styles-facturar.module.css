@@ -201,7 +201,6 @@
 }
 
 .contenedorInternoModal {
-  width: 500px;
   min-height: 100px;
   background: #fff;
   position: relative;
@@ -215,14 +214,15 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 20px;
-  padding-bottom: 20px;
-  border-botton: 1px solid #e8e8e8;
+  margin-left: 5px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e8e8e8;
 }
 
 .tituloModal {
   color: #000;
   font-weight: 500;
-  font-size: 16px;
+  font-size: 2rem;
   color: #1766DC;
 }
 
