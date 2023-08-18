@@ -196,8 +196,8 @@
   left: 0;
   z-index: 100;
   position: fixed;
-  background: rgba(0, 0, 0, .5);
-  padding: 40px; 
+  background: rgba(0, 0, 0, 0.5);
+  padding: 40px;
 }
 
 .contenedorInternoModal {
@@ -208,7 +208,7 @@
   box-shadow: rgba(100, 100, 111, 0.2) 8px 7px 29px 8px;
   padding: 20px 30px;
 }
-
+    
 .modalCabezera {
   display: flex;
   align-items: center;
@@ -220,10 +220,9 @@
 }
 
 .tituloModal {
-  color: #000;
-  font-weight: 500;
+  font-weight: bold;
   font-size: 2rem;
-  color: #1766DC;
+  color: #5217dc;
 }
 
 .botonCierre {
@@ -234,7 +233,7 @@
   height: 30px;
   background: none;
   cursor: pointer;
-  transtion: .3 ease all;
+  transition: all .3 ease;
   border-radius: 5px;
   color: #1766DC;
 }
@@ -556,7 +555,7 @@ display: grid;
 }
 
 .gridCuadradoProductoAgregar:hover::after {
-  content: 'Crear un Nuevo Producto';
+  content: 'Agregar un Nuevo Producto';
   color: #ffffff;
   height: 24rem;
   background: #000000bf;

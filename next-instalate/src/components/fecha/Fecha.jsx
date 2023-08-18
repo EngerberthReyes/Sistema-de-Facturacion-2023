@@ -1,10 +1,11 @@
-import style from './fecha.module.css';
+import style from "./fecha.module.css";
 import stylesFacturar from "../../app/facturar/styles-facturar.module.css";
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
 
 const Reloj = () => {
-  const [hora, setHora] = useState('');
-  const [formato24h, setFormato24h] = useState(false);
+  const [hora, setHora] = useState("");
+  const [formato12h, setFormato12h] = useState(true);
+  const [formatoActual, setFormatoActual] = useState("");
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -16,11 +17,11 @@ const Reloj = () => {
       let hora = fechaActual.getHours();
       const minutos = fechaActual.getMinutes();
       const segundos = fechaActual.getSeconds();
-      let amPm = '';
+      let amPm = "";
 
-      if (!formato24h) {
+      if (!formato12h) {
         hora = hora % 12 || 12;
-        amPm = fechaActual.getHours() < 12 ? 'AM' : 'PM';
+        amPm = fechaActual.getHours() < 12 ? "AM" : "PM";
       }
 
       const horaFormateada = `${obtenerNumeroConCeros(
@@ -36,19 +37,27 @@ const Reloj = () => {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [formato24h]);
+  }, [formato12h]);
+
+  useEffect(() => {
+    if (hora.includes("AM") || hora.includes("PM")) {
+      setFormatoActual("Formato 24 Horas");
+    } else {
+      setFormatoActual("Formato 12 Horas");
+    }
+  }, [hora]);
 
   const obtenerNumeroConCeros = (numero) => {
-    return numero.toString().padStart(2, '0');
+    return numero.toString().padStart(2, "0");
   };
 
   const obtenerDiaEnLetras = (dia) => {
-    const diasEnLetras = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+    const diasEnLetras = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
     return diasEnLetras[dia];
   };
 
   const cambioDeFormato = () => {
-    setFormato24h(!formato24h);
+    setFormato12h(!formato12h);
   };
 
   return (
@@ -56,7 +65,13 @@ const Reloj = () => {
       <h2 className={style.tituloPosterior}>
         <span className={style.fechaParrafo}>Fecha:</span> {hora}
       </h2>
-      <button className={stylesFacturar.botonFactura} style={{ width: "19rem", padding: "1rem 3rem" }} onClick={cambioDeFormato}>Cambiar Formato de Hora</button>
+      <button
+        className={stylesFacturar.botonFactura}
+        style={{ width: "19rem", padding: "1rem 3rem" }}
+        onClick={cambioDeFormato}
+      >
+        Cambiar a {formatoActual}
+      </button>
     </>
   );
 };

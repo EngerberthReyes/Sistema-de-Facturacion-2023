@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import head from 'next/head';
+import Image from "next/image";
+import head from "next/head";
 import styles from "../../app/facturar/styles-facturar.module.css";
-import Reloj from '@/components/fecha/Fecha.jsx';
-import VentanaModal from '@/components/ventanaModal/VentanaModal.jsx';
-import CrearProducto from '@/components/crearNuevosProductos/CrearProducto.jsx';
-import ElementosTabla from '@/components/crearElementosTabla/elementosTabla.jsx';
-import MetodoPago from '@/components/metodoPago/metodoPago.jsx';
+import Reloj from "@/components/fecha/Fecha.jsx";
+import VentanaModal from "@/components/ventanaModal/VentanaModal.jsx";
+import CrearProducto from "@/components/crearNuevosProductos/CrearProducto.jsx";
+import ElementosTabla from "@/components/crearElementosTabla/elementosTabla.jsx";
+import MetodoPago from "@/components/metodoPago/metodoPago.jsx";
 import {
   ListadoCodigos,
   VolverRegistroCliente,
-} from '@/components/enlace/enlace.jsx';
-import { useState, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
-import { useRouter } from 'next/navigation';
+} from "@/components/enlace/enlace.jsx";
+import { useState, useEffect } from "react";
+import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
 
 export default function Facturar() {
   const {
@@ -27,18 +27,18 @@ export default function Facturar() {
 
   const enturador = useRouter();
 
-  const enviar = data => {
+  const enviar = (data) => {
     console.log(data);
 
-    enturador.push('/factura');
+    enturador.push("/factura");
   };
 
-  console.log(errors);
+  /* console.log(errors); */
 
-  const detruirSesion = () => enturador.push('/');
+  const detruirSesion = () => enturador.push("/");
 
   const [deshabilitarBoton, setDeshabilitarBoton] = useState(true);
-  
+
   const [elementosMarcadosPago, setElementosMarcadosPago] = useState([]);
 
   const handleChangeCheckBoxPago = (e) => {
@@ -64,109 +64,117 @@ export default function Facturar() {
 
   const [elementos, setElementos] = useState([]);
   const [contador, setContador] = useState(`01`);
-  const [nombre, setNombre] = useState('');
+  const [nombre, setNombre] = useState("");
   const [precio, setPrecio] = useState(0);
-  const [codigo, setCodigo] = useState('');
+  const [codigo, setCodigo] = useState("");
 
-const agregarElemento = (event) => {
-  const nombreElemento = event.currentTarget.getAttribute('data-nombre');
-  const codigoElemento = event.currentTarget.getAttribute('data-codigo');
-  const precioElemento = Number(event.currentTarget.getAttribute('data-precio'));
+  const agregarElemento = (event) => {
+    const nombreElemento = event.currentTarget.getAttribute("data-nombre");
+    const codigoElemento = event.currentTarget.getAttribute("data-codigo");
+    const precioElemento = Number(
+      event.currentTarget.getAttribute("data-precio")
+    );
 
-  const elementoExistenteIndex = elementos.findIndex(
-    (elemento) => elemento.nombre === nombreElemento && elemento.codigo === codigoElemento
-  );
+    const elementoExistenteIndex = elementos.findIndex(
+      (elemento) =>
+        elemento.nombre === nombreElemento && elemento.codigo === codigoElemento
+    );
 
-if (elementoExistenteIndex !== -1) {
-  const elementosActualizados = [...elementos];
-  const cantidadExistente = Number(elementosActualizados[elementoExistenteIndex].cantidad);
-  const precioExistente = Number(elementosActualizados[elementoExistenteIndex].precio)
-  const nuevoPrecio = precioExistente + Number(precioElemento);
-  const nuevaCantidad = cantidadExistente + Number(contador);
+    if (elementoExistenteIndex !== -1) {
+      const elementosActualizados = [...elementos];
+      const cantidadExistente = Number(
+        elementosActualizados[elementoExistenteIndex].cantidad
+      );
+      const precioExistente = Number(
+        elementosActualizados[elementoExistenteIndex].precio
+      );
+      const nuevoPrecio = precioExistente + Number(precioElemento);
+      const nuevaCantidad = cantidadExistente + Number(contador);
 
-  elementosActualizados[elementoExistenteIndex].precio = nuevoPrecio;
+      elementosActualizados[elementoExistenteIndex].precio = nuevoPrecio;
 
-  elementosActualizados[elementoExistenteIndex].cantidad = nuevaCantidad < 10 ? `0${nuevaCantidad}` : nuevaCantidad.toString();
-  setElementos(elementosActualizados);
-
-} else {
-    const elementoNuevo = {
-      nombre: nombreElemento,
-      cantidad: contador,
-      codigo: codigoElemento,
-      precio: precioElemento
-    };
-
-    setElementos([...elementos, elementoNuevo]);
-  }
-
-  setContador(`01`);
-  setNombre('');
-  setPrecio(0);
-  setCodigo('');
-
-};
-
-const decrementarCantidad = (index) => {
-  const nuevosElementos = elementos.map((elemento, i) => {
-    if (i === index) {
-      let nuevaCantidad = elemento.cantidad;
-      if (nuevaCantidad === '01') {
-        return elemento;
-      }
-           const precioElemento = Number(elemento.precio) / Number(elemento.cantidad);
-      const nuevoPrecio = precioElemento * (Number(nuevaCantidad) - 1);
-      
-      nuevaCantidad = Math.max(Number(nuevaCantidad) - 1, 0)
-        .toString()
-        .padStart(2, '0');
-  
-      return {
-        ...elemento,
-        cantidad: nuevaCantidad,
-        precio: nuevoPrecio
+      elementosActualizados[elementoExistenteIndex].cantidad =
+        nuevaCantidad < 10 ? `0${nuevaCantidad}` : nuevaCantidad.toString();
+      setElementos(elementosActualizados);
+    } else {
+      const elementoNuevo = {
+        nombre: nombreElemento,
+        cantidad: contador,
+        codigo: codigoElemento,
+        precio: precioElemento,
       };
+
+      setElementos([...elementos, elementoNuevo]);
     }
-    return elemento;
-  });
 
-  setElementos(nuevosElementos);
-};
+    setContador(`01`);
+    setNombre("");
+    setPrecio(0);
+    setCodigo("");
+  };
 
-const incrementarCantidad = (index) => {
-  const nuevosElementos = elementos.map((elemento, i) => {
-    if (i === index) {
-      let nuevaCantidad = elemento.cantidad;
+  const decrementarCantidad = (index) => {
+    const nuevosElementos = elementos.map((elemento, i) => {
+      if (i === index) {
+        let nuevaCantidad = elemento.cantidad;
+        if (nuevaCantidad === "01") {
+          return elemento;
+        }
+        const precioElemento =
+          Number(elemento.precio) / Number(elemento.cantidad);
+        const nuevoPrecio = precioElemento * (Number(nuevaCantidad) - 1);
+
+        nuevaCantidad = Math.max(Number(nuevaCantidad) - 1, 0)
+          .toString()
+          .padStart(2, "0");
+
+        return {
+          ...elemento,
+          cantidad: nuevaCantidad,
+          precio: nuevoPrecio,
+        };
+      }
+      return elemento;
+    });
+
+    setElementos(nuevosElementos);
+  };
+
+  const incrementarCantidad = (index) => {
+    const nuevosElementos = elementos.map((elemento, i) => {
+      if (i === index) {
+        let nuevaCantidad = elemento.cantidad;
 
         nuevaCantidad = Number(nuevaCantidad) + 1;
         if (nuevaCantidad < 10) {
-          nuevaCantidad = nuevaCantidad.toString().padStart(2, '0');
+          nuevaCantidad = nuevaCantidad.toString().padStart(2, "0");
         } else {
           nuevaCantidad = nuevaCantidad.toString();
         }
 
-     const precioElemento = Number(elemento.precio) / Number(elemento.cantidad);
-      const nuevoPrecio = precioElemento * nuevaCantidad;
-      
-      return {
-        ...elemento,
-        cantidad: nuevaCantidad,
-        precio: nuevoPrecio
-      };
-    }
+        const precioElemento =
+          Number(elemento.precio) / Number(elemento.cantidad);
+        const nuevoPrecio = precioElemento * nuevaCantidad;
 
-    return elemento;
-  });
+        return {
+          ...elemento,
+          cantidad: nuevaCantidad,
+          precio: nuevoPrecio,
+        };
+      }
 
-  setElementos(nuevosElementos);
-};
+      return elemento;
+    });
+
+    setElementos(nuevosElementos);
+  };
 
   useEffect(() => {
     const buscarProducto = (e) => {
-      if (e.target.matches('#buscador')) {
-        if (e.key === 'Escape') e.target.value = '';
+      if (e.target.matches("#buscador")) {
+        if (e.key === "Escape") e.target.value = "";
 
-        const productos = document.querySelectorAll('.producto');
+        const productos = document.querySelectorAll(".producto");
 
         productos.forEach((elementoProducto) => {
           elementoProducto.textContent
@@ -178,70 +186,91 @@ const incrementarCantidad = (index) => {
       }
     };
 
-    document.addEventListener('keyup', buscarProducto);
+    document.addEventListener("keyup", buscarProducto);
 
     return () => {
-      document.removeEventListener('keyup', buscarProducto);
+      document.removeEventListener("keyup", buscarProducto);
     };
   }, []);
 
   const quitarProducto = (index) => {
-  const nuevosElementos = [...elementos];
+    const nuevosElementos = [...elementos];
 
-  nuevosElementos.splice(index, 1);
+    nuevosElementos.splice(index, 1);
 
-  setElementos(nuevosElementos);
-};
+    setElementos(nuevosElementos);
+  };
 
-// Ventana Modal - Click
+  // Ventana Modal - Click
 
-  const [estadoModal, setEstadoModal] = useState(false)
+  const [estadoModal, setEstadoModal] = useState(false);
+
+  const palancaModal = () => {
+
+    setEstadoModal(!estadoModal)
+
+  }
 
   // Boton Aceptar Producto en la Ventana Modal
 
-  const [confirmarProducto, setConfirmarProducto] = useState(false);
+  const [codigoActual, setCodigoActual] = useState(9);
 
-  const [crearProductos, setCrearProductos] = useState([]);
+  const generarNuevoCodigo = () => {
+    const codigoConCero =
+      codigoActual < 10
+        ? codigoActual.toString().padStart(2, "0")
+        : codigoActual.toString();
+    setCodigoActual(codigoActual + 1);
+    return codigoConCero;
+  };
 
-  const aceptarProducto = () => {
+  const [agregarProductos, setAgregarProductos] = useState([]);
 
-    console.log("hola")
+  const agregarInformacionModal = (nombre, precio) => {
+    const codigo = generarNuevoCodigo();
 
-  }
+    const nuevosProductos = {
+      nombre: nombre,
+      precio: precio,
+      codigo: codigo,
+    };
+
+    setAgregarProductos([...agregarProductos, nuevosProductos]);
+  };
 
   return (
     <>
       <head>
         <title>Facturación - Sistema de Facturación</title>
-        <link rel='favicon' href='/icon.png' type='image/png' />
+        <link rel="favicon" href="/icon.png" type="image/png" />
       </head>
       <body className={styles.body}>
         <header className={styles.header}>
           <nav className={styles.navegacion}>
             <section className={styles.navegacionContenedor}>
               <h1 className={styles.navegacionTitulo}>Facturación. &copy;</h1>
-              <a href='#menu' className={styles.navegacionMenu}>
+              <a href="#menu" className={styles.navegacionMenu}>
                 <Image
                   width={20}
                   height={20}
-                  alt='menu.svg'
-                  src='/IMG/SVG/menu.svg'
+                  alt="menu.svg"
+                  src="/IMG/SVG/menu.svg"
                   className={styles.navIcon}
                 />
               </a>
               <a
-                href='#'
+                href="#"
                 className={`${styles.navegacionMenu} ${styles.navegacionMenuSegundo}`}
               >
                 <Image
                   width={20}
                   height={20}
-                  alt='close.svg'
-                  src='/IMG/SVG/close.svg'
+                  alt="close.svg"
+                  src="/IMG/SVG/close.svg"
                   className={styles.navegacionIcono}
                 />
               </a>
-              <ul className={styles.dropdown} id='menu'>
+              <ul className={styles.dropdown} id="menu">
                 <li className={styles.dropdownLista}>
                   <VolverRegistroCliente />
                 </li>
@@ -251,21 +280,21 @@ const incrementarCantidad = (index) => {
                 <li className={styles.dropdownLista}>
                   <a
                     className={styles.dropdownLink}
-                    styleClienteRegistrado={{ textDecoration: 'none' }}
-                    href='/'
+                    styleClienteRegistrado={{ textDecoration: "none" }}
+                    href="/"
                   >
                     <Image
                       width={20}
                       height={20}
-                      alt='exit.png'
-                      src='/IMG/SVG/exit.png'
+                      alt="exit.png"
+                      src="/IMG/SVG/exit.png"
                       className={styles.dropdownIcon}
                     />
                     <span
                       className={styles.dropdownSpan}
-                      styleClienteRegistrado={{ color: 'rgb(184, 187, 191)' }}
+                      styleClienteRegistrado={{ color: "rgb(184, 187, 191)" }}
                     >
-                      <form method='POST' onSubmit={detruirSesion}>
+                      <form method="POST" onSubmit={detruirSesion}>
                         <button className={styles.botonCerrarSesion}>
                           Cerrar Sesión
                         </button>
@@ -288,45 +317,56 @@ const incrementarCantidad = (index) => {
           </h2>
           <Reloj />
         </section>
-        <VentanaModal aceptarProducto={aceptarProducto} estadoModal={estadoModal} modificadorEstadoModal={setEstadoModal} />
+        <VentanaModal
+          onSubmit={agregarInformacionModal}
+          estadoModal={estadoModal}
+          modificadorEstadoModal={setEstadoModal}
+        />
         <section className={styles.contenedorPrincipal}>
           <article className={styles.productoContenedor}>
             <input
               className={`${styles.input} ${styles.contenedorPosteriorInput}`}
-              id='buscador'
-              type='text'
-              placeholder='Buscar Productos y/o Codigo del Producto...'
+              id="buscador"
+              type="text"
+              placeholder="Buscar Productos y/o Codigo del Producto..."
             />
             <article className={styles.marcoProducto}>
-              <section className={`producto ${styles.producto}`} onClick={() => setEstadoModal(!estadoModal)}>
+              <section
+                className={`producto ${styles.producto}`}
+                onClick={palancaModal}
+              >
                 <section className={styles.gridCuadradoProductoAgregar}>
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Banner/Patron.png'
+                    src="/IMG/Banner/Patron.png"
                     width={200}
                     height={200}
-                    alt='Agregar Producto.png'
+                    alt="Agregar Producto.png"
                   />
                   <p className={styles.TituloProducto}>Agregar Producto</p>
                 </section>
               </section>
-              
-              {/*<CrearProducto/>*/}
+
+              <CrearProducto
+                agregarElemento={agregarElemento}
+                productosElementos={agregarProductos}
+              />
               <section
-             
                 className={`producto ${styles.producto}`}
-                onClick={agregarElemento}
-                data-nombre='Muerte'
-                data-precio='1'
-                data-codigo='Code-08'
+                onClick={(event) => agregarElemento(event)}
+                data-nombre="Muerte"
+                data-precio="1"
+                data-codigo="Code-08"
               >
-                <section className={`producto ${styles.producto} ${styles.gridCuadradoProducto}`}>
+                <section
+                  className={`producto ${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Muerte.jpg'
+                    src="/IMG/Productos-Img/Muerte.jpg"
                     width={200}
                     height={200}
-                    alt='Muerte.jpg'
+                    alt="Muerte.jpg"
                   />
                   <h4 className={styles.h4}>
                     Producto: <span> Muerte</span>
@@ -342,20 +382,21 @@ const incrementarCantidad = (index) => {
                 </section>
               </section>
               <section
-             
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
-                data-nombre='Vida'
-                data-precio='1'
-                data-codigo='Code-07'
+                data-nombre="Vida"
+                data-precio="1"
+                data-codigo="Code-07"
               >
-                <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Vida.jpg'
+                    src="/IMG/Productos-Img/Vida.jpg"
                     width={200}
                     height={200}
-                    alt='Vida.jpg'
+                    alt="Vida.jpg"
                   />
                   <h4 className={styles.h4}>
                     Producto: <span> Vida</span>
@@ -371,20 +412,21 @@ const incrementarCantidad = (index) => {
                 </section>
               </section>
               <section
-             
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
-                data-nombre='Porfiado'
-                data-precio='40'
-                data-codigo='Code-06'
+                data-nombre="Porfiado"
+                data-precio="40"
+                data-codigo="Code-06"
               >
-                <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Porfiado.jpg'
+                    src="/IMG/Productos-Img/Porfiado.jpg"
                     width={200}
                     height={200}
-                    alt='Porfiado.jpg'
+                    alt="Porfiado.jpg"
                   />
                   <h4 className={styles.h4}>
                     Producto: <span> Porfiado</span>
@@ -402,20 +444,21 @@ const incrementarCantidad = (index) => {
                 </section>
               </section>
               <section
-             
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
-                data-nombre='SX Vintage ST 57 Vintage'
-                data-precio='250'
-                data-codigo='Code-05'
+                data-nombre="SX Vintage ST 57 Vintage"
+                data-precio="250"
+                data-codigo="Code-05"
               >
-                <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/SX Vintage ST 57 Vintage.png'
+                    src="/IMG/Productos-Img/SX Vintage ST 57 Vintage.png"
                     width={200}
                     height={200}
-                    alt='SX Vintage ST 57 Vintage.png'
+                    alt="SX Vintage ST 57 Vintage.png"
                   />
                   <h4 className={styles.h4}>
                     Producto: <span>SX Vintage ST 57 Vintage</span>
@@ -429,20 +472,21 @@ const incrementarCantidad = (index) => {
                 </section>
               </section>
               <section
-             
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
-                data-nombre='Bateria'
-                data-precio='473'
-                data-codigo='Code-04'
+                data-nombre="Bateria"
+                data-precio="473"
+                data-codigo="Code-04"
               >
-                <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Bateria.jpg'
+                    src="/IMG/Productos-Img/Bateria.jpg"
                     width={200}
                     height={200}
-                    alt='Bateria.jpg'
+                    alt="Bateria.jpg"
                   />
                   <h4 className={styles.h4}>
                     Producto: <span> Bateria</span>
@@ -456,20 +500,21 @@ const incrementarCantidad = (index) => {
                 </section>
               </section>
               <section
-             
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
-                data-nombre='Piano'
-                data-precio='760'
-                data-codigo='Code-03'
+                data-nombre="Piano"
+                data-precio="760"
+                data-codigo="Code-03"
               >
-                <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Piano.jpg'
+                    src="/IMG/Productos-Img/Piano.jpg"
                     width={200}
                     height={200}
-                    alt='Piano.jpg'
+                    alt="Piano.jpg"
                   />
                   <h4 className={styles.h4}>
                     Producto: <span>Piano</span>
@@ -483,20 +528,21 @@ const incrementarCantidad = (index) => {
                 </section>
               </section>
               <section
-             
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
-                data-nombre='Microfono'
-                data-precio='100'
-                data-codigo='Code-02'
+                data-nombre="Microfono"
+                data-precio="100"
+                data-codigo="Code-02"
               >
-                <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Microfono.jpg'
+                    src="/IMG/Productos-Img/Microfono.jpg"
                     width={200}
                     height={200}
-                    alt='Microfono.jpg'
+                    alt="Microfono.jpg"
                   />
                   <h4 className={styles.h4}>
                     Producto: <span>Microfono</span>
@@ -510,20 +556,21 @@ const incrementarCantidad = (index) => {
                 </section>
               </section>
               <section
-             
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
-                data-nombre='Trompeta'
-                data-precio='820'
-                data-codigo='Code-01'
+                data-nombre="Trompeta"
+                data-precio="820"
+                data-codigo="Code-01"
               >
-                <section className={`${styles.producto} ${styles.gridCuadradoProducto}`}>
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Productos-Img/Trompeta.jpg'
+                    src="/IMG/Productos-Img/Trompeta.jpg"
                     width={200}
                     height={200}
-                    alt='Trompeta.jpg'
+                    alt="Trompeta.jpg"
                   />
                   <h4 className={styles.h4}>
                     Producto: <span>Trompeta</span>
@@ -538,35 +585,45 @@ const incrementarCantidad = (index) => {
               </section>
             </article>
           </article>
-     <form method='POST' onSubmit={handleSubmit(enviar)} htmlFor='facturar'>
-  <article className={styles.tablaContenedor}>
-    <table className={styles.table}>
-      <thead>
-        <tr className={styles.tr}>
-          <th className={styles.th}>Codigo</th>
-          <th className={styles.th}>Nombre del Producto</th>
-          <th className={styles.cantidad}>Cantidad</th>
-          <th className={styles.th}>Precio</th>
-          <th className={styles.th}>Eliminar</th>
-        </tr>
-      </thead>
-      <tbody>
-        <ElementosTabla svg='/IMG/SVG/x-square.svg' elementos={elementos} incrementarCantidad={incrementarCantidad} decrementarCantidad={decrementarCantidad} quitarProducto={quitarProducto} />
-      </tbody>
-    </table>
+          <form
+            method="POST"
+            onSubmit={handleSubmit(enviar)}
+            htmlFor="facturar"
+          >
+            <article className={styles.tablaContenedor}>
+              <table className={styles.table}>
+                <thead>
+                  <tr className={styles.tr}>
+                    <th className={styles.th}>Codigo</th>
+                    <th className={styles.th}>Nombre del Producto</th>
+                    <th className={styles.cantidad}>Cantidad</th>
+                    <th className={styles.th}>Precio</th>
+                    <th className={styles.th}>Eliminar</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <ElementosTabla
+                    svg="/IMG/SVG/x-square.svg"
+                    elementos={elementos}
+                    incrementarCantidad={incrementarCantidad}
+                    decrementarCantidad={decrementarCantidad}
+                    quitarProducto={quitarProducto}
+                  />
+                </tbody>
+              </table>
 
-    <MetodoPago 
-      quitarProducto={quitarProducto}
-      register={register}
-      errors={errors}
-      reset={reset}
-      watch={watch}
-      elementos={elementos}
-    />
-  </article>
-</form>
-</section>
-</body>
-      </>
+              <MetodoPago
+                quitarProducto={quitarProducto}
+                register={register}
+                errors={errors}
+                reset={reset}
+                watch={watch}
+                elementos={elementos}
+              />
+            </article>
+          </form>
+        </section>
+      </body>
+    </>
   );
 }
