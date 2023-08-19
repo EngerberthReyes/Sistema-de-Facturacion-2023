@@ -6,7 +6,9 @@ import styleInputs from "../../app/cliente-registrado/styles-clienteregistrado.m
 const VentanaModal = ({
   estadoModal,
   modificadorEstadoModal,
-  onSubmit
+  onSubmit,
+  mostrarModal,
+  setMostrarModal
 }) => {
   const [nombreProducto, setNombreProducto] = useState("X Producto");
   const [precioProducto, setPrecioProducto] = useState(0);
@@ -47,12 +49,14 @@ const VentanaModal = ({
     setImagen(archivo);
     setNombreImagen(nombreImage);
   };
-
+    
   return estadoModal ? (
       <form method="POST" onSubmit={manejadorInformacion}>
-        <section className={stylesModal.contenedorModal}>
+        <section className={`${stylesModal.contenedorModal} ${mostrarModal ? stylesModal.open : stylesModal.close}`}>
           <section
-            className={stylesModal.contenedorInternoModal}
+ className={`${stylesModal.contenedorInternoModal} ${
+      mostrarModal ? stylesModal.open : stylesModal.close
+    }`}
             style={{
               boxShadow:
                 "rgb(0, 0, 0) 0.5rem 0.5rem 1rem, rgb(0, 0, 0) -0.5em -0.5rem 1rem",
@@ -75,7 +79,13 @@ const VentanaModal = ({
                 border: "2px solid #000000",
                 background: "#ff0000",
               }}
-              onClick={() => modificadorEstadoModal(false)}
+  onClick={() => {
+                      setMostrarModal(false)
+                      
+    setTimeout(() => {
+      modificadorEstadoModal(false);
+    }, 500);
+  }}
             >
               <Image
                 width={20}
@@ -217,7 +227,7 @@ const VentanaModal = ({
                     }}
                   >
                     <p style={{ fontSize: "20px" }}>
-                      El Tamano Apropieado Para la Imagen Debe Ser 200 x 200
+                      El Tamano Apropiado Para la Imagen Debe Ser 200 x 200
                       Pixeles
                     </p>
                     <label
@@ -244,24 +254,23 @@ const VentanaModal = ({
                 </section>
               </section>
               <section style={{ display: "flex", justifyContent: "center" }}>
-                <button
-                  type="submit"
-                  className={stylesModal.botonFactura}
-                  style={{
-                    width: "27rem",
-                    marginBottom: "0",
-                    boxShadow: "0px 0px 0.7rem 0 #000000",
-                  }}
-                >
-                  Agregar Nuevo Producto
-                </button>
+<button
+  className={stylesModal.botonFactura}
+  style={{
+    width: "27rem",
+    marginBottom: "0",
+    boxShadow: "0px 0px 0.7rem 0 #000000",
+  }}
+>
+  Agregar Nuevo Producto
+</button>
               </section>
             </section>
           </section>
         </section>
       </form>
   ) : (
-    false
+    null
   );
 };
 

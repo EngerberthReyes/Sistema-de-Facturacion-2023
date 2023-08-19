@@ -7,6 +7,7 @@ import Reloj from "@/components/fecha/Fecha.jsx";
 import VentanaModal from "@/components/ventanaModal/VentanaModal.jsx";
 import CrearProducto from "@/components/crearNuevosProductos/CrearProducto.jsx";
 import ElementosTabla from "@/components/crearElementosTabla/elementosTabla.jsx";
+import VentanaModalEditarProducto from "@/components/ventanaModalEditar/ventanaModalEditarProducto.jsx";
 import MetodoPago from "@/components/metodoPago/metodoPago.jsx";
 import {
   ListadoCodigos,
@@ -204,12 +205,15 @@ export default function Facturar() {
   // Ventana Modal - Click
 
   const [estadoModal, setEstadoModal] = useState(false);
+    const [mostrarModal, setMostrarModal] = useState(false);
 
-  const palancaModal = () => {
+const palancaModal = () => {
+  setEstadoModal(!estadoModal);
 
-    setEstadoModal(!estadoModal)
-
-  }
+  setTimeout(() => {
+    setMostrarModal(!mostrarModal);
+  }, 1);
+};
 
   // Boton Aceptar Producto en la Ventana Modal
 
@@ -237,6 +241,42 @@ export default function Facturar() {
 
     setAgregarProductos([...agregarProductos, nuevosProductos]);
   };
+
+
+  const [estadoModalEditar, setEstadoModalEditar] = useState(false);
+  const [nombreEditar, setNombreEditar] = useState('');
+  const [precioEditar, setprecioEdidar] = useState(0);
+  const [imagenEditar, setImagenEditar] = useState();
+  const [mostrarModalEditar, setMostrarModalEditar] = useState(false)
+
+  const abrirEditarModal = (event) => {
+    const nombreElementoEditar = event.currentTarget.getAttribute("data-nombre");
+    const precioElementoEditar = Number(
+      event.currentTarget.getAttribute("data-precio")
+    );
+    const imagenElementoEditar = event.currentTarget.getAttribute("data-imagen")
+
+    setNombreEditar(nombreElementoEditar)
+    setprecioEdidar(precioElementoEditar)
+    setImagenEditar(imagenElementoEditar)
+
+setEstadoModalEditar(!estadoModalEditar)
+
+setTimeout(() => {
+
+setMostrarModalEditar(!mostrarModalEditar)
+
+}, 500)
+
+  }
+
+  useEffect(() => {
+  if (!estadoModalEditar) {
+    setNombreEditar('');
+    setprecioEdidar(0);
+    setImagenEditar(false);
+  }
+}, [estadoModalEditar]);
 
   return (
     <>
@@ -320,7 +360,19 @@ export default function Facturar() {
         <VentanaModal
           onSubmit={agregarInformacionModal}
           estadoModal={estadoModal}
+            mostrarModal={mostrarModal}
+            setMostrarModal={setMostrarModal}
           modificadorEstadoModal={setEstadoModal}
+        />
+        <VentanaModalEditarProducto
+        estadoModalEditar={estadoModalEditar}
+        setEstadoModalEditar={setEstadoModalEditar}
+        nombreEditar={nombreEditar}
+        precioEditar={precioEditar}
+        imagenProducto={imagenEditar}
+        mostrarModalEditar={mostrarModalEditar}
+        setMostrarModalEditar={setMostrarModalEditar}
+        setImagenEditar={setImagenEditar}
         />
         <section className={styles.contenedorPrincipal}>
           <article className={styles.productoContenedor}>
@@ -361,6 +413,26 @@ export default function Facturar() {
                 <section
                   className={`producto ${styles.producto} ${styles.gridCuadradoProducto}`}
                 >
+                <button 
+                onClick={(event) => {
+                    abrirEditarModal(event);
+  event.stopPropagation();
+
+}}
+                data-nombre="Muerte"
+                data-precio="1"
+                data-imagen="/IMG/Productos-Img/Muerte.jpg"
+              className={styles.botonEditarProducto}>
+                Editar
+              </button>
+              <button className={styles.botonQuitarProducto}>
+                            <Image
+                width={20}
+                height={20}
+                alt="x-square.svg"
+                src="/IMG/SVG/x-square.svg"
+              />
+              </button>
                   <Image
                     className={styles.imgProducto}
                     src="/IMG/Productos-Img/Muerte.jpg"
