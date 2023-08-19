@@ -278,6 +278,12 @@ setMostrarModalEditar(!mostrarModalEditar)
   }
 }, [estadoModalEditar]);
 
+  const quitarProductoInventario = () => {
+
+alert("me ejecute")
+
+  }
+
   return (
     <>
       <head>
@@ -413,7 +419,8 @@ setMostrarModalEditar(!mostrarModalEditar)
                 <section
                   className={`producto ${styles.producto} ${styles.gridCuadradoProducto}`}
                 >
-                <button 
+                <button
+                title="Editar Producto"
                 onClick={(event) => {
                     abrirEditarModal(event);
   event.stopPropagation();
@@ -425,7 +432,14 @@ setMostrarModalEditar(!mostrarModalEditar)
               className={styles.botonEditarProducto}>
                 Editar
               </button>
-              <button className={styles.botonQuitarProducto}>
+              <button className={styles.botonQuitarProducto}
+              title="Eliminar Producto"
+                onClick={(event) => {
+                    quitarProductoInventario();
+  event.stopPropagation();
+
+}}
+              >
                             <Image
                 width={20}
                 height={20}
@@ -453,208 +467,420 @@ setMostrarModalEditar(!mostrarModalEditar)
                   </p>
                 </section>
               </section>
+
+<section
+  className={`producto ${styles.producto}`}
+  onClick={agregarElemento}
+  data-nombre="Vida"
+  data-precio="1"
+  data-codigo="Code-07"
+>
+  <section
+    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+  >
+    <button
+      title="Editar Producto"
+      onClick={(event) => {
+        abrirEditarModal(event);
+        event.stopPropagation();
+      }}
+      data-nombre="Vida"
+      data-precio="1"
+      data-imagen="/IMG/Productos-Img/Vida.jpg"
+      className={styles.botonEditarProducto}
+    >
+      Editar
+    </button>
+    <button
+      className={styles.botonQuitarProducto}
+      title="Eliminar Producto"
+      onClick={(event) => {
+        quitarProductoInventario();
+        event.stopPropagation();
+      }}
+    >
+      <Image
+        width={20}
+        height={20}
+        alt="x-square.svg"
+        src="/IMG/SVG/x-square.svg"
+      />
+    </button>
+    <Image
+      className={styles.imgProducto}
+      src="/IMG/Productos-Img/Vida.jpg"
+      width={200}
+      height={200}
+      alt="Vida.jpg"
+    />
+    <h4 className={styles.h4}>
+      Producto: <span> Vida</span>
+    </h4>
+    <h4 className={styles.h4}>[Album Musical]</h4>
+    <p className={styles.TituloProducto}>Disco CD [Original]</p>
+    <p className={styles.TituloProducto}>
+      Precio: <span> 1 US$</span>
+    </p>
+    <p className={styles.TituloProducto}>
+      Codigo: <span> Code-07</span>
+    </p>
+  </section>
+</section>
+             <section
+  className={`producto ${styles.producto}`}
+  onClick={(event) => agregarElemento(event)}
+  data-nombre="Porfiado"
+  data-precio="40"
+  data-codigo="Code-06"
+>
+  <section
+    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+  >
+    <Image
+      className={styles.imgProducto}
+      src="/IMG/Productos-Img/Porfiado.jpg"
+      width={200}
+      height={200}
+      alt="Porfiado.jpg"
+    />
+    <h4 className={styles.h4}>
+      Producto: <span> Porfiado</span>
+    </h4>
+    <h4 className={styles.h4}>[Album Musical]</h4>
+    <p className={styles.TituloProducto}>
+      Disco Vinilo [Original]
+    </p>
+    <p className={styles.TituloProducto}>
+      Precio:<span> 40 US$</span>
+    </p>
+    <p className={styles.TituloProducto}>
+      Codigo: <span> Code-06</span>
+    </p>
+
+    <button
+      title="Editar Producto"
+      onClick={(event) => {
+        abrirEditarModal(event);
+        event.stopPropagation();
+      }}
+      data-nombre="Porfiado"
+      data-precio="40"
+      data-imagen="/IMG/Productos-Img/Porfiado.jpg"
+      className={styles.botonEditarProducto}
+    >
+      Editar
+    </button>
+
+    <button
+      className={styles.botonQuitarProducto}
+      title="Eliminar Producto"
+      onClick={(event) => {
+        quitarProductoInventario();
+        event.stopPropagation();
+      }}
+    >
+      <Image
+        width={20}
+        height={20}
+        alt="x-square.svg"
+        src="/IMG/SVG/x-square.svg"
+      />
+    </button>
+  </section>
+</section>
               <section
-                className={`producto ${styles.producto}`}
-                onClick={agregarElemento}
-                data-nombre="Vida"
-                data-precio="1"
-                data-codigo="Code-07"
-              >
-                <section
-                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-                >
-                  <Image
-                    className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Vida.jpg"
-                    width={200}
-                    height={200}
-                    alt="Vida.jpg"
-                  />
-                  <h4 className={styles.h4}>
-                    Producto: <span> Vida</span>
-                  </h4>
-                  <h4 className={styles.h4}>[Album Musical]</h4>
-                  <p className={styles.TituloProducto}>Disco CD [Original]</p>
-                  <p className={styles.TituloProducto}>
-                    Precio: <span> 1 US$</span>
-                  </p>
-                  <p className={styles.TituloProducto}>
-                    Codigo: <span>Code-07</span>
-                  </p>
-                </section>
-              </section>
-              <section
-                className={`producto ${styles.producto}`}
-                onClick={agregarElemento}
-                data-nombre="Porfiado"
-                data-precio="40"
-                data-codigo="Code-06"
-              >
-                <section
-                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-                >
-                  <Image
-                    className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Porfiado.jpg"
-                    width={200}
-                    height={200}
-                    alt="Porfiado.jpg"
-                  />
-                  <h4 className={styles.h4}>
-                    Producto: <span> Porfiado</span>
-                  </h4>
-                  <h4 className={styles.h4}>[Album Musical]</h4>
-                  <p className={styles.TituloProducto}>
-                    Disco Vinilo [Original]
-                  </p>
-                  <p className={styles.TituloProducto}>
-                    Precio:<span> 40 US$</span>
-                  </p>
-                  <p className={styles.TituloProducto}>
-                    Codigo: <span> Code-06</span>
-                  </p>
-                </section>
-              </section>
-              <section
-                className={`producto ${styles.producto}`}
-                onClick={agregarElemento}
-                data-nombre="SX Vintage ST 57 Vintage"
-                data-precio="250"
-                data-codigo="Code-05"
-              >
-                <section
-                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-                >
-                  <Image
-                    className={styles.imgProducto}
-                    src="/IMG/Productos-Img/SX Vintage ST 57 Vintage.png"
-                    width={200}
-                    height={200}
-                    alt="SX Vintage ST 57 Vintage.png"
-                  />
-                  <h4 className={styles.h4}>
-                    Producto: <span>SX Vintage ST 57 Vintage</span>
-                  </h4>
-                  <p className={styles.TituloProducto}>
-                    Precio: <span> 250 US$ </span>
-                  </p>
-                  <p className={styles.TituloProducto}>
-                    Codigo: <span> Code-05</span>
-                  </p>
-                </section>
-              </section>
-              <section
-                className={`producto ${styles.producto}`}
-                onClick={agregarElemento}
-                data-nombre="Bateria"
-                data-precio="473"
-                data-codigo="Code-04"
-              >
-                <section
-                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-                >
-                  <Image
-                    className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Bateria.jpg"
-                    width={200}
-                    height={200}
-                    alt="Bateria.jpg"
-                  />
-                  <h4 className={styles.h4}>
-                    Producto: <span> Bateria</span>
-                  </h4>
-                  <p className={styles.TituloProducto}>
-                    Precio: <span> 473 US$</span>
-                  </p>
-                  <p className={styles.TituloProducto}>
-                    Codigo: <span>Code-04</span>
-                  </p>
-                </section>
-              </section>
-              <section
-                className={`producto ${styles.producto}`}
-                onClick={agregarElemento}
-                data-nombre="Piano"
-                data-precio="760"
-                data-codigo="Code-03"
-              >
-                <section
-                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-                >
-                  <Image
-                    className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Piano.jpg"
-                    width={200}
-                    height={200}
-                    alt="Piano.jpg"
-                  />
-                  <h4 className={styles.h4}>
-                    Producto: <span>Piano</span>
-                  </h4>
-                  <p className={styles.TituloProducto}>
-                    Precio: <span> 760 US$</span>
-                  </p>
-                  <p className={styles.TituloProducto}>
-                    Codigo: <span>Code-03</span>
-                  </p>
-                </section>
-              </section>
-              <section
-                className={`producto ${styles.producto}`}
-                onClick={agregarElemento}
-                data-nombre="Microfono"
-                data-precio="100"
-                data-codigo="Code-02"
-              >
-                <section
-                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-                >
-                  <Image
-                    className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Microfono.jpg"
-                    width={200}
-                    height={200}
-                    alt="Microfono.jpg"
-                  />
-                  <h4 className={styles.h4}>
-                    Producto: <span>Microfono</span>
-                  </h4>
-                  <p className={styles.TituloProducto}>
-                    Precio: <span> 100 US$</span>
-                  </p>
-                  <p className={styles.TituloProducto}>
-                    Codigo: <span>Code-02</span>
-                  </p>
-                </section>
-              </section>
-              <section
-                className={`producto ${styles.producto}`}
-                onClick={agregarElemento}
-                data-nombre="Trompeta"
-                data-precio="820"
-                data-codigo="Code-01"
-              >
-                <section
-                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-                >
-                  <Image
-                    className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Trompeta.jpg"
-                    width={200}
-                    height={200}
-                    alt="Trompeta.jpg"
-                  />
-                  <h4 className={styles.h4}>
-                    Producto: <span>Trompeta</span>
-                  </h4>
-                  <p className={styles.TituloProducto}>
-                    Precio: <span> 820 US$</span>
-                  </p>
-                  <p className={styles.TituloProducto}>
-                    Codigo: <span>Code-01</span>
-                  </p>
-                </section>
-              </section>
+  className={`producto ${styles.producto}`}
+  onClick={agregarElemento}
+  data-nombre="SX Vintage ST 57 Vintage"
+  data-precio="250"
+  data-codigo="Code-05"
+>
+  <section
+    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+  >
+    <Image
+      className={styles.imgProducto}
+      src="/IMG/Productos-Img/SX Vintage ST 57 Vintage.png"
+      width={200}
+      height={200}
+      alt="SX Vintage ST 57 Vintage.png"
+    />
+    <h4 className={styles.h4}>
+      Producto: <span>SX Vintage ST 57 Vintage</span>
+    </h4>
+    <p className={styles.TituloProducto}>
+      Precio: <span> 250 US$ </span>
+    </p>
+    <p className={styles.TituloProducto}>
+      Codigo: <span> Code-05</span>
+    </p>
+
+    <button
+      title="Editar Producto"
+      onClick={(event) => {
+        abrirEditarModal(event);
+        event.stopPropagation();
+      }}
+      data-nombre="SX Vintage ST 57 Vintage"
+      data-precio="250"
+      data-imagen="/IMG/Productos-Img/SX Vintage ST 57 Vintage.png"
+      className={styles.botonEditarProducto}
+    >
+      Editar
+    </button>
+
+    <button
+      className={styles.botonQuitarProducto}
+      title="Eliminar Producto"
+      onClick={(event) => {
+        quitarProductoInventario();
+        event.stopPropagation();
+      }}
+    >
+      <Image
+        width={20}
+        height={20}
+        alt="x-square.svg"
+        src="/IMG/SVG/x-square.svg"
+      />
+    </button>
+  </section>
+</section>
+<section
+  className={`producto ${styles.producto}`}
+  onClick={agregarElemento}
+  data-nombre="Bateria"
+  data-precio="473"
+  data-codigo="Code-04"
+>
+  <section
+    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+  >
+    <Image
+      className={styles.imgProducto}
+      src="/IMG/Productos-Img/Bateria.jpg"
+      width={200}
+      height={200}
+      alt="Bateria.jpg"
+    />
+    <h4 className={styles.h4}>
+      Producto: <span>Bateria</span>
+    </h4>
+    <p className={styles.TituloProducto}>
+      Precio: <span>473 US$</span>
+    </p>
+    <p className={styles.TituloProducto}>
+      Codigo: <span>Code-04</span>
+    </p>
+
+    <button
+      title="Editar Producto"
+      onClick={(event) => {
+        abrirEditarModal(event);
+        event.stopPropagation();
+      }}
+      data-nombre="Bateria"
+      data-precio="473"
+      data-imagen="/IMG/Productos-Img/Bateria.jpg"
+      className={styles.botonEditarProducto}
+    >
+      Editar
+    </button>
+
+    <button
+      className={styles.botonQuitarProducto}
+      title="Eliminar Producto"
+      onClick={(event) => {
+        quitarProductoInventario();
+        event.stopPropagation();
+      }}
+    >
+      <Image
+        width={20}
+        height={20}
+        alt="x-square.svg"
+        src="/IMG/SVG/x-square.svg"
+      />
+    </button>
+  </section>
+</section>
+
+<section
+  className={`producto ${styles.producto}`}
+  onClick={agregarElemento}
+  data-nombre="Piano"
+  data-precio="760"
+  data-codigo="Code-03"
+>
+  <section
+    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+  >
+    <Image
+      className={styles.imgProducto}
+      src="/IMG/Productos-Img/Piano.jpg"
+      width={200}
+      height={200}
+      alt="Piano.jpg"
+    />
+    <h4 className={styles.h4}>
+      Producto: <span>Piano</span>
+    </h4>
+    <h4 className={styles.h4}>[Instrumento Musical]</h4>
+    <p className={styles.TituloProducto}>
+      Precio: <span>760 US$</span>
+    </p>
+    <p className={styles.TituloProducto}>
+      Codigo: <span>Code-03</span>
+    </p>
+
+    <button
+      title="Editar Producto"
+      onClick={(event) => {
+        abrirEditarModal(event);
+        event.stopPropagation();
+      }}
+      data-nombre="Piano"
+      data-precio="760"
+      data-imagen="/IMG/Productos-Img/Piano.jpg"
+      className={styles.botonEditarProducto}
+    >
+      Editar
+    </button>
+
+    <button
+      className={styles.botonQuitarProducto}
+      title="Eliminar Producto"
+      onClick={(event) => {
+        quitarProductoInventario();
+        event.stopPropagation();
+      }}
+    >
+      <Image
+        width={20}
+        height={20}
+        alt="x-square.svg"
+        src="/IMG/SVG/x-square.svg"
+      />
+    </button>
+  </section>
+</section>
+
+<section
+  className={`producto ${styles.producto}`}
+  onClick={agregarElemento}
+  data-nombre="Microfono"
+  data-precio="100"
+  data-codigo="Code-02"
+>
+  <section
+    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+  >
+    <Image
+      className={styles.imgProducto}
+      src="/IMG/Productos-Img/Microfono.jpg"
+      width={200}
+      height={200}
+      alt="Microfono.jpg"
+    />
+    <h4 className={styles.h4}>
+      Producto: <span>Microfono</span>
+    </h4>
+    <p className={styles.TituloProducto}>
+      Precio: <span>100 US$</span>
+    </p>
+    <p className={styles.TituloProducto}>
+      Codigo: <span>Code-02</span>
+    </p>
+    
+    <button
+      title="Editar Producto"
+      onClick={(event) => {
+        abrirEditarModal(event);
+        event.stopPropagation();
+      }}
+      data-nombre="Microfono"
+      data-precio="100"
+      data-imagen="/IMG/Productos-Img/Microfono.jpg"
+      className={styles.botonEditarProducto}
+    >
+      Editar
+    </button>
+
+    <button
+      className={styles.botonQuitarProducto}
+      title="Eliminar Producto"
+      onClick={(event) => {
+        quitarProductoInventario();
+        event.stopPropagation();
+      }}
+    >
+      <Image
+        width={20}
+        height={20}
+        alt="x-square.svg"
+        src="/IMG/SVG/x-square.svg"
+      />
+    </button>
+  </section>
+</section>
+<section
+  className={`producto ${styles.producto}`}
+  onClick={agregarElemento}
+  data-nombre="Trompeta"
+  data-precio="820"
+  data-codigo="Code-01"
+>
+  <section
+    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+  >
+    <Image
+      className={styles.imgProducto}
+      src="/IMG/Productos-Img/Trompeta.jpg"
+      width={200}
+      height={200}
+      alt="Trompeta.jpg"
+    />
+    <h4 className={styles.h4}>
+      Producto: <span>Trompeta</span>
+    </h4>
+    <p className={styles.TituloProducto}>
+      Precio: <span>820 US$</span>
+    </p>
+    <p className={styles.TituloProducto}>
+      Codigo: <span>Code-01</span>
+    </p>
+    
+    <button
+      title="Editar Producto"
+      onClick={(event) => {
+        abrirEditarModal(event);
+        event.stopPropagation();
+      }}
+      data-nombre="Trompeta"
+      data-precio="820"
+      data-imagen="/IMG/Productos-Img/Trompeta.jpg"
+      className={styles.botonEditarProducto}
+    >
+      Editar
+    </button>
+
+    <button
+      className={styles.botonQuitarProducto}
+      title="Eliminar Producto"
+      onClick={(event) => {
+        quitarProductoInventario();
+        event.stopPropagation();
+      }}
+    >
+      <Image
+        width={20}
+        height={20}
+        alt="x-square.svg"
+        src="/IMG/SVG/x-square.svg"
+      />
+    </button>
+  </section>
+</section>
             </article>
           </article>
           <form

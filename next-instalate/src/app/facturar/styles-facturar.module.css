@@ -209,6 +209,7 @@
 }
 
 .botonQuitarProducto:hover {
+  opacity: 0.8;
   transform: scale(1.1);
 }
 
@@ -248,17 +249,17 @@
   box-shadow: rgba(100, 100, 111, 0.2) 8px 7px 29px 8px;
   padding: 20px 30px;
     transform: translateY(100%);
-    transition: transform 1s ease;
+    transition: transform 0.5s ease;
 }
     
 .open {
   transform: translateY(0);
-  transition: transform 1s ease;
+  transition: transform 0.5s ease;
 }
     
 .close {
   transform: translateY(100%);
-  transition: transform 1s ease;
+  transition: transform 0.5s ease;
 }
     
 .modalCabezera {
