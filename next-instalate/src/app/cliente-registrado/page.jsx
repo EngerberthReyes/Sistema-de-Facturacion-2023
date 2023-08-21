@@ -8,6 +8,7 @@ import { useForm } from "react-hook-form";
 import Link from "next/link";
 
 export default function ClienteRegistrado() {
+
   const {
     register,
     handleSubmit,
@@ -75,7 +76,7 @@ export default function ClienteRegistrado() {
                   <h1 className={style.titulo}>
                     Ingresar Cliente Ya Registrado
                   </h1>
-                  <label className={style.label} for="Cedula">
+                  <label className={style.label} htmlFor="Cedula">
                     Nro de Cédula del Cliente: (8 Caracteres Min - Max)
                   </label>
                   <section className={style.contenedorCedulaInput}>

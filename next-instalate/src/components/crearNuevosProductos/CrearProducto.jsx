@@ -1,20 +1,17 @@
-import React, { useState } from "react";
+"use client";
+
 import styles from "../../app/facturar/styles-facturar.module.css";
 import Image from "next/image";
 
-const CrearProducto = ({ agregarElemento, productosElementos }) => {
-  const [productosInvertidos, setProductosInvertidos] = useState([]);
-
-  const manejadorOrdenInverso = (index) => {
-    setProductosInvertidos((elementosAnteriores) => {
-      const nuevosInvertidos = [...elementosAnteriores];
-      nuevosInvertidos[index] = !nuevosInvertidos[index];
-      return nuevosInvertidos;
-    });
-  };
-
-  const productosElementosInvertidos = [...productosElementos].reverse();
-
+const CrearProducto = ({
+  agregarElemento,
+  quitarProductoInventario,
+  productosElementosInvertidos,
+  manejadorOrdenInverso,
+  setProductosElementos,
+  palancaModalEliminar,
+  manejadorInformacionEliminar
+}) => {
   return (
     <>
       {productosElementosInvertidos.map((producto, index) => (
@@ -34,10 +31,19 @@ const CrearProducto = ({ agregarElemento, productosElementos }) => {
           >
             <Image
               className={styles.imgProducto}
-              src="/IMG/Productos-Img/Muerte.jpg"
+              src={
+                producto.imagen
+                  ? URL.createObjectURL(producto.imagen)
+                  : "/IMG/Productos-Img/Muerte.jpg"
+              }
+              alt={producto.nombreImagen ? producto.nombreImagen : "Muerte.jpg"}
+              title={
+                producto.nombreImagen
+                  ? producto.nombreImagen
+                  : "Imagen Por Defecto"
+              }
               width={200}
               height={200}
-              alt="Muerte.jpg"
             />
             <h4 className={styles.h4}>
               Producto: <span> {producto.nombre}</span>
@@ -48,6 +54,22 @@ const CrearProducto = ({ agregarElemento, productosElementos }) => {
             <p className={styles.TituloProducto}>
               Código: <span> {`Code-${producto.codigo}`}</span>
             </p>
+            <button
+              className={styles.botonQuitarProducto}
+              title="Eliminar Producto"
+              onClick={(event) => {
+                event.stopPropagation();
+                palancaModalEliminar();
+                manejadorInformacionEliminar(index);
+              }}
+            >
+              <Image
+                width={20}
+                height={20}
+                alt="x-square.svg"
+                src="/IMG/SVG/x-square.svg"
+              />
+            </button>
           </section>
         </section>
       ))}

@@ -1,21 +1,22 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import head from "next/head";
-import styles from "../../app/facturar/styles-facturar.module.css";
-import Reloj from "@/components/fecha/Fecha.jsx";
-import VentanaModal from "@/components/ventanaModal/VentanaModal.jsx";
-import CrearProducto from "@/components/crearNuevosProductos/CrearProducto.jsx";
-import ElementosTabla from "@/components/crearElementosTabla/elementosTabla.jsx";
-import VentanaModalEditarProducto from "@/components/ventanaModalEditar/ventanaModalEditarProducto.jsx";
-import MetodoPago from "@/components/metodoPago/metodoPago.jsx";
+import Image from 'next/image';
+import head from 'next/head';
+import styles from '../../app/facturar/styles-facturar.module.css';
+import Reloj from '@/components/fecha/Fecha.jsx';
+import VentanaModal from '@/components/ventanaModal/VentanaModal.jsx';
+import VentanaModalEliminar from '@/components/VentanaModalEliminar/VentanaModalEliminar.jsx';
+import CrearProducto from '@/components/crearNuevosProductos/CrearProducto.jsx';
+import ElementosTabla from '@/components/crearElementosTabla/elementosTabla.jsx';
+/* import VentanaModalEditarProducto from '@/components/ventanaModalEditar/ventanaModalEditarProducto.jsx'; */
+import MetodoPago from '@/components/metodoPago/metodoPago.jsx';
 import {
   ListadoCodigos,
   VolverRegistroCliente,
-} from "@/components/enlace/enlace.jsx";
-import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { useRouter } from "next/navigation";
+} from '@/components/enlace/enlace.jsx';
+import { useState, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { useRouter } from 'next/navigation';
 
 export default function Facturar() {
   const {
@@ -31,12 +32,12 @@ export default function Facturar() {
   const enviar = (data) => {
     console.log(data);
 
-    enturador.push("/factura");
+    enturador.push('/factura');
   };
 
   /* console.log(errors); */
 
-  const detruirSesion = () => enturador.push("/");
+  const detruirSesion = () => enturador.push('/');
 
   const [deshabilitarBoton, setDeshabilitarBoton] = useState(true);
 
@@ -65,15 +66,15 @@ export default function Facturar() {
 
   const [elementos, setElementos] = useState([]);
   const [contador, setContador] = useState(`01`);
-  const [nombre, setNombre] = useState("");
+  const [nombre, setNombre] = useState('');
   const [precio, setPrecio] = useState(0);
-  const [codigo, setCodigo] = useState("");
+  const [codigo, setCodigo] = useState('');
 
   const agregarElemento = (event) => {
-    const nombreElemento = event.currentTarget.getAttribute("data-nombre");
-    const codigoElemento = event.currentTarget.getAttribute("data-codigo");
+    const nombreElemento = event.currentTarget.getAttribute('data-nombre');
+    const codigoElemento = event.currentTarget.getAttribute('data-codigo');
     const precioElemento = Number(
-      event.currentTarget.getAttribute("data-precio")
+      event.currentTarget.getAttribute('data-precio')
     );
 
     const elementoExistenteIndex = elementos.findIndex(
@@ -109,16 +110,16 @@ export default function Facturar() {
     }
 
     setContador(`01`);
-    setNombre("");
+    setNombre('X Producto');
     setPrecio(0);
-    setCodigo("");
+    setCodigo('');
   };
 
   const decrementarCantidad = (index) => {
     const nuevosElementos = elementos.map((elemento, i) => {
       if (i === index) {
         let nuevaCantidad = elemento.cantidad;
-        if (nuevaCantidad === "01") {
+        if (nuevaCantidad === '01') {
           return elemento;
         }
         const precioElemento =
@@ -127,7 +128,7 @@ export default function Facturar() {
 
         nuevaCantidad = Math.max(Number(nuevaCantidad) - 1, 0)
           .toString()
-          .padStart(2, "0");
+          .padStart(2, '0');
 
         return {
           ...elemento,
@@ -148,7 +149,7 @@ export default function Facturar() {
 
         nuevaCantidad = Number(nuevaCantidad) + 1;
         if (nuevaCantidad < 10) {
-          nuevaCantidad = nuevaCantidad.toString().padStart(2, "0");
+          nuevaCantidad = nuevaCantidad.toString().padStart(2, '0');
         } else {
           nuevaCantidad = nuevaCantidad.toString();
         }
@@ -171,26 +172,26 @@ export default function Facturar() {
   };
 
   useEffect(() => {
-    const buscarProducto = (e) => {
-      if (e.target.matches("#buscador")) {
-        if (e.key === "Escape") e.target.value = "";
+    const buscarProducto = (event) => {
+      if (event.target.matches('#buscador')) {
+        if (event.key === 'Escape') event.target.value = '';
 
-        const productos = document.querySelectorAll(".producto");
+        const productos = document.querySelectorAll('.producto');
 
         productos.forEach((elementoProducto) => {
           elementoProducto.textContent
             .toLowerCase()
-            .includes(e.target.value.toLowerCase())
+            .includes(event.target.value.toLowerCase())
             ? elementoProducto.classList.remove(`${styles.desaparecer}`)
             : elementoProducto.classList.add(`${styles.desaparecer}`);
         });
       }
     };
 
-    document.addEventListener("keyup", buscarProducto);
+    document.addEventListener('keyup', buscarProducto);
 
     return () => {
-      document.removeEventListener("keyup", buscarProducto);
+      document.removeEventListener('keyup', buscarProducto);
     };
   }, []);
 
@@ -205,82 +206,108 @@ export default function Facturar() {
   // Ventana Modal - Click
 
   const [estadoModal, setEstadoModal] = useState(false);
-    const [mostrarModal, setMostrarModal] = useState(false);
+  const [mostrarModal, setMostrarModal] = useState(false);
 
-const palancaModal = () => {
-  setEstadoModal(!estadoModal);
+  const palancaModal = () => {
+    setEstadoModal(!estadoModal);
+    setTimeout(() => {
+      setMostrarModal(!mostrarModal);
+    }, 1);
+  };
 
-  setTimeout(() => {
-    setMostrarModal(!mostrarModal);
-  }, 1);
-};
+  const [estadoModalEliminar, setEstadoModalEliminar] = useState(false);
+  const [mostrarModalEliminar, setMostrarModalEliminar] = useState(false);
 
-  // Boton Aceptar Producto en la Ventana Modal
+    const palancaModalEliminar = () => {
+
+      setEstadoModalEliminar(!estadoModalEliminar);
+
+      setTimeout(() => {
+        setMostrarModalEliminar(!mostrarModalEliminar);
+      }, 500);
+      }
 
   const [codigoActual, setCodigoActual] = useState(9);
 
   const generarNuevoCodigo = () => {
     const codigoConCero =
       codigoActual < 10
-        ? codigoActual.toString().padStart(2, "0")
+        ? codigoActual.toString().padStart(2, '0')
         : codigoActual.toString();
     setCodigoActual(codigoActual + 1);
     return codigoConCero;
   };
 
   const [agregarProductos, setAgregarProductos] = useState([]);
+  const [productosInvertidos, setProductosInvertidos] = useState([]);
+  const [nombreImagenEditada, setNombreImagenEditada] = useState('');
+  const [nuevaImagenEditada, setNuevaImagenEditada] = useState('');
 
-  const agregarInformacionModal = (nombre, precio) => {
+  const agregarInformacionModal = (nombre, precio, imagen, nombreImagen) => {
     const codigo = generarNuevoCodigo();
 
     const nuevosProductos = {
       nombre: nombre,
       precio: precio,
       codigo: codigo,
+      imagen: imagen,
+      nombreImagen: nombreImagen,
     };
 
     setAgregarProductos([...agregarProductos, nuevosProductos]);
   };
 
+  const manejadorOrdenInverso = (index) => {
+    setProductosInvertidos((elementosAnteriores) => {
+      const nuevosInvertidos = [...elementosAnteriores];
+      nuevosInvertidos[index] = !nuevosInvertidos[index];
+      return nuevosInvertidos;
+    });
+  };
 
-  const [estadoModalEditar, setEstadoModalEditar] = useState(false);
-  const [nombreEditar, setNombreEditar] = useState('');
-  const [precioEditar, setprecioEdidar] = useState(0);
-  const [imagenEditar, setImagenEditar] = useState();
-  const [mostrarModalEditar, setMostrarModalEditar] = useState(false)
+  const obtenerImagenNueva = (event) => {
+    const archivoEditado = event.target.files[0];
+    const nombreImagenSeleccionada = archivoEditado.name;
+    const imagenSeleccionada = archivoEditado;
+    setNombreImagenEditada(nombreImagenSeleccionada);
+    setNuevaImagenEditada(imagenSeleccionada);
+  };
 
-  const abrirEditarModal = (event) => {
-    const nombreElementoEditar = event.currentTarget.getAttribute("data-nombre");
-    const precioElementoEditar = Number(
-      event.currentTarget.getAttribute("data-precio")
-    );
-    const imagenElementoEditar = event.currentTarget.getAttribute("data-imagen")
+  const quitarProductoInventario = (index) => {
+    const nuevosProductosElementos = [...agregarProductos];
+    const indiceInvertido = nuevosProductosElementos.length - 1 - index;
+    const codigoAnterior = nuevosProductosElementos[indiceInvertido - 1]?.codigo;
+    const codigoActual = nuevosProductosElementos[indiceInvertido]?.codigo;
+    if (codigoAnterior !== undefined && codigoAnterior === codigoActual) {
+      nuevosProductosElementos[indiceInvertido - 1].codigo = codigoAnterior - 1;
+    }
 
-    setNombreEditar(nombreElementoEditar)
-    setprecioEdidar(precioElementoEditar)
-    setImagenEditar(imagenElementoEditar)
+    nuevosProductosElementos.splice(indiceInvertido, 1);
+    setAgregarProductos(nuevosProductosElementos);
+  };
 
-setEstadoModalEditar(!estadoModalEditar)
+  const productosElementosInvertidos = [...agregarProductos].reverse();
 
-setTimeout(() => {
+  const manejadorInformacionEliminar = (valor, index) => {
 
-setMostrarModalEditar(!mostrarModalEditar)
+if (valor === "Si") {
+                  quitarProductoInventario(index);
 
-}, 500)
+      setEstadoModalEliminar(!estadoModalEliminar);
 
-  }
+      setTimeout(() => {
+        setMostrarModalEliminar(!mostrarModalEliminar);
+      }, 500);
+} else {
 
-  useEffect(() => {
-  if (!estadoModalEditar) {
-    setNombreEditar('');
-    setprecioEdidar(0);
-    setImagenEditar(false);
-  }
-}, [estadoModalEditar]);
 
-  const quitarProductoInventario = () => {
+      setEstadoModalEliminar(!estadoModalEliminar);
 
-alert("me ejecute")
+      setTimeout(() => {
+        setMostrarModalEliminar(!mostrarModalEliminar);
+      }, 500);
+
+}
 
   }
 
@@ -288,35 +315,35 @@ alert("me ejecute")
     <>
       <head>
         <title>Facturación - Sistema de Facturación</title>
-        <link rel="favicon" href="/icon.png" type="image/png" />
+        <link rel='favicon' href='/icon.png' type='image/png' />
       </head>
       <body className={styles.body}>
         <header className={styles.header}>
           <nav className={styles.navegacion}>
             <section className={styles.navegacionContenedor}>
               <h1 className={styles.navegacionTitulo}>Facturación. &copy;</h1>
-              <a href="#menu" className={styles.navegacionMenu}>
+              <a href='#menu' className={styles.navegacionMenu}>
                 <Image
                   width={20}
                   height={20}
-                  alt="menu.svg"
-                  src="/IMG/SVG/menu.svg"
+                  alt='menu.svg'
+                  src='/IMG/SVG/menu.svg'
                   className={styles.navIcon}
                 />
               </a>
               <a
-                href="#"
+                href='#'
                 className={`${styles.navegacionMenu} ${styles.navegacionMenuSegundo}`}
               >
                 <Image
                   width={20}
                   height={20}
-                  alt="close.svg"
-                  src="/IMG/SVG/close.svg"
+                  alt='close.svg'
+                  src='/IMG/SVG/close.svg'
                   className={styles.navegacionIcono}
                 />
               </a>
-              <ul className={styles.dropdown} id="menu">
+              <ul className={styles.dropdown} id='menu'>
                 <li className={styles.dropdownLista}>
                   <VolverRegistroCliente />
                 </li>
@@ -326,21 +353,21 @@ alert("me ejecute")
                 <li className={styles.dropdownLista}>
                   <a
                     className={styles.dropdownLink}
-                    styleClienteRegistrado={{ textDecoration: "none" }}
-                    href="/"
+                    styleClienteRegistrado={{ textDecoration: 'none' }}
+                    href='/'
                   >
                     <Image
                       width={20}
                       height={20}
-                      alt="exit.png"
-                      src="/IMG/SVG/exit.png"
+                      alt='exit.png'
+                      src='/IMG/SVG/exit.png'
                       className={styles.dropdownIcon}
                     />
                     <span
                       className={styles.dropdownSpan}
-                      styleClienteRegistrado={{ color: "rgb(184, 187, 191)" }}
+                      styleClienteRegistrado={{ color: 'rgb(184, 187, 191)' }}
                     >
-                      <form method="POST" onSubmit={detruirSesion}>
+                      <form method='POST' onSubmit={detruirSesion}>
                         <button className={styles.botonCerrarSesion}>
                           Cerrar Sesión
                         </button>
@@ -366,27 +393,23 @@ alert("me ejecute")
         <VentanaModal
           onSubmit={agregarInformacionModal}
           estadoModal={estadoModal}
-            mostrarModal={mostrarModal}
-            setMostrarModal={setMostrarModal}
+          mostrarModal={mostrarModal}
+          setMostrarModal={setMostrarModal}
           modificadorEstadoModal={setEstadoModal}
         />
-        <VentanaModalEditarProducto
-        estadoModalEditar={estadoModalEditar}
-        setEstadoModalEditar={setEstadoModalEditar}
-        nombreEditar={nombreEditar}
-        precioEditar={precioEditar}
-        imagenProducto={imagenEditar}
-        mostrarModalEditar={mostrarModalEditar}
-        setMostrarModalEditar={setMostrarModalEditar}
-        setImagenEditar={setImagenEditar}
+        <VentanaModalEliminar
+          onSubmit={manejadorInformacionEliminar}
+          estadoModalEliminar={estadoModalEliminar}
+          setEstadoModalEliminar={setEstadoModalEliminar}
+          setMostrarModalEliminar={setMostrarModalEliminar}
         />
         <section className={styles.contenedorPrincipal}>
           <article className={styles.productoContenedor}>
             <input
               className={`${styles.input} ${styles.contenedorPosteriorInput}`}
-              id="buscador"
-              type="text"
-              placeholder="Buscar Productos y/o Codigo del Producto..."
+              id='buscador'
+              type='text'
+              placeholder='Buscar Productos y/o Codigo del Producto...'
             />
             <article className={styles.marcoProducto}>
               <section
@@ -396,66 +419,55 @@ alert("me ejecute")
                 <section className={styles.gridCuadradoProductoAgregar}>
                   <Image
                     className={styles.imgProducto}
-                    src="/IMG/Banner/Patron.png"
+                    src='/IMG/Banner/Patron.png'
                     width={200}
                     height={200}
-                    alt="Agregar Producto.png"
+                    alt='Agregar Producto.png'
                   />
                   <p className={styles.TituloProducto}>Agregar Producto</p>
                 </section>
               </section>
-
               <CrearProducto
                 agregarElemento={agregarElemento}
-                productosElementos={agregarProductos}
+                manejadorOrdenInverso={manejadorOrdenInverso}
+                productosElementosInvertidos={productosElementosInvertidos}
+                setProductosElementos={setAgregarProductos}
+                quitarProductoInventario={quitarProductoInventario}
+                manejadorInformacionEliminar={manejadorInformacionEliminar}
+                palancaModalEliminar={palancaModalEliminar}
               />
               <section
                 className={`producto ${styles.producto}`}
                 onClick={(event) => agregarElemento(event)}
-                data-nombre="Muerte"
-                data-precio="1"
-                data-codigo="Code-08"
+                data-nombre='Muerte'
+                data-precio='1'
+                data-codigo='Code-08'
               >
                 <section
                   className={`producto ${styles.producto} ${styles.gridCuadradoProducto}`}
                 >
-                <button
-                title="Editar Producto"
-                onClick={(event) => {
-                    abrirEditarModal(event);
-  event.stopPropagation();
-
-}}
-                data-nombre="Muerte"
-                data-precio="1"
-                data-imagen="/IMG/Productos-Img/Muerte.jpg"
-              className={styles.botonEditarProducto}>
-                Editar
-              </button>
-              <button className={styles.botonQuitarProducto}
-              title="Eliminar Producto"
-                onClick={(event) => {
-                    quitarProductoInventario();
-  event.stopPropagation();
-
-}}
-              >
-                            <Image
-                width={20}
-                height={20}
-                alt="x-square.svg"
-                src="/IMG/SVG/x-square.svg"
-              />
-              </button>
+                  <button
+                    title='Editar Producto'
+                    onClick={(event) => {
+                      abrirEditarModal(event);
+                      event.stopPropagation();
+                    }}
+                    data-nombre='Muerte'
+                    data-precio='1'
+                    data-imagen='/IMG/Productos-Img/Muerte.jpg'
+                    className={styles.botonEditarProducto}
+                  >
+                    Editar
+                  </button>
                   <Image
                     className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Muerte.jpg"
+                    src='/IMG/Productos-Img/Muerte.jpg'
                     width={200}
                     height={200}
-                    alt="Muerte.jpg"
+                    alt='Muerte.jpg'
                   />
                   <h4 className={styles.h4}>
-                    Producto: <span> Muerte</span>
+                    Producto: <span>Muerte</span>
                   </h4>
                   <h4 className={styles.h4}>[Album Musical]</h4>
                   <p className={styles.TituloProducto}>Disco CD [Original]</p>
@@ -468,425 +480,314 @@ alert("me ejecute")
                 </section>
               </section>
 
-<section
-  className={`producto ${styles.producto}`}
-  onClick={agregarElemento}
-  data-nombre="Vida"
-  data-precio="1"
-  data-codigo="Code-07"
->
-  <section
-    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-  >
-    <button
-      title="Editar Producto"
-      onClick={(event) => {
-        abrirEditarModal(event);
-        event.stopPropagation();
-      }}
-      data-nombre="Vida"
-      data-precio="1"
-      data-imagen="/IMG/Productos-Img/Vida.jpg"
-      className={styles.botonEditarProducto}
-    >
-      Editar
-    </button>
-    <button
-      className={styles.botonQuitarProducto}
-      title="Eliminar Producto"
-      onClick={(event) => {
-        quitarProductoInventario();
-        event.stopPropagation();
-      }}
-    >
-      <Image
-        width={20}
-        height={20}
-        alt="x-square.svg"
-        src="/IMG/SVG/x-square.svg"
-      />
-    </button>
-    <Image
-      className={styles.imgProducto}
-      src="/IMG/Productos-Img/Vida.jpg"
-      width={200}
-      height={200}
-      alt="Vida.jpg"
-    />
-    <h4 className={styles.h4}>
-      Producto: <span> Vida</span>
-    </h4>
-    <h4 className={styles.h4}>[Album Musical]</h4>
-    <p className={styles.TituloProducto}>Disco CD [Original]</p>
-    <p className={styles.TituloProducto}>
-      Precio: <span> 1 US$</span>
-    </p>
-    <p className={styles.TituloProducto}>
-      Codigo: <span> Code-07</span>
-    </p>
-  </section>
-</section>
-             <section
-  className={`producto ${styles.producto}`}
-  onClick={(event) => agregarElemento(event)}
-  data-nombre="Porfiado"
-  data-precio="40"
-  data-codigo="Code-06"
->
-  <section
-    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-  >
-    <Image
-      className={styles.imgProducto}
-      src="/IMG/Productos-Img/Porfiado.jpg"
-      width={200}
-      height={200}
-      alt="Porfiado.jpg"
-    />
-    <h4 className={styles.h4}>
-      Producto: <span> Porfiado</span>
-    </h4>
-    <h4 className={styles.h4}>[Album Musical]</h4>
-    <p className={styles.TituloProducto}>
-      Disco Vinilo [Original]
-    </p>
-    <p className={styles.TituloProducto}>
-      Precio:<span> 40 US$</span>
-    </p>
-    <p className={styles.TituloProducto}>
-      Codigo: <span> Code-06</span>
-    </p>
-
-    <button
-      title="Editar Producto"
-      onClick={(event) => {
-        abrirEditarModal(event);
-        event.stopPropagation();
-      }}
-      data-nombre="Porfiado"
-      data-precio="40"
-      data-imagen="/IMG/Productos-Img/Porfiado.jpg"
-      className={styles.botonEditarProducto}
-    >
-      Editar
-    </button>
-
-    <button
-      className={styles.botonQuitarProducto}
-      title="Eliminar Producto"
-      onClick={(event) => {
-        quitarProductoInventario();
-        event.stopPropagation();
-      }}
-    >
-      <Image
-        width={20}
-        height={20}
-        alt="x-square.svg"
-        src="/IMG/SVG/x-square.svg"
-      />
-    </button>
-  </section>
-</section>
               <section
-  className={`producto ${styles.producto}`}
-  onClick={agregarElemento}
-  data-nombre="SX Vintage ST 57 Vintage"
-  data-precio="250"
-  data-codigo="Code-05"
->
-  <section
-    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-  >
-    <Image
-      className={styles.imgProducto}
-      src="/IMG/Productos-Img/SX Vintage ST 57 Vintage.png"
-      width={200}
-      height={200}
-      alt="SX Vintage ST 57 Vintage.png"
-    />
-    <h4 className={styles.h4}>
-      Producto: <span>SX Vintage ST 57 Vintage</span>
-    </h4>
-    <p className={styles.TituloProducto}>
-      Precio: <span> 250 US$ </span>
-    </p>
-    <p className={styles.TituloProducto}>
-      Codigo: <span> Code-05</span>
-    </p>
+                className={`producto ${styles.producto}`}
+                onClick={agregarElemento}
+                data-nombre='Vida'
+                data-precio='1'
+                data-codigo='Code-07'
+              >
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
+                  <button
+                    title='Editar Producto'
+                    onClick={(event) => {
+                      abrirEditarModal(event);
+                      event.stopPropagation();
+                    }}
+                    data-nombre='Vida'
+                    data-precio='1'
+                    data-imagen='/IMG/Productos-Img/Vida.jpg'
+                    className={styles.botonEditarProducto}
+                  >
+                    Editar
+                  </button>
 
-    <button
-      title="Editar Producto"
-      onClick={(event) => {
-        abrirEditarModal(event);
-        event.stopPropagation();
-      }}
-      data-nombre="SX Vintage ST 57 Vintage"
-      data-precio="250"
-      data-imagen="/IMG/Productos-Img/SX Vintage ST 57 Vintage.png"
-      className={styles.botonEditarProducto}
-    >
-      Editar
-    </button>
+                  <Image
+                    className={styles.imgProducto}
+                    src='/IMG/Productos-Img/Vida.jpg'
+                    width={200}
+                    height={200}
+                    alt='Vida.jpg'
+                  />
+                  <h4 className={styles.h4}>
+                    Producto: <span> Vida</span>
+                  </h4>
+                  <h4 className={styles.h4}>[Album Musical]</h4>
+                  <p className={styles.TituloProducto}>Disco CD [Original]</p>
+                  <p className={styles.TituloProducto}>
+                    Precio: <span> 1 US$</span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span> Code-07</span>
+                  </p>
+                </section>
+              </section>
+              <section
+                className={`producto ${styles.producto}`}
+                onClick={(event) => agregarElemento(event)}
+                data-nombre='Porfiado'
+                data-precio='40'
+                data-codigo='Code-06'
+              >
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
+                  <Image
+                    className={styles.imgProducto}
+                    src='/IMG/Productos-Img/Porfiado.jpg'
+                    width={200}
+                    height={200}
+                    alt='Porfiado.jpg'
+                  />
+                  <h4 className={styles.h4}>
+                    Producto: <span> Porfiado</span>
+                  </h4>
+                  <h4 className={styles.h4}>[Album Musical]</h4>
+                  <p className={styles.TituloProducto}>
+                    Disco Vinilo [Original]
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Precio:<span> 40 US$</span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span> Code-06</span>
+                  </p>
 
-    <button
-      className={styles.botonQuitarProducto}
-      title="Eliminar Producto"
-      onClick={(event) => {
-        quitarProductoInventario();
-        event.stopPropagation();
-      }}
-    >
-      <Image
-        width={20}
-        height={20}
-        alt="x-square.svg"
-        src="/IMG/SVG/x-square.svg"
-      />
-    </button>
-  </section>
-</section>
-<section
-  className={`producto ${styles.producto}`}
-  onClick={agregarElemento}
-  data-nombre="Bateria"
-  data-precio="473"
-  data-codigo="Code-04"
->
-  <section
-    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-  >
-    <Image
-      className={styles.imgProducto}
-      src="/IMG/Productos-Img/Bateria.jpg"
-      width={200}
-      height={200}
-      alt="Bateria.jpg"
-    />
-    <h4 className={styles.h4}>
-      Producto: <span>Bateria</span>
-    </h4>
-    <p className={styles.TituloProducto}>
-      Precio: <span>473 US$</span>
-    </p>
-    <p className={styles.TituloProducto}>
-      Codigo: <span>Code-04</span>
-    </p>
+                  <button
+                    title='Editar Producto'
+                    onClick={(event) => {
+                      abrirEditarModal(event);
+                      event.stopPropagation();
+                    }}
+                    data-nombre='Porfiado'
+                    data-precio='40'
+                    data-imagen='/IMG/Productos-Img/Porfiado.jpg'
+                    className={styles.botonEditarProducto}
+                  >
+                    Editar
+                  </button>
+                </section>
+              </section>
+              <section
+                className={`producto ${styles.producto}`}
+                onClick={agregarElemento}
+                data-nombre='SX Vintage ST 57 Vintage'
+                data-precio='250'
+                data-codigo='Code-05'
+              >
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
+                  <Image
+                    className={styles.imgProducto}
+                    src='/IMG/Productos-Img/SX Vintage ST 57 Vintage.png'
+                    width={200}
+                    height={200}
+                    alt='SX Vintage ST 57 Vintage.png'
+                  />
+                  <h4 className={styles.h4}>
+                    Producto: <span>SX Vintage ST 57 Vintage</span>
+                  </h4>
+                  <p className={styles.TituloProducto}>
+                    Precio: <span> 250 US$ </span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span> Code-05</span>
+                  </p>
 
-    <button
-      title="Editar Producto"
-      onClick={(event) => {
-        abrirEditarModal(event);
-        event.stopPropagation();
-      }}
-      data-nombre="Bateria"
-      data-precio="473"
-      data-imagen="/IMG/Productos-Img/Bateria.jpg"
-      className={styles.botonEditarProducto}
-    >
-      Editar
-    </button>
+                  <button
+                    title='Editar Producto'
+                    onClick={(event) => {
+                      abrirEditarModal(event);
+                      event.stopPropagation();
+                    }}
+                    data-nombre='SX Vintage ST 57 Vintage'
+                    data-precio='250'
+                    data-imagen='/IMG/Productos-Img/SX Vintage ST 57 Vintage.png'
+                    className={styles.botonEditarProducto}
+                  >
+                    Editar
+                  </button>
+                </section>
+              </section>
+              <section
+                className={`producto ${styles.producto}`}
+                onClick={agregarElemento}
+                data-nombre='Bateria'
+                data-precio='473'
+                data-codigo='Code-04'
+              >
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
+                  <Image
+                    className={styles.imgProducto}
+                    src='/IMG/Productos-Img/Bateria.jpg'
+                    width={200}
+                    height={200}
+                    alt='Bateria.jpg'
+                  />
+                  <h4 className={styles.h4}>
+                    Producto: <span>Bateria</span>
+                  </h4>
+                  <p className={styles.TituloProducto}>
+                    Precio: <span>473 US$</span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span>Code-04</span>
+                  </p>
 
-    <button
-      className={styles.botonQuitarProducto}
-      title="Eliminar Producto"
-      onClick={(event) => {
-        quitarProductoInventario();
-        event.stopPropagation();
-      }}
-    >
-      <Image
-        width={20}
-        height={20}
-        alt="x-square.svg"
-        src="/IMG/SVG/x-square.svg"
-      />
-    </button>
-  </section>
-</section>
+                  <button
+                    title='Editar Producto'
+                    onClick={(event) => {
+                      abrirEditarModal(event);
+                      event.stopPropagation();
+                    }}
+                    data-nombre='Bateria'
+                    data-precio='473'
+                    data-imagen='/IMG/Productos-Img/Bateria.jpg'
+                    className={styles.botonEditarProducto}
+                  >
+                    Editar
+                  </button>
+                </section>
+              </section>
 
-<section
-  className={`producto ${styles.producto}`}
-  onClick={agregarElemento}
-  data-nombre="Piano"
-  data-precio="760"
-  data-codigo="Code-03"
->
-  <section
-    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-  >
-    <Image
-      className={styles.imgProducto}
-      src="/IMG/Productos-Img/Piano.jpg"
-      width={200}
-      height={200}
-      alt="Piano.jpg"
-    />
-    <h4 className={styles.h4}>
-      Producto: <span>Piano</span>
-    </h4>
-    <h4 className={styles.h4}>[Instrumento Musical]</h4>
-    <p className={styles.TituloProducto}>
-      Precio: <span>760 US$</span>
-    </p>
-    <p className={styles.TituloProducto}>
-      Codigo: <span>Code-03</span>
-    </p>
+              <section
+                className={`producto ${styles.producto}`}
+                onClick={agregarElemento}
+                data-nombre='Piano'
+                data-precio='760'
+                data-codigo='Code-03'
+              >
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
+                  <Image
+                    className={styles.imgProducto}
+                    src='/IMG/Productos-Img/Piano.jpg'
+                    width={200}
+                    height={200}
+                    alt='Piano.jpg'
+                  />
+                  <h4 className={styles.h4}>
+                    Producto: <span>Piano</span>
+                  </h4>
+                  <h4 className={styles.h4}>[Instrumento Musical]</h4>
+                  <p className={styles.TituloProducto}>
+                    Precio: <span>760 US$</span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span>Code-03</span>
+                  </p>
 
-    <button
-      title="Editar Producto"
-      onClick={(event) => {
-        abrirEditarModal(event);
-        event.stopPropagation();
-      }}
-      data-nombre="Piano"
-      data-precio="760"
-      data-imagen="/IMG/Productos-Img/Piano.jpg"
-      className={styles.botonEditarProducto}
-    >
-      Editar
-    </button>
+                  <button
+                    title='Editar Producto'
+                    onClick={(event) => {
+                      abrirEditarModal(event);
+                      event.stopPropagation();
+                    }}
+                    data-nombre='Piano'
+                    data-precio='760'
+                    data-imagen='/IMG/Productos-Img/Piano.jpg'
+                    className={styles.botonEditarProducto}
+                  >
+                    Editar
+                  </button>
+                </section>
+              </section>
 
-    <button
-      className={styles.botonQuitarProducto}
-      title="Eliminar Producto"
-      onClick={(event) => {
-        quitarProductoInventario();
-        event.stopPropagation();
-      }}
-    >
-      <Image
-        width={20}
-        height={20}
-        alt="x-square.svg"
-        src="/IMG/SVG/x-square.svg"
-      />
-    </button>
-  </section>
-</section>
+              <section
+                className={`producto ${styles.producto}`}
+                onClick={agregarElemento}
+                data-nombre='Microfono'
+                data-precio='100'
+                data-codigo='Code-02'
+              >
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
+                  <Image
+                    className={styles.imgProducto}
+                    src='/IMG/Productos-Img/Microfono.jpg'
+                    width={200}
+                    height={200}
+                    alt='Microfono.jpg'
+                  />
+                  <h4 className={styles.h4}>
+                    Producto: <span>Microfono</span>
+                  </h4>
+                  <p className={styles.TituloProducto}>
+                    Precio: <span>100 US$</span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span>Code-02</span>
+                  </p>
+                  <button
+                    title='Editar Producto'
+                    onClick={(event) => {
+                      abrirEditarModal(event);
+                      event.stopPropagation();
+                    }}
+                    data-nombre='Vida'
+                    data-precio='1'
+                    data-imagen='/IMG/Productos-Img/Vida.jpg'
+                    className={styles.botonEditarProducto}
+                  >
+                    Editar
+                  </button>
+                </section>
+              </section>
+              <section
+                className={`producto ${styles.producto}`}
+                onClick={agregarElemento}
+                data-nombre='Trompeta'
+                data-precio='820'
+                data-codigo='Code-01'
+              >
+                <section
+                  className={`${styles.producto} ${styles.gridCuadradoProducto}`}
+                >
+                  <Image
+                    className={styles.imgProducto}
+                    src='/IMG/Productos-Img/Trompeta.jpg'
+                    width={200}
+                    height={200}
+                    alt='Trompeta.jpg'
+                  />
+                  <h4 className={styles.h4}>
+                    Producto: <span>Trompeta</span>
+                  </h4>
+                  <p className={styles.TituloProducto}>
+                    Precio: <span>820 US$</span>
+                  </p>
+                  <p className={styles.TituloProducto}>
+                    Codigo: <span>Code-01</span>
+                  </p>
 
-<section
-  className={`producto ${styles.producto}`}
-  onClick={agregarElemento}
-  data-nombre="Microfono"
-  data-precio="100"
-  data-codigo="Code-02"
->
-  <section
-    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-  >
-    <Image
-      className={styles.imgProducto}
-      src="/IMG/Productos-Img/Microfono.jpg"
-      width={200}
-      height={200}
-      alt="Microfono.jpg"
-    />
-    <h4 className={styles.h4}>
-      Producto: <span>Microfono</span>
-    </h4>
-    <p className={styles.TituloProducto}>
-      Precio: <span>100 US$</span>
-    </p>
-    <p className={styles.TituloProducto}>
-      Codigo: <span>Code-02</span>
-    </p>
-    
-    <button
-      title="Editar Producto"
-      onClick={(event) => {
-        abrirEditarModal(event);
-        event.stopPropagation();
-      }}
-      data-nombre="Microfono"
-      data-precio="100"
-      data-imagen="/IMG/Productos-Img/Microfono.jpg"
-      className={styles.botonEditarProducto}
-    >
-      Editar
-    </button>
-
-    <button
-      className={styles.botonQuitarProducto}
-      title="Eliminar Producto"
-      onClick={(event) => {
-        quitarProductoInventario();
-        event.stopPropagation();
-      }}
-    >
-      <Image
-        width={20}
-        height={20}
-        alt="x-square.svg"
-        src="/IMG/SVG/x-square.svg"
-      />
-    </button>
-  </section>
-</section>
-<section
-  className={`producto ${styles.producto}`}
-  onClick={agregarElemento}
-  data-nombre="Trompeta"
-  data-precio="820"
-  data-codigo="Code-01"
->
-  <section
-    className={`${styles.producto} ${styles.gridCuadradoProducto}`}
-  >
-    <Image
-      className={styles.imgProducto}
-      src="/IMG/Productos-Img/Trompeta.jpg"
-      width={200}
-      height={200}
-      alt="Trompeta.jpg"
-    />
-    <h4 className={styles.h4}>
-      Producto: <span>Trompeta</span>
-    </h4>
-    <p className={styles.TituloProducto}>
-      Precio: <span>820 US$</span>
-    </p>
-    <p className={styles.TituloProducto}>
-      Codigo: <span>Code-01</span>
-    </p>
-    
-    <button
-      title="Editar Producto"
-      onClick={(event) => {
-        abrirEditarModal(event);
-        event.stopPropagation();
-      }}
-      data-nombre="Trompeta"
-      data-precio="820"
-      data-imagen="/IMG/Productos-Img/Trompeta.jpg"
-      className={styles.botonEditarProducto}
-    >
-      Editar
-    </button>
-
-    <button
-      className={styles.botonQuitarProducto}
-      title="Eliminar Producto"
-      onClick={(event) => {
-        quitarProductoInventario();
-        event.stopPropagation();
-      }}
-    >
-      <Image
-        width={20}
-        height={20}
-        alt="x-square.svg"
-        src="/IMG/SVG/x-square.svg"
-      />
-    </button>
-  </section>
-</section>
+                  <button
+                    title='Editar Producto'
+                    onClick={(event) => {
+                      abrirEditarModal(event);
+                      event.stopPropagation();
+                    }}
+                    data-nombre='Trompeta'
+                    data-precio='820'
+                    data-imagen='/IMG/Productos-Img/Trompeta.jpg'
+                    className={styles.botonEditarProducto}
+                  >
+                    Editar
+                  </button>
+                </section>
+              </section>
             </article>
           </article>
           <form
-            method="POST"
+            method='POST'
             onSubmit={handleSubmit(enviar)}
-            htmlFor="facturar"
+            htmlFor='facturar'
           >
             <article className={styles.tablaContenedor}>
               <table className={styles.table}>
@@ -901,7 +802,7 @@ alert("me ejecute")
                 </thead>
                 <tbody>
                   <ElementosTabla
-                    svg="/IMG/SVG/x-square.svg"
+                    svg='/IMG/SVG/x-square.svg'
                     elementos={elementos}
                     incrementarCantidad={incrementarCantidad}
                     decrementarCantidad={decrementarCantidad}

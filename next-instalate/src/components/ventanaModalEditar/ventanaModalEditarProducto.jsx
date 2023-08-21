@@ -1,38 +1,58 @@
+
+{/*
 import React, { useState } from "react";
 import Image from "next/image";
 import stylesModalEdit from "../../app/facturar/styles-facturar.module.css";
 import stylesInputsEdit from "../../app/cliente-registrado/styles-clienteregistrado.module.css";
+import FormularioEdicionProducto from './formulario.jsx';
 
 const VentanaModalEditarProducto = ({
         estadoModalEditar,
         setEstadoModalEditar,
-        nombreEditar,
-        precioEditar,
-        codigoEditar,
         imagenProducto,
         mostrarModalEditar,
         setMostrarModalEditar,
-        setImagenEditar
+        agregarProductos,
+        setAgregarProductos,
+        elementoEditado,
+        setElementoEditado
 }) => {
+const [nombreEditado, setNombreEditado] = useState('')
 const [precioEditado, setPrecioEditado] = useState('');
-    const manejadorDePrecio = (event) => {
-      console.log(event.target.value)
-    setPrecioEditado(event.target.value);
+      
+
+
+  const manejadorInformacion = (event) => {
+    event.preventDefault();
+
+    onSubmit(nombreEditado, precioEditado, nombreImagenEditada, nuevaImagenEditada);
+
+    setNombreEditado("X Producto");
+    setPrecioEditado(0)
+
+    setEstadoModalEditar(false);
   };
+  const guardarCambios = (nombre, precio, imagen, nombreImagen) => {
+  console.log("Guardando cambios:", nombre, precio, imagen, nombreImagen);
+      setNuevaImagenEditada();
+    setNombreImagenEditada();
+};
 
-    const [nombreImagen, setNombreImagen] = useState("");
-  const [nuevaImagen, setNuevaImagen] = useState();
-
-    const obtenerImagenNueva = (event) => {
-    const archivo = event.target.files[0];
-    const nombreImage = archivo.name;
-    setNuevaImagen(archivo);
-    setImagenEditar(false);
-    setNombreImagen(nombreImage);
+   */}
+const [nombreImagenEditada, setNombreImagenEditada] = useState();
+    const [nuevaImagenEditada, setNuevaImagenEditada] = useState();
+  const obtenerImagenNueva = (event) => {
+    const archivoEditado = event.target.files[0];
+    const nombreImagenSeleccionada = archivoEditado.name;
+    const imagenSeleccionada = archivoEditado;
+    setElementoEditado({
+      ...elementoEditado,
+      imagen: imagenSeleccionada,
+      nombreImagen: nombreImagenSeleccionada
+    });
   };
 
   return estadoModalEditar ? (
-      <form method="POST">
         <section className={`${stylesModalEdit.contenedorModal} ${mostrarModalEditar ? stylesModalEdit.open : stylesModalEdit.close}`}>
           <section
  className={`${stylesModalEdit.contenedorInternoModal} ${
@@ -48,7 +68,7 @@ const [precioEditado, setPrecioEditado] = useState('');
             }}
           >
             <section className={stylesModalEdit.modalCabezera}>
-              <h1 className={stylesModalEdit.tituloModal}>Registro de Producto</h1>
+              <h1 className={stylesModalEdit.tituloModal}>Editor de Productos</h1>
             </section>
             <button
               type="button"
@@ -98,7 +118,14 @@ const [precioEditado, setPrecioEditado] = useState('');
                   overflow: "hidden",
                   transition: "height 0.2s ease-out",
                 }}
-                placeholder={`El Nombre de Este Producto Actualmente es: ${nombreEditar}. Introduzca un Nuevo Nombre`}
+              value={elementoEditado.nombre}
+              onChange={(e) =>
+                setElementoEditado({
+                  ...elementoEditado,
+                  nombre: e.target.value
+                })
+              }
+                placeholder={`Introduzca un Nuevo Nombre`}
                 maxLength={50}
                 minLength={9}
               ></textarea>
@@ -125,11 +152,17 @@ const [precioEditado, setPrecioEditado] = useState('');
                     boxShadow: "0px 0px 0.7rem 0 #000000",
                     width: "100vw",
                   }}
-                  placeholder={`El Precio de Este Producto Actualmente es de: ${precioEditar} US$. Introduzca un Nuevo Precio`}
+                  placeholder={`Introduzca un Nuevo Precio`}
                   id="Precio"
                   htmlFor="precio"
                   type="number"
-                  onChange={manejadorDePrecio}
+                  value={elementoEditado.precio}
+              onChange={(e) => 
+                setElementoEditado({
+                  ...elementoEditado,
+                  precio: parseInt(e.target.value)
+                })
+              }
                 />
                 <input
                   className={stylesInputsEdit.input}
@@ -175,20 +208,19 @@ const [precioEditado, setPrecioEditado] = useState('');
                     }}
                   >
                     <h1 className={stylesModalEdit.tituloModal}>
-                      {imagenProducto
-                        ? `Nombre y Ruta de la Imagen Anterior: ${imagenProducto}`
-                        : `Nombre de la Nueva Imagen Seleccionada: ${nombreImagen}`}
+                      {nombreImagenEditada
+                        ? `Nombre de la Nueva Imagen Seleccionada: ${nombreImagenEditada}`
+                        : `Nombre y Ruta de la Imagen Anterior: ${elementoEditado.imagen}`}
                     </h1>
                   </section>
                   <Image
                     src={
-                      imagenProducto
-                        ? imagenProducto
-                        : URL.createObjectURL(nuevaImagen)
+                      nuevaImagenEditada
+                        ? URL.createObjectURL(nuevaImagenEditada)
+                        : elementoEditado.imagen
                     }
-                    alt={imagenProducto ? imagenProducto : nombreImagen}
-                    title={imagenProducto ? imagenProducto : nombreImagen}
-                    layout="intrinsic"
+                    alt={nombreImagenEditada ? nombreImagenEditada : elementoEditado.imagen}
+                    title={nombreImagenEditada ? nombreImagenEditada : elementoEditado.nombreImagenEditada}
                     width={350}
                     height={350}
                     style={{ borderRadius: "0.5rem" }}
@@ -230,11 +262,22 @@ const [precioEditado, setPrecioEditado] = useState('');
                       id="Imagen"
                       type="file"
                     />
+
                   </section>
                 </section>
               </section>
               <section style={{ display: "flex", justifyContent: "center" }}>
+                              {elementoEditado && elementoEditado.nombre && (
 <button
+type="button"
+  onClick={() => {
+    guardarCambios(elementoEditado.nombre, elementoEditado.precio, nuevaImagenEditada, nombreImagenEditada)
+                      setMostrarModalEditar(false)
+                      
+    setTimeout(() => {
+      setEstadoModalEditar(false);
+    }, 500);
+  }}
   className={stylesModalEdit.botonFactura}
   style={{
     width: "27rem",
@@ -244,11 +287,11 @@ const [precioEditado, setPrecioEditado] = useState('');
 >
   Guardar Cambios
 </button>
+            )}
               </section>
             </section>
           </section>
         </section>
-      </form>
   ) : (
     null
   );
