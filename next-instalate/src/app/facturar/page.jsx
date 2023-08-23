@@ -8,7 +8,6 @@ import VentanaModal from '@/components/ventanaModal/VentanaModal.jsx';
 import VentanaModalEliminar from '@/components/VentanaModalEliminar/VentanaModalEliminar.jsx';
 import CrearProducto from '@/components/crearNuevosProductos/CrearProducto.jsx';
 import ElementosTabla from '@/components/crearElementosTabla/elementosTabla.jsx';
-/* import VentanaModalEditarProducto from '@/components/ventanaModalEditar/ventanaModalEditarProducto.jsx'; */
 import MetodoPago from '@/components/metodoPago/metodoPago.jsx';
 import {
   ListadoCodigos,
@@ -419,10 +418,10 @@ if (valor === "Si") {
                 <section className={styles.gridCuadradoProductoAgregar}>
                   <Image
                     className={styles.imgProducto}
-                    src='/IMG/Banner/Patron.png'
+                    src='/PatronMas.png'
                     width={200}
                     height={200}
-                    alt='Agregar Producto.png'
+                    alt='PatronMas.png'
                   />
                   <p className={styles.TituloProducto}>Agregar Producto</p>
                 </section>

@@ -26,8 +26,8 @@ const VentanaModalEliminar = ({
           }`}
           style={{
             boxShadow:
-              "rgb(0, 0, 0) 0.5rem 0.5rem 1rem, rgb(0, 0, 0) -0.5em -0.5rem 1rem",
-            width: "64vw",
+              "#eeeeee36 0.5rem 0.5rem 1rem, #eeeeee36 -0.5em -0.5rem 1rem",
+            width: "70vw",
             height: "20vh",
             overflowY: "hidden",
             overflowX: "hidden",
@@ -35,7 +35,7 @@ const VentanaModalEliminar = ({
         >
           <section className={stylesModal.modalCabezera}>
             <h1 className={stylesModal.tituloModal}>
-              ¿Está seguro de que desea eliminar este producto?
+              ¿Está Seguro de Que Desea Eliminar Este Producto?
             </h1>
           </section>
           <button
@@ -45,7 +45,7 @@ const VentanaModalEliminar = ({
               alignItems: "center",
               justifyContent: "center",
               display: "flex",
-              border: "2px solid #000000",
+              border: "2px solid #eeeeee",
               background: "#ff0000",
             }}
             onClick={() => {
@@ -71,7 +71,8 @@ const VentanaModalEliminar = ({
                 background: "#06b606",
                 marginBottom: "0",
                 marginTop: "0",
-                boxShadow: "0px 0px 0.7rem 0 #000000",
+                color: "#eeeeee",
+                boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
               }}
             >
               Sí
@@ -84,7 +85,8 @@ const VentanaModalEliminar = ({
                 background: "#d31d10",
                 marginBottom: "0",
                 marginTop: "0",
-                boxShadow: "0px 0px 0.7rem 0 #000000",
+                color: "#eeeeee",
+                boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
               }}
             >
               No

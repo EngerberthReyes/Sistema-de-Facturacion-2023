@@ -202,14 +202,14 @@ const cambiarNombre = (event) => {
                   src={
                     imagen
                       ? URL.createObjectURL(imagen)
-                      : "/IMG/Productos-Img/Muerte.jpg"
+                      : "/PatronMas.png"
                   }
-                  alt={nombreImagen ? nombreImagen : "Muerte.jpg"}
+                  alt={nombreImagen ? nombreImagen : "PatronMas.png"}
                   title={nombreImagen ? nombreImagen : "Imagen Por Defecto"}
                   layout="intrinsic"
                   width={350}
                   height={350}
-                  style={{ borderRadius: "0.5rem", boxShadow: "#eeeeee17 0.5rem 0.5rem 1rem, #eeeeee17 -0.5em -0.5rem 1rem", }}
+                  style={{ borderRadius: "0.5rem", boxShadow: "#eeeeee17 0.5rem 0.5rem 1rem, #eeeeee17 -0.5em -0.5rem 1rem", marginBottom: "10px" }}
                 />
                 <section
                   className={stylesModal.modalCabezera}

@@ -34,13 +34,13 @@ const CrearProducto = ({
               src={
                 producto.imagen
                   ? URL.createObjectURL(producto.imagen)
-                  : "/IMG/Productos-Img/Muerte.jpg"
+                  : "/PatronMas.png"
               }
-              alt={producto.nombreImagen ? producto.nombreImagen : "Muerte.jpg"}
+              alt={producto.nombreImagen ? producto.nombreImagen : "PatronMas.png"}
               title={
                 producto.nombreImagen
                   ? producto.nombreImagen
-                  : "Imagen Por Defecto"
+                  : "Imagen Por Defecto."
               }
               width={200}
               height={200}
