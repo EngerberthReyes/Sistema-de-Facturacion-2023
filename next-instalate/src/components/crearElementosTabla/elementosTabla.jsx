@@ -77,24 +77,24 @@ cantidad = cantidad < 10 ? `0${cantidad}` : cantidad;
         <>
                   <tr>
             <td className={styles.td}>Cantidad Total</td>
-            <td className={styles.celdasSinBordes} style={{ borderBottom: "2px solid #000000" }}></td>
-            <td className={styles.celdasSinBordes} style={{ borderBottom: "2px solid #000000" }}>{cantidad}</td>
-            <td className={styles.celdasSinBordesTotal} style={{ borderBottom: "2px solid #000000" }}></td>
-            <td style={{ borderTop: "none", borderBottom: "2px solid #000000" }}></td>
+            <td className={styles.celdasSinBordes} style={{ borderBottom: "2px solid #eeeeee" }}></td>
+            <td className={styles.celdasSinBordes} style={{ borderBottom: "2px solid #eeeeee" }}>{cantidad}</td>
+            <td className={styles.celdasSinBordesTotal} style={{ borderBottom: "2px solid #eeeeee" }}></td>
+            <td style={{ borderTop: "none", borderBottom: "2px solid #eeeeee" }}></td>
           </tr>
           <tr>
             <td className={styles.td} style={{ wordBreak: 'breakWord' }}>Impuestos [IVA]</td>
             <td className={styles.celdasSinBordes}></td>
             <td className={styles.celdasSinBordes}></td>
-            <td className={styles.celdasSinBordesTotal}>16%</td>
+            <td className={styles.celdasSinBordesTotal}>+ 16%</td>
             <td style={{ borderTop: "none" }}></td>
           </tr>
           <tr>
             <td className={styles.td} style={{ padding: "14px 0" }}>Total a Pagar</td>
-            <td className={styles.celdasSinBordes} style={{ borderTop: "2px solid #000000" }}>{`Precio Neto: ${totalSinIva.toFixed(2)} US$`}</td>
-            <td className={styles.celdasSinBordes} style={{ borderTop: "2px solid #000000" }}></td>
-            <td className={styles.celdasSinBordesTotal} style={{ borderTop: "2px solid #000000" }}>Total: <span style={{ color: "#008000", fontSize: "15px" }}>{`${totalConIva} US$`}</span></td>
-            <td style={{ borderTop: "2px solid #000000" }}></td>
+            <td className={styles.celdasSinBordes} style={{ borderTop: "2px solid #eeeeee" }}>{`Precio Neto: ${totalSinIva.toFixed(2)} US$`}</td>
+            <td className={styles.celdasSinBordes} style={{ borderTop: "2px solid #eeeeee" }}></td>
+            <td className={styles.celdasSinBordesTotal} style={{ borderTop: "2px solid #eeeeee" }}>Total: <span style={{ color: "#00ff00", fontSize: "15px" }}>{`${totalConIva} US$`}</span></td>
+            <td style={{ borderTop: "2px solid #eeeeee" }}></td>
           </tr>
         </>
       )}

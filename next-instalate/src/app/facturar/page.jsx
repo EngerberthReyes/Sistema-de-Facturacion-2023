@@ -348,7 +348,7 @@ if (valor === "Si") {
                   <VolverRegistroCliente />
                 </li>
                 <li className={styles.dropdownLista}>
-                  <ListadoCodigos />
+                  {/*<ListadoCodigos />*/}
                 </li>
                 <li className={styles.dropdownLista}>
                   <a
@@ -446,7 +446,7 @@ if (valor === "Si") {
                 <section
                   className={`producto ${styles.producto} ${styles.gridCuadradoProducto}`}
                 >
-                  <button
+                  {/*<button
                     title='Editar Producto'
                     onClick={(event) => {
                       abrirEditarModal(event);
@@ -458,7 +458,7 @@ if (valor === "Si") {
                     className={styles.botonEditarProducto}
                   >
                     Editar
-                  </button>
+                  </button>*/}
                   <Image
                     className={styles.imgProducto}
                     src='/IMG/Productos-Img/Muerte.jpg'
@@ -490,20 +490,6 @@ if (valor === "Si") {
                 <section
                   className={`${styles.producto} ${styles.gridCuadradoProducto}`}
                 >
-                  <button
-                    title='Editar Producto'
-                    onClick={(event) => {
-                      abrirEditarModal(event);
-                      event.stopPropagation();
-                    }}
-                    data-nombre='Vida'
-                    data-precio='1'
-                    data-imagen='/IMG/Productos-Img/Vida.jpg'
-                    className={styles.botonEditarProducto}
-                  >
-                    Editar
-                  </button>
-
                   <Image
                     className={styles.imgProducto}
                     src='/IMG/Productos-Img/Vida.jpg'
@@ -554,20 +540,6 @@ if (valor === "Si") {
                   <p className={styles.TituloProducto}>
                     Codigo: <span> Code-06</span>
                   </p>
-
-                  <button
-                    title='Editar Producto'
-                    onClick={(event) => {
-                      abrirEditarModal(event);
-                      event.stopPropagation();
-                    }}
-                    data-nombre='Porfiado'
-                    data-precio='40'
-                    data-imagen='/IMG/Productos-Img/Porfiado.jpg'
-                    className={styles.botonEditarProducto}
-                  >
-                    Editar
-                  </button>
                 </section>
               </section>
               <section
@@ -596,20 +568,6 @@ if (valor === "Si") {
                   <p className={styles.TituloProducto}>
                     Codigo: <span> Code-05</span>
                   </p>
-
-                  <button
-                    title='Editar Producto'
-                    onClick={(event) => {
-                      abrirEditarModal(event);
-                      event.stopPropagation();
-                    }}
-                    data-nombre='SX Vintage ST 57 Vintage'
-                    data-precio='250'
-                    data-imagen='/IMG/Productos-Img/SX Vintage ST 57 Vintage.png'
-                    className={styles.botonEditarProducto}
-                  >
-                    Editar
-                  </button>
                 </section>
               </section>
               <section
@@ -638,20 +596,6 @@ if (valor === "Si") {
                   <p className={styles.TituloProducto}>
                     Codigo: <span>Code-04</span>
                   </p>
-
-                  <button
-                    title='Editar Producto'
-                    onClick={(event) => {
-                      abrirEditarModal(event);
-                      event.stopPropagation();
-                    }}
-                    data-nombre='Bateria'
-                    data-precio='473'
-                    data-imagen='/IMG/Productos-Img/Bateria.jpg'
-                    className={styles.botonEditarProducto}
-                  >
-                    Editar
-                  </button>
                 </section>
               </section>
 
@@ -682,23 +626,8 @@ if (valor === "Si") {
                   <p className={styles.TituloProducto}>
                     Codigo: <span>Code-03</span>
                   </p>
-
-                  <button
-                    title='Editar Producto'
-                    onClick={(event) => {
-                      abrirEditarModal(event);
-                      event.stopPropagation();
-                    }}
-                    data-nombre='Piano'
-                    data-precio='760'
-                    data-imagen='/IMG/Productos-Img/Piano.jpg'
-                    className={styles.botonEditarProducto}
-                  >
-                    Editar
-                  </button>
                 </section>
               </section>
-
               <section
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
@@ -725,19 +654,6 @@ if (valor === "Si") {
                   <p className={styles.TituloProducto}>
                     Codigo: <span>Code-02</span>
                   </p>
-                  <button
-                    title='Editar Producto'
-                    onClick={(event) => {
-                      abrirEditarModal(event);
-                      event.stopPropagation();
-                    }}
-                    data-nombre='Vida'
-                    data-precio='1'
-                    data-imagen='/IMG/Productos-Img/Vida.jpg'
-                    className={styles.botonEditarProducto}
-                  >
-                    Editar
-                  </button>
                 </section>
               </section>
               <section
@@ -766,20 +682,6 @@ if (valor === "Si") {
                   <p className={styles.TituloProducto}>
                     Codigo: <span>Code-01</span>
                   </p>
-
-                  <button
-                    title='Editar Producto'
-                    onClick={(event) => {
-                      abrirEditarModal(event);
-                      event.stopPropagation();
-                    }}
-                    data-nombre='Trompeta'
-                    data-precio='820'
-                    data-imagen='/IMG/Productos-Img/Trompeta.jpg'
-                    className={styles.botonEditarProducto}
-                  >
-                    Editar
-                  </button>
                 </section>
               </section>
             </article>

@@ -194,8 +194,8 @@
   cursor: pointer;
   position: absolute;
     z-index: 50;
-    top: 0.2rem;
-    right: 0.3rem;
+    top: 0.3rem;
+    right: 0.26rem;
     background: #ff0000;
     font-size: 18px;
     align-items: center;
@@ -244,7 +244,7 @@
 
 .contenedorInternoModal {
   min-height: 100px;
-  background: #fff;
+  background: #0f0f0f;
   position: relative;
   border-radius: 5px;
   box-shadow: rgba(100, 100, 111, 0.2) 8px 7px 29px 8px;
@@ -277,7 +277,7 @@
 .tituloModal {
   font-weight: bold;
   font-size: 2rem;
-  color: #5217dc;
+  color: #eeeeee;
 }
 
 .botonCierre {
@@ -286,19 +286,23 @@
   right: 20px;
   width: 30px;
   height: 30px;
-  background: none;
+  background: #ff0000;
   cursor: pointer;
-  transition: all .3 ease;
+  transition: background .7s ease;
   border-radius: 5px;
-  color: #1766DC;
+}
+
+.botonCierre:hover {
+  background: #ff0000d9;
+  transition: background .7s ease;
 }
 
 .table,
 .td,
 .tr,
 .th {
-  border: 2px solid #000000;
-  background: #eeeeee;
+  border: 2px solid #eeeeee;
+  background: #0f0f0f;
   font-weight: bold;
   border-collapse: collapse;
   padding: 16px 0px;
@@ -306,7 +310,7 @@
   text-align: center;
   word-break: break-word;
   max-width: 600px;
-  color: #000000;
+  color: #eeeeee;
   margin: auto;
 }
 
@@ -323,7 +327,7 @@
 .textoCantidad {
   display: inline-block;
   position: relative;
-  color: #000000;
+  color: #eeeeee;
   bottom: -2.5px;
   font-size: 16px;
 }
@@ -339,7 +343,7 @@
   background: #e5e1e1;
   font-weight: bold;
   color: #000;
-  border: 2px solid #000000;
+  border: 2px solid #eeeeee;
   border-radius: 0.5rem;
   cursor: pointer;
   transition: transform 0.2s ease;
@@ -353,7 +357,7 @@
 .decremento:hover {
   background: #000000;
   color: #ffffff;
-  border-color: #000000;
+  border-color: #eeeeee;
 }
 
 .incremento:active,
@@ -366,8 +370,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 2px solid #000000;
-  height: 3rem
+  border-bottom: 2px solid #eeeeee;
+  height: 3rem;
 }
 
 .textoEsperaDeProductos {

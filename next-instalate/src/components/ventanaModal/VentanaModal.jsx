@@ -27,14 +27,14 @@ const VentanaModal = ({
     modificadorEstadoModal(false);
   };
 
-  const cambiarNombre = (event) => {
-    const { value, scrollHeight } = event.target;
+const cambiarNombre = (event) => {
+  const { value, scrollHeight } = event.target;
 
-    event.target.style.height = "3rem";
-    event.target.style.height = `${scrollHeight}px`;
+  event.target.style.height = "auto";
+  event.target.style.height = `${scrollHeight}px`;
 
-    setNombreProducto(value);
-  };
+  setNombreProducto(value);
+};
 
   const cambiarPrecio = (event) => {
     const { value } = event.target;
@@ -63,14 +63,14 @@ const VentanaModal = ({
           }`}
           style={{
             boxShadow:
-              "rgb(0, 0, 0) 0.5rem 0.5rem 1rem, rgb(0, 0, 0) -0.5em -0.5rem 1rem",
+              "#eeeeee36 0.5rem 0.5rem 1rem, #eeeeee36 -0.5em -0.5rem 1rem",
             width: "100vw",
             height: "87vh",
             overflowY: "auto",
             overflowX: "hidden",
           }}
         >
-          <section className={stylesModal.modalCabezera}>
+          <section className={stylesModal.modalCabezera} style={{ margin: "0 0 10px 0" }}>
             <h1 className={stylesModal.tituloModal}>Registro de Producto</h1>
           </section>
           <button
@@ -80,8 +80,7 @@ const VentanaModal = ({
               alignItems: "center",
               justifyContent: "center",
               display: "flex",
-              border: "2px solid #000000",
-              background: "#ff0000",
+              border: "2px solid #eeeeee"
             }}
   onClick={() => {
     setMostrarModal(false);
@@ -103,32 +102,31 @@ const VentanaModal = ({
               className={styleInputs.label}
               style={{
                 width: "14rem",
-                boxShadow: "0px 0px 0.7rem 0 #000000",
+                boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
               }}
               htmlFor="Nombre"
             >
               Nombre de Producto
             </label>
-            <textarea
-              className={styleInputs.input}
-              id="Nombre"
-              style={{
-                boxShadow: "0px 0px 0.7rem 0 #000000",
-                height: "45px",
-                resize: "none",
-                width: "100%",
-                overflow: "hidden",
-                transition: "height 0.2s ease-out",
-              }}
-              id="Nombre"
-              placeholder="Nombre del Nuevo Producto"
-              onChange={cambiarNombre}
-            ></textarea>
+<textarea
+  className={styleInputs.input}
+  id="Nombre"
+  style={{
+    boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
+    height: "45px",
+    resize: "none",
+    width: "100%",
+    overflow: "hidden",
+    transition: "height 0.2s ease-out",
+  }}
+  placeholder="Nombre del Nuevo Producto"
+  onInput={cambiarNombre}
+></textarea>
             <label
               className={styleInputs.label}
               style={{
                 width: "14rem",
-                boxShadow: "0px 0px 0.7rem 0 #000000",
+                boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
               }}
               htmlFor="Precio"
             >
@@ -144,7 +142,7 @@ const VentanaModal = ({
               <input
                 className={styleInputs.input}
                 style={{
-                  boxShadow: "0px 0px 0.7rem 0 #000000",
+                  boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
                   width: "100vw",
                 }}
                 placeholder="Precio del Nuevo Producto"
@@ -157,7 +155,7 @@ const VentanaModal = ({
                 value="US$"
                 style={{
                   height: "3rem",
-                  boxShadow: "0px 0px 0.7rem 0 #000000",
+                  boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
                   width: "5rem",
                   pointerEvents: "none",
                   textAlign: "center",
@@ -180,10 +178,9 @@ const VentanaModal = ({
                   display: "flex",
                   padding: "1rem",
                   width: "87.6vw",
-
                   justifyContent: "center",
                   flexDirection: "column",
-                  boxShadow: "0px 0px 0.7rem 0 #000000",
+                  boxShadow: "0px 0px 0.7rem 0 #eeeeee36",
                   alignItems: "center",
                 }}
               >
@@ -198,7 +195,7 @@ const VentanaModal = ({
                   <h1 className={stylesModal.tituloModal}>
                     {nombreImagen
                       ? `Nombre de la Imagen Seleccionada: ${nombreImagen}`
-                      : "Seleccione Una Imagen: [Imagen Por Defecto]"}
+                      : "Seleccione Una Imagen Para el Producto: Imagen Por Defecto."}
                   </h1>
                 </section>
                 <Image
@@ -212,7 +209,7 @@ const VentanaModal = ({
                   layout="intrinsic"
                   width={350}
                   height={350}
-                  style={{ borderRadius: "0.5rem" }}
+                  style={{ borderRadius: "0.5rem", boxShadow: "#eeeeee17 0.5rem 0.5rem 1rem, #eeeeee17 -0.5em -0.5rem 1rem", }}
                 />
                 <section
                   className={stylesModal.modalCabezera}
@@ -227,7 +224,7 @@ const VentanaModal = ({
                     borderBottom: "none",
                   }}
                 >
-                  <p style={{ fontSize: "20px" }}>
+                  <p style={{ fontSize: "20px", color: "#eeeeee" }}>
                     El Tamano Apropiado Para la Imagen Debe Ser 200 x 200
                     Pixeles
                   </p>
@@ -235,7 +232,7 @@ const VentanaModal = ({
                     className={stylesModal.botonFactura}
                     style={{
                       width: "20rem",
-                      boxShadow: "0px 0px 0.7rem 0 #000000",
+                      boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
                     }}
                     htmlFor="Imagen"
                   >
@@ -267,7 +264,7 @@ const VentanaModal = ({
                 style={{
                   width: "27rem",
                   marginBottom: "0",
-                  boxShadow: "0px 0px 0.7rem 0 #000000",
+                  boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
                 }}
               >
                 Agregar Nuevo Producto
