@@ -4,7 +4,6 @@ import stylesIndex from "../../app/styles-index.module.css";
 import styleClienteRegistrado from "../../app/cliente-registrado/styles-clienteregistrado.module.css";
 import styleClienteNoRegistrado from "../../app/registro-de-cliente/styles-registrodecliente.module.css";
 import stylesFacturar from "../../app/facturar/styles-facturar.module.css";
-import styleListaDeCodigos from "../../app/lista-de-codigos/styles-listadecodigos.module.css";
 
 export function EnlaceIngresarCliente() {
   return (

@@ -1,12 +1,21 @@
-import head from "next/head";
-import styles from "./styles-factura.module.css";
+"use client"
 
-export default function Factura() {
+import styles from "./styles-factura.module.css";
+import { useSearchParams } from 'next/navigation';
+
+const Factura = () => {
+  const enrutador = useSearchParams();
+  const cantidadTotal = enrutador.get("cantidadTotal");
+  const totalConIva = enrutador.get("totalConIva");
+  const totalSinIva = enrutador.get("totalSinIva");
+  const elementosUrl = enrutador.getAll("elementos");
+  const elementos = elementosUrl ? JSON.parse(decodeURIComponent(elementosUrl)) : [];
+
   return (
     <>
       <head>
         <title>Factura</title>
-        <link rel="shorcut icon" href="./icon2.png" />
+        <link rel="shortcut icon" href="./icon2.png" />
       </head>
       <body className={styles.body}>
         <section className={styles.contenedorPrincipal}>
@@ -19,99 +28,68 @@ export default function Factura() {
             </h1>
           </section>
           <article className={styles.tablaContenedor}>
-            <table className={styles.table}>
-              <thead>
-                <tr className={styles.tr}>
-                  <th className={styles.th}>Codigo de Producto</th>
-                  <th className={styles.th}>Nombre del Producto</th>
-                  <th className={styles.th}>Fecha Registrada</th>
-                  <th className={styles.th}>Precio</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr className={styles.tr}>
-                  <td className={styles.td}>1</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>1.000$</td>
-                </tr>
-                <tr className={styles.tr}>
-                  <td className={styles.td}>1</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>1.000$</td>
-                </tr>
-                <tr className={styles.tr}>
-                  <td className={styles.td}>1</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>1.000$</td>
-                </tr>
-                <tr className={styles.tr}>
-                  <td className={styles.td}>1</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>1.000$</td>
-                </tr>
-                <tr className={styles.tr}>
-                  <td className={styles.td}>1</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>1.000$</td>
-                </tr>
-                <tr className={styles.tr}>
-                  <td className={styles.td}>1</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>1.000$</td>
-                </tr>
-                <tr className={styles.tr}>
-                  <td className={styles.td}>1</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>1.000$</td>
-                </tr>
-                <tr className={styles.tr}>
-                  <td className={styles.td}>1</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>1.000$</td>
-                </tr>
-                <tr className={styles.tr}>
-                  <td className={styles.td}>1</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>1.000$</td>
-                </tr>
-                <tr className={styles.tr}>
-                  <td className={styles.td}>1</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>1.000$</td>
-                </tr>
-                <tr className={styles.tr}>
-                  <td className={styles.td}>1</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>Agregado</td>
-                  <td className={styles.td}>1.000$</td>
-                </tr>
-                <tr className={styles.tr}>
-                  <td className={styles.td}>Total</td>
-                  <td className={styles.celdaSinbordes}></td>
-                  <td className={styles.celdaSinbordes}></td>
-                  <td className={styles.celdaSinbordesTotal}>Precio Total</td>
-                </tr>
-              </tbody>
-            </table>
+                        <table className={styles.table}>
+                <thead>
+                  <tr className={styles.tr}>
+                    <th className={styles.th}>Codigo de Producto</th>
+                    <th className={styles.th}>Nombre del Producto</th>
+                    <th className={styles.cantidad}>Cantidad de Productos</th>
+                    <th className={styles.th}>Precio</th>
+                  </tr>
+                </thead>
+                <tbody>
+      {
+
+                elementos.map((elemento, index) => (
+                  <tr key={index}>
+                    <td className={styles.td}>{elemento.codigo}</td>
+                    <td className={styles.td}>{elemento.nombre}</td>
+                    <td className={`${styles.td} ${styles.cantidad}`}>
+                      <p className={styles.textoCantidad}>
+                        {elemento.cantidad}
+                      </p>
+                    </td>
+                    <td className={styles.td}>{`${elemento.precio} US$`}</td>
+                                    
+                  </tr>
+                ))
+
+      }
+                  <tr>
+            <td className={styles.td}>Cantidad Total</td>
+            <td className={styles.celdasSinBordes} style={{ borderBottom: "2px solid #eeeeee" }}></td>
+            <td className={styles.celdasSinBordes} style={{ borderBottom: "2px solid #eeeeee" }}>{cantidadTotal}</td>
+            <td className={styles.celdasSinBordesTotal} style={{ borderBottom: "2px solid #eeeeee" }}></td>
+            <td style={{ borderTop: "none", borderBottom: "2px solid #eeeeee" }}></td>
+          </tr>
+          <tr>
+            <td className={styles.td} style={{ wordBreak: 'breakWord' }}>Impuestos [IVA]</td>
+            <td className={styles.celdasSinBordes}></td>
+            <td className={styles.celdasSinBordes}></td>
+            <td className={styles.celdasSinBordesTotal}>+ 16%</td>
+            <td style={{ borderTop: "none" }}></td>
+          </tr>
+          <tr>
+            <td className={styles.td} style={{ padding: "14px 0" }}>Total a Pagar</td>
+            <td className={styles.celdasSinBordes} style={{ borderTop: "2px solid #eeeeee" }}>{`Precio Neto: ${totalSinIva} US$`}</td>
+            <td className={styles.celdasSinBordes} style={{ borderTop: "2px solid #eeeeee" }}></td>
+            <td className={styles.celdasSinBordesTotal} style={{ borderTop: "2px solid #eeeeee" }}>Total: <span style={{ color: "#00ff00", fontSize: "15px" }}>{`${totalConIva} US$`}</span></td>
+            <td style={{ borderTop: "2px solid #eeeeee" }}></td>
+          </tr>
+
+                      </tbody>
+              </table>
           </article>
           <section className={styles.contenedorFlex}>
             <h1 className={`${styles.tituloFactura} ${styles.h1}`}>
               Facturado Por:
             </h1>
-            <button className={styles.botonFactura}>Imprimir</button>
+            <button className={styles.botonFactura} onClick={() => print()}>Imprimir Factura</button>
           </section>
         </section>
       </body>
     </>
   );
-}
+};
+
+export default Factura;

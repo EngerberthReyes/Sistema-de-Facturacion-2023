@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import styles from "../../app/facturar/styles-facturar.module.css";
-import Image from "next/image";
+import styles from '../../app/facturar/styles-facturar.module.css';
+import Image from 'next/image';
 
 const CrearProducto = ({
   agregarElemento,
@@ -34,13 +34,13 @@ const CrearProducto = ({
               src={
                 producto.imagen
                   ? URL.createObjectURL(producto.imagen)
-                  : "/PatronMas.png"
+                  : '/PatronMas.png'
               }
-              alt={producto.nombreImagen ? producto.nombreImagen : "PatronMas.png"}
+              alt={producto.nombreImagen ? producto.nombreImagen : 'PatronMas.png'}
               title={
                 producto.nombreImagen
                   ? producto.nombreImagen
-                  : "Imagen Por Defecto."
+                  : 'Imagen Por Defecto.'
               }
               width={200}
               height={200}
@@ -56,7 +56,7 @@ const CrearProducto = ({
             </p>
             <button
               className={styles.botonQuitarProducto}
-              title="Eliminar Producto"
+              title='Eliminar Producto'
               onClick={(event) => {
                 event.stopPropagation();
                 palancaModalEliminar();
@@ -66,8 +66,8 @@ const CrearProducto = ({
               <Image
                 width={20}
                 height={20}
-                alt="x-square.svg"
-                src="/IMG/SVG/x-square.svg"
+                alt='x-square.svg'
+                src='/IMG/SVG/x-square.svg'
               />
             </button>
           </section>

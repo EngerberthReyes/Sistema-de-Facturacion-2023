@@ -37,14 +37,14 @@
 .td,
 .tr,
 .th {
-  border: 2px solid #ffffff;
-  background: black;
+  border: 2px solid #eeeeee;
+  background: #0f0f0f;
   border-collapse: collapse;
   padding: 10px 10px;
   text-align: center;
   word-break: break-all;
   width: 1200px;
-  color: #ffffff;
+  color: #eeeeee;
 }
 
 .celdaSinbordes {

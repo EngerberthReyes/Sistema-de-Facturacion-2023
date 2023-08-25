@@ -2,11 +2,12 @@ import styles from '../../app/facturar/styles-facturar.module.css';
 import Image from 'next/image';
 import React, { useEffect, useState } from 'react';
 
-const ElementosTabla = ( { svg, elementos, incrementarCantidad, decrementarCantidad, quitarProducto, nuevoPrecioClick } ) => {
+const ElementosTabla = ( { svg, elementos, incrementarCantidad, decrementarCantidad, quitarProducto, cantidad, setCantidad, setPrecioConIva, setPrecioSinIva } ) => {
 
   const [totalConIva, setTotalConIva] = useState(0);
 
   const [totalSinIva, setTotalSinIva] = useState(0);
+
 
 useEffect(() => {
   const calcularPrecioTotal = () => {
@@ -20,12 +21,17 @@ useEffect(() => {
 
     setTotalConIva(totalConIva);
 
+         setPrecioConIva(totalConIva);
+      setPrecioSinIva(totalSinIva.toFixed(2));
+
   };
+  setCantidad(cantidad);
+
 
   calcularPrecioTotal();
-}, [elementos]);
+}, [cantidad, setCantidad, setPrecioConIva, setPrecioSinIva]);
 
-let cantidad = elementos.reduce((acumuladoCantidad, elemento) => {
+ cantidad = elementos.reduce((acumuladoCantidad, elemento) => {
   return acumuladoCantidad + Number(elemento.cantidad);
 }, 0);
 

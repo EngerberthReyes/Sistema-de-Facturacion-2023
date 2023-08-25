@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import head from 'next/head';
+import Link from 'next/link';
 import styles from '../../app/facturar/styles-facturar.module.css';
 import Reloj from '@/components/fecha/Fecha.jsx';
 import VentanaModal from '@/components/ventanaModal/VentanaModal.jsx';
@@ -25,6 +26,8 @@ export default function Facturar() {
     reset,
     watch,
   } = useForm();
+
+
 
   const enturador = useRouter();
 
@@ -272,32 +275,26 @@ export default function Facturar() {
     setNuevaImagenEditada(imagenSeleccionada);
   };
 
-  const quitarProductoInventario = (index) => {
-    const nuevosProductosElementos = [...agregarProductos];
-    const indiceInvertido = nuevosProductosElementos.length - 1 - index;
-    const codigoAnterior = nuevosProductosElementos[indiceInvertido - 1]?.codigo;
-    const codigoActual = nuevosProductosElementos[indiceInvertido]?.codigo;
-    if (codigoAnterior !== undefined && codigoAnterior === codigoActual) {
-      nuevosProductosElementos[indiceInvertido - 1].codigo = codigoAnterior - 1;
-    }
-
-    nuevosProductosElementos.splice(indiceInvertido, 1);
-    setAgregarProductos(nuevosProductosElementos);
-  };
+const quitarProductoInventario = (index) => {
+  const nuevosProductosElementos = [...agregarProductos];
+  nuevosProductosElementos.reverse();
+  const indiceInvertido = nuevosProductosElementos.length - 1 - index;
+  const codigoAnterior = nuevosProductosElementos[indiceInvertido - 1]?.codigo;
+  const codigoActual = nuevosProductosElementos[indiceInvertido]?.codigo;
+  if (codigoAnterior !== undefined && codigoAnterior === codigoActual) {
+    nuevosProductosElementos[indiceInvertido - 1].codigo = codigoAnterior - 1;
+  }
+  nuevosProductosElementos.splice(indiceInvertido, 1);
+  nuevosProductosElementos.reverse();
+  setAgregarProductos(nuevosProductosElementos);
+};
 
   const productosElementosInvertidos = [...agregarProductos].reverse();
 
   const manejadorInformacionEliminar = (valor, index) => {
-
 if (valor === "Si") {
                   quitarProductoInventario(index);
-
-      setEstadoModalEliminar(!estadoModalEliminar);
-
-      setTimeout(() => {
-        setMostrarModalEliminar(!mostrarModalEliminar);
-      }, 500);
-} else {
+ }
 
 
       setEstadoModalEliminar(!estadoModalEliminar);
@@ -308,7 +305,22 @@ if (valor === "Si") {
 
 }
 
-  }
+
+    const [cantidad, setCantidad] = useState(0);
+   const [precioConIva, setPrecioConIva] = useState(0);
+  const [precioSinIva, setPrecioSinIva] = useState(0);
+
+  const manejadorCantidad = (nuevaCantidad) => {
+    setCantidad(nuevaCantidad);
+  };
+
+  const manejadorPrecioConIva = (nuevoPrecioConIva) => {
+    setPrecioConIva(nuevoPrecioConIva);
+  };
+
+  const manejadorPrecioSinIva = (nuevoPrecioSinIva) => {
+    setPrecioSinIva(nuevoPrecioSinIva);
+  };
 
   return (
     <>
@@ -471,10 +483,10 @@ if (valor === "Si") {
                   <h4 className={styles.h4}>[Album Musical]</h4>
                   <p className={styles.TituloProducto}>Disco CD [Original]</p>
                   <p className={styles.TituloProducto}>
-                    Precio: <span> 1 US$</span>
+                    Precio: <span>1 US$</span>
                   </p>
                   <p className={styles.TituloProducto}>
-                    Codigo: <span> Code-08</span>
+                    Codigo: <span>Code-08</span>
                   </p>
                 </section>
               </section>
@@ -497,15 +509,15 @@ if (valor === "Si") {
                     alt='Vida.jpg'
                   />
                   <h4 className={styles.h4}>
-                    Producto: <span> Vida</span>
+                    Producto: <span>Vida</span>
                   </h4>
                   <h4 className={styles.h4}>[Album Musical]</h4>
                   <p className={styles.TituloProducto}>Disco CD [Original]</p>
                   <p className={styles.TituloProducto}>
-                    Precio: <span> 1 US$</span>
+                    Precio: <span>1 US$</span>
                   </p>
                   <p className={styles.TituloProducto}>
-                    Codigo: <span> Code-07</span>
+                    Codigo: <span>Code-07</span>
                   </p>
                 </section>
               </section>
@@ -527,17 +539,17 @@ if (valor === "Si") {
                     alt='Porfiado.jpg'
                   />
                   <h4 className={styles.h4}>
-                    Producto: <span> Porfiado</span>
+                    Producto: <span>Porfiado</span>
                   </h4>
                   <h4 className={styles.h4}>[Album Musical]</h4>
                   <p className={styles.TituloProducto}>
                     Disco Vinilo [Original]
                   </p>
                   <p className={styles.TituloProducto}>
-                    Precio:<span> 40 US$</span>
+                    Precio:<span>40 US$</span>
                   </p>
                   <p className={styles.TituloProducto}>
-                    Codigo: <span> Code-06</span>
+                    Codigo: <span>Code-06</span>
                   </p>
                 </section>
               </section>
@@ -562,10 +574,10 @@ if (valor === "Si") {
                     Producto: <span>SX Vintage ST 57 Vintage</span>
                   </h4>
                   <p className={styles.TituloProducto}>
-                    Precio: <span> 250 US$ </span>
+                    Precio: <span>250 US$ </span>
                   </p>
                   <p className={styles.TituloProducto}>
-                    Codigo: <span> Code-05</span>
+                    Codigo: <span>Code-05</span>
                   </p>
                 </section>
               </section>
@@ -685,11 +697,6 @@ if (valor === "Si") {
               </section>
             </article>
           </article>
-          <form
-            method='POST'
-            onSubmit={handleSubmit(enviar)}
-            htmlFor='facturar'
-          >
             <article className={styles.tablaContenedor}>
               <table className={styles.table}>
                 <thead>
@@ -705,23 +712,28 @@ if (valor === "Si") {
                   <ElementosTabla
                     svg='/IMG/SVG/x-square.svg'
                     elementos={elementos}
+                    cantidad={cantidad}
+                    setPrecioConIva={manejadorPrecioConIva}
+                    setPrecioSinIva={manejadorPrecioSinIva}
+                    setCantidad={manejadorCantidad}
                     incrementarCantidad={incrementarCantidad}
                     decrementarCantidad={decrementarCantidad}
                     quitarProducto={quitarProducto}
                   />
                 </tbody>
               </table>
-
               <MetodoPago
                 quitarProducto={quitarProducto}
                 register={register}
                 errors={errors}
                 reset={reset}
                 watch={watch}
+                totalConIva={precioConIva}
+                totalSinIva={precioSinIva}
+                cantidadTotal={cantidad}
                 elementos={elementos}
               />
             </article>
-          </form>
         </section>
       </body>
     </>

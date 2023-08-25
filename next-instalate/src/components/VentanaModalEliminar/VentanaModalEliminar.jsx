@@ -28,7 +28,6 @@ const VentanaModalEliminar = ({
             boxShadow:
               "#eeeeee36 0.5rem 0.5rem 1rem, #eeeeee36 -0.5em -0.5rem 1rem",
             width: "70vw",
-            height: "20vh",
             overflowY: "hidden",
             overflowX: "hidden",
           }}
@@ -91,6 +90,17 @@ const VentanaModalEliminar = ({
             >
               No
             </button>
+          </section>
+          <section style={{ marginTop: '1rem',
+borderTop: '1px solid #eeeeee' }}>
+          <h4 style={{ color: '#eeeeeeab',
+fontSize: '1.2rem',
+marginTop: '.5rem',
+fontStyle: 'italic' }}>Nota: Cada Vez Deseé Que Eliminar un Producto el Código de Este Desaparecerá Para Siempre y Al Crear Otro Se Autogenerara Otro Nuevo.</h4>
+          <h4 style={{ color: '#eeeeeeab',
+fontSize: '1.2rem',
+marginTop: '.5rem',
+fontStyle: 'italic' }}>Se Le Agradece Eliminar Productos Desde Arriba Para Abajo, Ya Que Estos Estan En Un Orden Inverso.</h4>
           </section>
         </section>
       </section>

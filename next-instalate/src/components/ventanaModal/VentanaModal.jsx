@@ -119,6 +119,7 @@ const cambiarNombre = (event) => {
     overflow: "hidden",
     transition: "height 0.2s ease-out",
   }}
+  maxLength={20}
   placeholder="Nombre del Nuevo Producto"
   onInput={cambiarNombre}
 ></textarea>
@@ -147,6 +148,7 @@ const cambiarNombre = (event) => {
                 }}
                 placeholder="Precio del Nuevo Producto"
                 id="Precio"
+                maxLength={5}
                 onChange={cambiarPrecio}
                 type="number"
               />

@@ -1,11 +1,15 @@
 import styles from "../../app/facturar/styles-facturar.module.css";
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 const MetodoPago = ({
   register,
   errors,
   watch,
   elementos,
+  cantidadTotal,
+  totalConIva,
+  totalSinIva,
   quitarProducto
 }) => {  
     const [checkboxSiChecked, setCheckboxSiChecked] = useState(false);
@@ -59,6 +63,12 @@ const MetodoPago = ({
       clearInterval(intervalo);
     };
   }, []);
+
+  const enrutadorFactura = useRouter();
+
+    const enrutador = () => {
+    enrutadorFactura.push(`/factura?elementos=${JSON.stringify(elementos)}&cantidadTotal=${cantidadTotal}&totalConIva=${totalConIva}&totalSinIva=${totalSinIva}`);
+  };
 
   return (
     <>
@@ -166,13 +176,14 @@ const MetodoPago = ({
           </section>
 
                 {(checkboxUnoChecked || checkboxDosChecked || checkboxTresChecked) && elementos.length > 0 && (
-      <button
+     <button
         name="facturar"
         id="botonFacturar"
-        type="submit"
+        type="button"
         className={styles.botonFactura}
         style={{ width: "14rem" }}
         disabled={deshabilitarBotonFacturar}
+        onClick={enrutador}
       >
         Facturar
       </button>
