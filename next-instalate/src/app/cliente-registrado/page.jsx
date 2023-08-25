@@ -8,7 +8,6 @@ import { useForm } from "react-hook-form";
 import Link from "next/link";
 
 export default function ClienteRegistrado() {
-
   const {
     register,
     handleSubmit,
@@ -124,7 +123,7 @@ export default function ClienteRegistrado() {
         </section>
         <footer className={style.footer}>
           <p className={style.textoFooter}>
-            Sistema de Factuación. Versión 0.7 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 0.8 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>

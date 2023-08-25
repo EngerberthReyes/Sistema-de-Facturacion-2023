@@ -1,6 +1,6 @@
 @font-face {
   font-family: ProximaNovaFont;
-  src: url(../ProximaNovaFont.otf) format('opentype');
+  src: url(../ProximaNovaFont.otf) format("opentype");
 }
 
 .contenedorPosteriorInput::placeholder {
@@ -16,7 +16,7 @@
   background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
   background-size: cover;
   min-height: 100vh;
-  /* backdrop-filter: blur(2px); */
+  backdrop-filter: blur(2px);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -43,7 +43,7 @@
   height: 50px;
   display: grid;
   grid-template-columns: max-content max-content;
-  grid-template-areas: 'title iujo img';
+  grid-template-areas: "title iujo img";
   justify-content: space-between;
   align-items: center;
   overflow: hidden;
@@ -152,7 +152,7 @@
   height: 66vh;
   display: grid;
   overflow: hidden;
-  grid-template-areas: 'producto tabla';
+  grid-template-areas: "producto tabla";
   background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
   background-size: cover;
   justify-content: space-evenly;
@@ -178,34 +178,34 @@
 }
 
 .botonEditarProducto {
-    cursor: pointer;
-    position: absolute;
-    z-index: 50;
-    top: 0.5rem;
-    left: 0.5rem;
-    background: transparent;
-    color: #ffffff;
-    border: none;
-    font-size: 18px;
-    transition: transform 1s ease;
+  cursor: pointer;
+  position: absolute;
+  z-index: 50;
+  top: 0.5rem;
+  left: 0.5rem;
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  font-size: 18px;
+  transition: transform 1s ease;
 }
 
 .botonQuitarProducto {
   cursor: pointer;
   position: absolute;
-    z-index: 50;
-    top: 0.3rem;
-    right: 0.26rem;
-    background: #ff0000;
-    font-size: 18px;
-    align-items: center;
-    justify-content: center;
-    display: flex;
-    border: 2px solid #ffffff;
-    width: 30px;
-    height: 25px;
-    border-radius: 5px;
-    transition: transform 1s ease;
+  z-index: 50;
+  top: 0.3rem;
+  right: 0.26rem;
+  background: #ff0000;
+  font-size: 18px;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  border: 2px solid #ffffff;
+  width: 30px;
+  height: 25px;
+  border-radius: 5px;
+  transition: transform 1s ease;
 }
 
 .botonQuitarProducto:hover {
@@ -250,17 +250,16 @@
   box-shadow: rgba(100, 100, 111, 0.2) 8px 7px 29px 8px;
   padding: 20px 30px;
   transition: transform 1s ease;
-      transform: translateY(-100%);
-
+  transform: translateY(-100%);
 }
 
 .open {
-    transition: transform 1s ease;
+  transition: transform 1s ease;
   transform: translateY(0);
 }
-    
+
 .close {
-    transition: transform 1s ease;
+  transition: transform 1s ease;
   transform: translateY(-100%);
 }
 
@@ -288,13 +287,13 @@
   height: 30px;
   background: #ff0000;
   cursor: pointer;
-  transition: background .7s ease;
+  transition: background 0.7s ease;
   border-radius: 5px;
 }
 
 .botonCierre:hover {
   background: #ff0000d9;
-  transition: background .7s ease;
+  transition: background 0.7s ease;
 }
 
 .table,
@@ -375,13 +374,13 @@
 }
 
 .textoEsperaDeProductos {
-    color: #ffffff;
-    position: relative;
-    transform: translate(-50%, -50%);
-    top: 42%;
-    left: 50%;
-    font-size: 40px;
-    width: 35rem;
+  color: #ffffff;
+  position: relative;
+  transform: translate(-50%, -50%);
+  top: 42%;
+  left: 50%;
+  font-size: 40px;
+  width: 35rem;
 }
 
 .celdaEspecial:hover {
@@ -408,7 +407,7 @@
 .label,
 .labelPago {
   color: #000000;
-  background: #eeeeee;
+  background-color: #eeeeee;
   border: 4px #000000;
   border-style: dashed solid;
   height: 5rem;
@@ -420,7 +419,7 @@
   display: flex;
   border-radius: 4%;
   align-items: center;
-  transition: box-shadow 0.4s ease, transform 1s ease, background 0.3s ease;
+  transition: box-shadow 0.4s ease, transform 1s ease, background-color 0.3s ease;
 }
 
 .contenedorPago {
@@ -449,7 +448,7 @@
   display: none;
 }
 
-.input[type='checkbox'] {
+.input[type="checkbox"] {
   appearance: none;
 }
 
@@ -477,15 +476,15 @@
 }
 
 .marcoProducto {
-display: grid;
-    gap: 3px;
-    justify-items: center;
-    overflow-x: hidden;
-    height: 57.9vh;
-    margin-top: 10px;
-    word-break: break-all;
-    grid-template-columns: repeat(3, 215px);
-    margin-bottom: 10px;
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  overflow-x: hidden;
+  height: 57.9vh;
+  margin-top: 10px;
+  word-break: break-all;
+  grid-template-columns: repeat(3, 215px);
+  margin-bottom: 10px;
 }
 
 .contenedorPosteriorFecha,
@@ -494,7 +493,7 @@ display: grid;
   border-radius: 0.5rem;
   transition: all 1s ease;
   box-shadow: 0.5rem 0.5rem 1rem #000000, -0.5em -0.5rem 1rem #000;
-  font-family: 'ProximaNovaFont';
+  font-family: "ProximaNovaFont";
   top: 4px;
   column-gap: 2rem;
   margin-bottom: 0.1rem;
@@ -527,7 +526,7 @@ display: grid;
   outline: none;
   font-size: 25px;
   font-weight: 600;
-  font-family: 'ProximaNovaFont';
+  font-family: "ProximaNovaFont";
   top: 4px;
   margin: auto;
   padding-left: 10px;
@@ -569,11 +568,11 @@ display: grid;
 
 .botonCerrarSesion {
   background: transparent;
-    color: rgb(184, 187, 191);
-    border: none;
-    font-size: 1rem;
-    margin: 0 0 0 3px;
-    cursor: pointer;
+  color: rgb(184, 187, 191);
+  border: none;
+  font-size: 1rem;
+  margin: 0 0 0 3px;
+  cursor: pointer;
 }
 
 .p,
@@ -592,7 +591,7 @@ display: grid;
 }
 
 .gridCuadradoProducto:hover::after {
-  content: 'Agregar Este Producto';
+  content: "Agregar Este Producto";
   color: #ffffff;
   background: #000000bf;
   font-size: 19px;
@@ -614,7 +613,7 @@ display: grid;
 }
 
 .gridCuadradoProductoAgregar:hover::after {
-  content: 'Agregar un Nuevo Producto';
+  content: "Agregar un Nuevo Producto";
   color: #ffffff;
   height: 24rem;
   background: #000000bf;
@@ -671,17 +670,18 @@ display: grid;
 }
 
 .errorInput {
-    color: #ffeb3b;
-    background: #000000e8;
-    font-size: 1rem;
-    border-radius: 14px;
-    position: relative;
-    top: 0.6rem;
-    padding: 10px;
-    word-break: break-word;
+  color: #ffeb3b;
+  background: #000000e8;
+  font-size: 1rem;
+  border-radius: 14px;
+  position: relative;
+  top: 0.6rem;
+  padding: 10px;
+  word-break: break-word;
 }
 
-.input:checked + .label, .input:checked + .labelPago {
+.input:checked + .label,
+.input:checked + .labelPago {
   -webkit-transition: all 0.3s ease;
   -o-transition: all 0.3s ease;
   transition: all 0.3s ease; /* Se que no es la mejor forma, pero me gusto el resultado */

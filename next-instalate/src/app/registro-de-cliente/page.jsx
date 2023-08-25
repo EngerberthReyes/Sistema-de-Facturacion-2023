@@ -5,7 +5,6 @@ import head from "next/head";
 import style from "./styles-registrodecliente.module.css";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import Link from "next/link";
 
 export default function RegistroDeCliente() {
   const {
@@ -198,7 +197,7 @@ export default function RegistroDeCliente() {
         </section>
         <footer className={style.footer}>
           <p className={style.textoFooter}>
-            Sistema de Factuación. Versión 0.7 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 0.8 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>

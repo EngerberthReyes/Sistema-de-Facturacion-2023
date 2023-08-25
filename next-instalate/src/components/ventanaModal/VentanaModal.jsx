@@ -10,7 +10,6 @@ const VentanaModal = ({
   mostrarModal,
   setMostrarModal,
 }) => {
-
   const [nombreProducto, setNombreProducto] = useState("X Producto");
   const [precioProducto, setPrecioProducto] = useState(0);
   const [nombreImagen, setNombreImagen] = useState("");
@@ -27,14 +26,14 @@ const VentanaModal = ({
     modificadorEstadoModal(false);
   };
 
-const cambiarNombre = (event) => {
-  const { value, scrollHeight } = event.target;
+  const cambiarNombre = (event) => {
+    const { value, scrollHeight } = event.target;
 
-  event.target.style.height = "auto";
-  event.target.style.height = `${scrollHeight}px`;
+    event.target.style.height = "auto";
+    event.target.style.height = `${scrollHeight}px`;
 
-  setNombreProducto(value);
-};
+    setNombreProducto(value);
+  };
 
   const cambiarPrecio = (event) => {
     const { value } = event.target;
@@ -70,7 +69,10 @@ const cambiarNombre = (event) => {
             overflowX: "hidden",
           }}
         >
-          <section className={stylesModal.modalCabezera} style={{ margin: "0 0 10px 0" }}>
+          <section
+            className={stylesModal.modalCabezera}
+            style={{ margin: "0 0 10px 0" }}
+          >
             <h1 className={stylesModal.tituloModal}>Registro de Producto</h1>
           </section>
           <button
@@ -80,15 +82,15 @@ const cambiarNombre = (event) => {
               alignItems: "center",
               justifyContent: "center",
               display: "flex",
-              border: "2px solid #eeeeee"
+              border: "2px solid #eeeeee",
             }}
-  onClick={() => {
-    setMostrarModal(false);
+            onClick={() => {
+              setMostrarModal(false);
 
-    setTimeout(() => {
-      modificadorEstadoModal(false);
-    }, 500);
-  }}
+              setTimeout(() => {
+                modificadorEstadoModal(false);
+              }, 500);
+            }}
           >
             <Image
               width={20}
@@ -108,21 +110,21 @@ const cambiarNombre = (event) => {
             >
               Nombre de Producto
             </label>
-<textarea
-  className={styleInputs.input}
-  id="Nombre"
-  style={{
-    boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
-    height: "45px",
-    resize: "none",
-    width: "100%",
-    overflow: "hidden",
-    transition: "height 0.2s ease-out",
-  }}
-  maxLength={20}
-  placeholder="Nombre del Nuevo Producto"
-  onInput={cambiarNombre}
-></textarea>
+            <textarea
+              className={styleInputs.input}
+              id="Nombre"
+              style={{
+                boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
+                height: "45px",
+                resize: "none",
+                width: "100%",
+                overflow: "hidden",
+                transition: "height 0.2s ease-out",
+              }}
+              maxLength={20}
+              placeholder="Nombre del Nuevo Producto"
+              onInput={cambiarNombre}
+            ></textarea>
             <label
               className={styleInputs.label}
               style={{
@@ -201,17 +203,18 @@ const cambiarNombre = (event) => {
                   </h1>
                 </section>
                 <Image
-                  src={
-                    imagen
-                      ? URL.createObjectURL(imagen)
-                      : "/PatronMas.png"
-                  }
+                  src={imagen ? URL.createObjectURL(imagen) : "/PatronMas.png"}
                   alt={nombreImagen ? nombreImagen : "PatronMas.png"}
                   title={nombreImagen ? nombreImagen : "Imagen Por Defecto"}
                   layout="intrinsic"
                   width={350}
                   height={350}
-                  style={{ borderRadius: "0.5rem", boxShadow: "#eeeeee17 0.5rem 0.5rem 1rem, #eeeeee17 -0.5em -0.5rem 1rem", marginBottom: "10px" }}
+                  style={{
+                    borderRadius: "0.5rem",
+                    boxShadow:
+                      "#eeeeee17 0.5rem 0.5rem 1rem, #eeeeee17 -0.5em -0.5rem 1rem",
+                    marginBottom: "10px",
+                  }}
                 />
                 <section
                   className={stylesModal.modalCabezera}

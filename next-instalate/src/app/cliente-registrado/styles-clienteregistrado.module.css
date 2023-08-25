@@ -89,20 +89,21 @@
 }
 
 .contenedorFormulario {
-    background: url(/_next/static/media/Rosas.8e951bfe.png) no-repeat center center fixed;
-    background-size: cover;
-    display: flex;
-    position: absolute;
-    top: 19.3rem;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    align-items: center;
-    justify-content: center;
-    width: 97%;
-    padding: 13px;
-    height: 37rem;
-    flex-flow: column wrap;
-    -webkit-clip-path: polygon(
+  background: url(../IMG/Banner/Rosas.png) no-repeat center
+    center fixed;
+  background-size: cover;
+  display: flex;
+  position: absolute;
+  top: 19.3rem;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  justify-content: center;
+  width: 97%;
+  padding: 13px;
+  height: 37rem;
+  flex-flow: column wrap;
+  -webkit-clip-path: polygon(
     0 20px,
     20px 0,
     calc(100% - 20px) 0,
@@ -112,7 +113,7 @@
     20px 100%,
     0 calc(100% - 20px)
   );
-    clip-path: polygon(
+  clip-path: polygon(
     0 20px,
     20px 0,
     calc(100% - 20px) 0,
@@ -122,8 +123,8 @@
     20px 100%,
     0 calc(100% - 20px)
   );
-    border-style: dashed solid;
-    border-color: #ffffff;
+  border-style: dashed solid;
+  border-color: #ffffff;
 }
 
 .contenedorInputs {

@@ -5,7 +5,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
   title: "Sistema de Facturación",
-  description: "Esto es un Sistema de Facturación",
+  description: "Sistema de Facturación - Version 0.8",
 };
 
 export default function RootLayout({ children }) {

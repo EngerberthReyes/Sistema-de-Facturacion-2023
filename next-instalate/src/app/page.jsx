@@ -79,7 +79,7 @@ export default function Index() {
         </section>
         <footer className={styles.footer}>
           <p className={styles.textoFooter}>
-            Sistema de Factuación. Versión 0.7 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 0.8 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>

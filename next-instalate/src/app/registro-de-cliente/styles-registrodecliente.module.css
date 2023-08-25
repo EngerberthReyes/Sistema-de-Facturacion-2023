@@ -250,10 +250,10 @@
   word-break: break-word;
 }
 
- .contenedorInicio {
-    position: relative;
-    top: -10px;
-  }
+.contenedorInicio {
+  position: relative;
+  top: -10px;
+}
 
 @media screen and (max-width: 800px) {
   .body {
