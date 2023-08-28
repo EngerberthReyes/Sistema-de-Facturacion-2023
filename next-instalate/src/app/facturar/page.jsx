@@ -327,7 +327,7 @@ export default function Facturar() {
         <header className={styles.header}>
           <nav className={styles.navegacion}>
             <section className={styles.navegacionContenedor}>
-              <h1 className={styles.navegacionTitulo}>Facturación. &copy;</h1>
+              <h1 className={styles.navegacionTitulo}>Facturación</h1>
               <a href="#menu" className={styles.navegacionMenu}>
                 <Image
                   width={20}
