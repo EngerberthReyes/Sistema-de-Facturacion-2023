@@ -4,6 +4,7 @@ import stylesIndex from "../../app/styles-index.module.css";
 import styleClienteRegistrado from "../../app/cliente-registrado/styles-clienteregistrado.module.css";
 import styleClienteNoRegistrado from "../../app/registro-de-cliente/styles-registrodecliente.module.css";
 import stylesFacturar from "../../app/facturar/styles-facturar.module.css";
+import {useSearchParams} from "next/navigation"
 
 export function EnlaceIngresarCliente() {
   return (
@@ -74,12 +75,14 @@ export function EnlaceRegistrado() {
   );
 }
 
-export function VolverRegistroCliente() {
+export function VolverRegistroCliente( {nombreDeUsuario} ) {
   return (
     <Link
       className={stylesFacturar.dropdownLink}
       styleClienteRegistrado={{ textDecoration: "none" }}
-      href="/cliente-registrado"
+      href={`/cliente-registrado?nombredeusuario=${
+        JSON.stringify(nombreDeUsuario)
+      }`}
     >
       <Image
         width={20}

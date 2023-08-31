@@ -1,22 +1,22 @@
-"use client";
+'use client';
 
-import Image from "next/image";
-import head from "next/head";
-import Link from "next/link";
-import styles from "../../app/facturar/styles-facturar.module.css";
-import Reloj from "@/components/fecha/Fecha.jsx";
-import VentanaModal from "@/components/ventanaModal/VentanaModal.jsx";
-import VentanaModalEliminar from "@/components/VentanaModalEliminar/VentanaModalEliminar.jsx";
-import CrearProducto from "@/components/crearNuevosProductos/CrearProducto.jsx";
-import ElementosTabla from "@/components/crearElementosTabla/elementosTabla.jsx";
-import MetodoPago from "@/components/metodoPago/metodoPago.jsx";
+import Image from 'next/image';
+import head from 'next/head';
+import Link from 'next/link';
+import styles from '../../app/facturar/styles-facturar.module.css';
+import Reloj from '@/components/fecha/Fecha.jsx';
+import VentanaModal from '@/components/ventanaModal/VentanaModal.jsx';
+import VentanaModalEliminar from '@/components/VentanaModalEliminar/VentanaModalEliminar.jsx';
+import CrearProducto from '@/components/crearNuevosProductos/CrearProducto.jsx';
+import ElementosTabla from '@/components/crearElementosTabla/elementosTabla.jsx';
+import MetodoPago from '@/components/metodoPago/metodoPago.jsx';
 import {
   ListadoCodigos,
   VolverRegistroCliente,
-} from "@/components/enlace/enlace.jsx";
-import { useState, useEffect } from "react";
-import { useForm } from "react-hook-form";
-import { useRouter } from "next/navigation";
+} from '@/components/enlace/enlace.jsx';
+import { useState, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 export default function Facturar() {
   const {
@@ -28,16 +28,17 @@ export default function Facturar() {
   } = useForm();
 
   const enturador = useRouter();
-
-  const enviar = (data) => {
-    console.log(data);
-
-    enturador.push("/factura");
-  };
-
+/*
+const enrutadorValor = useSearchParams();
+const nombreDeUsuario = enrutadorValor.get('nombredeusuario').replace(/["']/g, '');
+const cedulaCliente = enrutadorValor.get('cedulacliente');
+const cedulaClienteDecodificado = JSON.parse(decodeURIComponent(cedulaCliente));
+const cedulaDeCliente = Number(cedulaClienteDecodificado.cedula).toLocaleString();
+const tipoDocumentacion = cedulaClienteDecodificado.documentacion;
+*/
   /* console.log(errors); */
 
-  const detruirSesion = () => enturador.push("/");
+  const detruirSesion = () => enturador.push('/');
 
   const [deshabilitarBoton, setDeshabilitarBoton] = useState(true);
 
@@ -66,15 +67,15 @@ export default function Facturar() {
 
   const [elementos, setElementos] = useState([]);
   const [contador, setContador] = useState(`01`);
-  const [nombre, setNombre] = useState("");
+  const [nombre, setNombre] = useState('');
   const [precio, setPrecio] = useState(0);
-  const [codigo, setCodigo] = useState("");
+  const [codigo, setCodigo] = useState('');
 
   const agregarElemento = (event) => {
-    const nombreElemento = event.currentTarget.getAttribute("data-nombre");
-    const codigoElemento = event.currentTarget.getAttribute("data-codigo");
+    const nombreElemento = event.currentTarget.getAttribute('data-nombre');
+    const codigoElemento = event.currentTarget.getAttribute('data-codigo');
     const precioElemento = Number(
-      event.currentTarget.getAttribute("data-precio")
+      event.currentTarget.getAttribute('data-precio')
     );
 
     const elementoExistenteIndex = elementos.findIndex(
@@ -110,16 +111,16 @@ export default function Facturar() {
     }
 
     setContador(`01`);
-    setNombre("X Producto");
+    setNombre('X Producto');
     setPrecio(0);
-    setCodigo("");
+    setCodigo('');
   };
 
   const decrementarCantidad = (index) => {
     const nuevosElementos = elementos.map((elemento, i) => {
       if (i === index) {
         let nuevaCantidad = elemento.cantidad;
-        if (nuevaCantidad === "01") {
+        if (nuevaCantidad === '01') {
           return elemento;
         }
         const precioElemento =
@@ -128,7 +129,7 @@ export default function Facturar() {
 
         nuevaCantidad = Math.max(Number(nuevaCantidad) - 1, 0)
           .toString()
-          .padStart(2, "0");
+          .padStart(2, '0');
 
         return {
           ...elemento,
@@ -149,7 +150,7 @@ export default function Facturar() {
 
         nuevaCantidad = Number(nuevaCantidad) + 1;
         if (nuevaCantidad < 10) {
-          nuevaCantidad = nuevaCantidad.toString().padStart(2, "0");
+          nuevaCantidad = nuevaCantidad.toString().padStart(2, '0');
         } else {
           nuevaCantidad = nuevaCantidad.toString();
         }
@@ -173,10 +174,10 @@ export default function Facturar() {
 
   useEffect(() => {
     const buscarProducto = (event) => {
-      if (event.target.matches("#buscador")) {
-        if (event.key === "Escape") event.target.value = "";
+      if (event.target.matches('#buscador')) {
+        if (event.key === 'Escape') event.target.value = '';
 
-        const productos = document.querySelectorAll(".producto");
+        const productos = document.querySelectorAll('.producto');
 
         productos.forEach((elementoProducto) => {
           elementoProducto.textContent
@@ -188,10 +189,10 @@ export default function Facturar() {
       }
     };
 
-    document.addEventListener("keyup", buscarProducto);
+    document.addEventListener('keyup', buscarProducto);
 
     return () => {
-      document.removeEventListener("keyup", buscarProducto);
+      document.removeEventListener('keyup', buscarProducto);
     };
   }, []);
 
@@ -231,7 +232,7 @@ export default function Facturar() {
   const generarNuevoCodigo = () => {
     const codigoConCero =
       codigoActual < 10
-        ? codigoActual.toString().padStart(2, "0")
+        ? codigoActual.toString().padStart(2, '0')
         : codigoActual.toString();
     setCodigoActual(codigoActual + 1);
     return codigoConCero;
@@ -239,8 +240,8 @@ export default function Facturar() {
 
   const [agregarProductos, setAgregarProductos] = useState([]);
   const [productosInvertidos, setProductosInvertidos] = useState([]);
-  const [nombreImagenEditada, setNombreImagenEditada] = useState("");
-  const [nuevaImagenEditada, setNuevaImagenEditada] = useState("");
+  const [nombreImagenEditada, setNombreImagenEditada] = useState('');
+  const [nuevaImagenEditada, setNuevaImagenEditada] = useState('');
 
   const agregarInformacionModal = (nombre, precio, imagen, nombreImagen) => {
     const codigo = generarNuevoCodigo();
@@ -290,7 +291,7 @@ export default function Facturar() {
   const productosElementosInvertidos = [...agregarProductos].reverse();
 
   const manejadorInformacionEliminar = (valor, index) => {
-    if (valor === "Si") {
+    if (valor === 'Si') {
       quitarProductoInventario(index);
     }
 
@@ -321,59 +322,53 @@ export default function Facturar() {
     <>
       <head>
         <title>Facturación - Sistema de Facturación</title>
-        <link rel="favicon" href="/icon.png" type="image/png" />
+        <link rel='favicon' href='/icon.png' type='image/png' />
       </head>
       <body className={styles.body}>
         <header className={styles.header}>
           <nav className={styles.navegacion}>
             <section className={styles.navegacionContenedor}>
               <h1 className={styles.navegacionTitulo}>Facturación</h1>
-              <a href="#menu" className={styles.navegacionMenu}>
+              <a href='#menu' className={styles.navegacionMenu}>
                 <Image
                   width={20}
                   height={20}
-                  alt="menu.svg"
-                  src="/IMG/SVG/menu.svg"
+                  alt='menu.svg'
+                  src='/IMG/SVG/menu.svg'
                   className={styles.navIcon}
                 />
               </a>
               <a
-                href="#"
+                href='#'
                 className={`${styles.navegacionMenu} ${styles.navegacionMenuSegundo}`}
               >
                 <Image
                   width={20}
                   height={20}
-                  alt="close.svg"
-                  src="/IMG/SVG/close.svg"
+                  alt='close.svg'
+                  src='/IMG/SVG/close.svg'
                   className={styles.navegacionIcono}
                 />
               </a>
-              <ul className={styles.dropdown} id="menu">
-                <li className={styles.dropdownLista}>
-                  <VolverRegistroCliente />
-                </li>
-                <li className={styles.dropdownLista}>
-                  {/*<ListadoCodigos />*/}
-                </li>
+              <ul className={styles.dropdown} id='menu'>
                 <li className={styles.dropdownLista}>
                   <a
                     className={styles.dropdownLink}
-                    styleClienteRegistrado={{ textDecoration: "none" }}
-                    href="/"
+                    styleClienteRegistrado={{ textDecoration: 'none' }}
+                    href='/'
                   >
                     <Image
                       width={20}
                       height={20}
-                      alt="exit.png"
-                      src="/IMG/SVG/exit.png"
+                      alt='exit.png'
+                      src='/IMG/SVG/exit.png'
                       className={styles.dropdownIcon}
                     />
                     <span
                       className={styles.dropdownSpan}
-                      styleClienteRegistrado={{ color: "rgb(184, 187, 191)" }}
+                      styleClienteRegistrado={{ color: 'rgb(184, 187, 191)' }}
                     >
-                      <form method="POST" onSubmit={detruirSesion}>
+                      <form method='POST' onSubmit={detruirSesion}>
                         <button className={styles.botonCerrarSesion}>
                           Cerrar Sesión
                         </button>
@@ -386,9 +381,9 @@ export default function Facturar() {
           </nav>
         </header>
         <section className={styles.contenedorPosteriorDatos}>
-          <h2 className={styles.tituloPosterior}>Usuario:</h2>
-          <h2 className={styles.tituloPosterior}>Cliente:</h2>
-          <h2 className={styles.tituloPosterior}>C.I - Cliente:</h2>
+          <h2 className={styles.tituloPosterior}>Usuario: {/*{nombreDeUsuario}*/}</h2>
+          <h2 className={styles.tituloPosterior}>Cliente: {`El Cliente Aparecera Aquí Según su Numero de Cédula`}</h2>
+          <h2 className={styles.tituloPosterior}>C.I - Cliente: {/* {`${tipoDocumentacion} - ${cedulaDeCliente}`}*/}</h2>
         </section>
         <section className={styles.contenedorPosteriorFecha}>
           <h2 className={styles.tituloPosterior}>
@@ -413,9 +408,9 @@ export default function Facturar() {
           <article className={styles.productoContenedor}>
             <input
               className={`${styles.input} ${styles.contenedorPosteriorInput}`}
-              id="buscador"
-              type="text"
-              placeholder="Buscar Productos y/o Codigo del Producto..."
+              id='buscador'
+              type='text'
+              placeholder='Buscar Productos y/o Codigo del Producto...'
             />
             <article className={styles.marcoProducto}>
               <section
@@ -425,10 +420,10 @@ export default function Facturar() {
                 <section className={styles.gridCuadradoProductoAgregar}>
                   <Image
                     className={styles.imgProducto}
-                    src="/PatronMas.png"
+                    src='/PatronMas.png'
                     width={200}
                     height={200}
-                    alt="PatronMas.png"
+                    alt='PatronMas.png'
                   />
                   <p className={styles.TituloProducto}>Agregar Producto</p>
                 </section>
@@ -445,32 +440,19 @@ export default function Facturar() {
               <section
                 className={`producto ${styles.producto}`}
                 onClick={(event) => agregarElemento(event)}
-                data-nombre="Muerte"
-                data-precio="1"
-                data-codigo="Code-08"
+                data-nombre='Muerte'
+                data-precio='1'
+                data-codigo='Code-08'
               >
                 <section
                   className={`producto ${styles.producto} ${styles.gridCuadradoProducto}`}
                 >
-                  {/*<button
-                    title='Editar Producto'
-                    onClick={(event) => {
-                      abrirEditarModal(event);
-                      event.stopPropagation();
-                    }}
-                    data-nombre='Muerte'
-                    data-precio='1'
-                    data-imagen='/IMG/Productos-Img/Muerte.jpg'
-                    className={styles.botonEditarProducto}
-                  >
-                    Editar
-                  </button>*/}
                   <Image
                     className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Muerte.jpg"
+                    src='/IMG/Productos-Img/Muerte.jpg'
                     width={200}
                     height={200}
-                    alt="Muerte.jpg"
+                    alt='Muerte.jpg'
                   />
                   <h4 className={styles.h4}>
                     Producto: <span>Muerte</span>
@@ -489,19 +471,19 @@ export default function Facturar() {
               <section
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
-                data-nombre="Vida"
-                data-precio="1"
-                data-codigo="Code-07"
+                data-nombre='Vida'
+                data-precio='1'
+                data-codigo='Code-07'
               >
                 <section
                   className={`${styles.producto} ${styles.gridCuadradoProducto}`}
                 >
                   <Image
                     className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Vida.jpg"
+                    src='/IMG/Productos-Img/Vida.jpg'
                     width={200}
                     height={200}
-                    alt="Vida.jpg"
+                    alt='Vida.jpg'
                   />
                   <h4 className={styles.h4}>
                     Producto: <span>Vida</span>
@@ -519,19 +501,19 @@ export default function Facturar() {
               <section
                 className={`producto ${styles.producto}`}
                 onClick={(event) => agregarElemento(event)}
-                data-nombre="Porfiado"
-                data-precio="40"
-                data-codigo="Code-06"
+                data-nombre='Porfiado'
+                data-precio='40'
+                data-codigo='Code-06'
               >
                 <section
                   className={`${styles.producto} ${styles.gridCuadradoProducto}`}
                 >
                   <Image
                     className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Porfiado.jpg"
+                    src='/IMG/Productos-Img/Porfiado.jpg'
                     width={200}
                     height={200}
-                    alt="Porfiado.jpg"
+                    alt='Porfiado.jpg'
                   />
                   <h4 className={styles.h4}>
                     Producto: <span>Porfiado</span>
@@ -551,19 +533,20 @@ export default function Facturar() {
               <section
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
-                data-nombre="SX Vintage ST 57 Vintage"
-                data-precio="250"
-                data-codigo="Code-05"
+                style={{ width: '13.3rem' }}
+                data-nombre='SX Vintage ST 57 Vintage'
+                data-precio='250'
+                data-codigo='Code-05'
               >
                 <section
                   className={`${styles.producto} ${styles.gridCuadradoProducto}`}
                 >
                   <Image
                     className={styles.imgProducto}
-                    src="/IMG/Productos-Img/SX Vintage ST 57 Vintage.png"
+                    src='/IMG/Productos-Img/SX Vintage ST 57 Vintage.png'
                     width={200}
                     height={200}
-                    alt="SX Vintage ST 57 Vintage.png"
+                    alt='SX Vintage ST 57 Vintage.png'
                   />
                   <h4 className={styles.h4}>
                     Producto: <span>SX Vintage ST 57 Vintage</span>
@@ -579,19 +562,19 @@ export default function Facturar() {
               <section
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
-                data-nombre="Bateria"
-                data-precio="473"
-                data-codigo="Code-04"
+                data-nombre='Bateria'
+                data-precio='473'
+                data-codigo='Code-04'
               >
                 <section
                   className={`${styles.producto} ${styles.gridCuadradoProducto}`}
                 >
                   <Image
                     className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Bateria.jpg"
+                    src='/IMG/Productos-Img/Bateria.jpg'
                     width={200}
                     height={200}
-                    alt="Bateria.jpg"
+                    alt='Bateria.jpg'
                   />
                   <h4 className={styles.h4}>
                     Producto: <span>Bateria</span>
@@ -608,19 +591,19 @@ export default function Facturar() {
               <section
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
-                data-nombre="Piano"
-                data-precio="760"
-                data-codigo="Code-03"
+                data-nombre='Piano'
+                data-precio='760'
+                data-codigo='Code-03'
               >
                 <section
                   className={`${styles.producto} ${styles.gridCuadradoProducto}`}
                 >
                   <Image
                     className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Piano.jpg"
+                    src='/IMG/Productos-Img/Piano.jpg'
                     width={200}
                     height={200}
-                    alt="Piano.jpg"
+                    alt='Piano.jpg'
                   />
                   <h4 className={styles.h4}>
                     Producto: <span>Piano</span>
@@ -637,19 +620,19 @@ export default function Facturar() {
               <section
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
-                data-nombre="Microfono"
-                data-precio="100"
-                data-codigo="Code-02"
+                data-nombre='Microfono'
+                data-precio='100'
+                data-codigo='Code-02'
               >
                 <section
                   className={`${styles.producto} ${styles.gridCuadradoProducto}`}
                 >
                   <Image
                     className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Microfono.jpg"
+                    src='/IMG/Productos-Img/Microfono.jpg'
                     width={200}
                     height={200}
-                    alt="Microfono.jpg"
+                    alt='Microfono.jpg'
                   />
                   <h4 className={styles.h4}>
                     Producto: <span>Microfono</span>
@@ -665,19 +648,19 @@ export default function Facturar() {
               <section
                 className={`producto ${styles.producto}`}
                 onClick={agregarElemento}
-                data-nombre="Trompeta"
-                data-precio="820"
-                data-codigo="Code-01"
+                data-nombre='Trompeta'
+                data-precio='820'
+                data-codigo='Code-01'
               >
                 <section
                   className={`${styles.producto} ${styles.gridCuadradoProducto}`}
                 >
                   <Image
                     className={styles.imgProducto}
-                    src="/IMG/Productos-Img/Trompeta.jpg"
+                    src='/IMG/Productos-Img/Trompeta.jpg'
                     width={200}
                     height={200}
-                    alt="Trompeta.jpg"
+                    alt='Trompeta.jpg'
                   />
                   <h4 className={styles.h4}>
                     Producto: <span>Trompeta</span>
@@ -705,7 +688,7 @@ export default function Facturar() {
               </thead>
               <tbody>
                 <ElementosTabla
-                  svg="/IMG/SVG/x-square.svg"
+                  svg='/IMG/SVG/x-square.svg'
                   elementos={elementos}
                   cantidad={cantidad}
                   setPrecioConIva={manejadorPrecioConIva}

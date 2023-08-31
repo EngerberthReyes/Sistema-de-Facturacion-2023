@@ -4,10 +4,14 @@ import styles from "./styles-factura.module.css";
 import { useSearchParams } from "next/navigation";
 
 const Factura = () => {
+
   const enrutador = useSearchParams();
   const cantidadTotal = enrutador.get("cantidadTotal");
   const totalConIva = enrutador.get("totalConIva");
   const totalSinIva = enrutador.get("totalSinIva");
+  /*const cedulaDeCliente = enrutador.get("cedulaDeCliente");
+  const nombreDeUsuario = enrutador.get("nombreDeUsuario");
+  const tipoDocumentacion = enrutador.get("tipoDocumentacion")*/
   const elementosUrl = enrutador.getAll("elementos");
   const elementos = elementosUrl
     ? JSON.parse(decodeURIComponent(elementosUrl))
@@ -23,7 +27,7 @@ const Factura = () => {
         <section className={styles.contenedorPrincipal}>
           <h1 className={`${styles.tituloH1} ${styles.h1}`}>Factura.</h1>
           <section className={styles.titulosContenedor}>
-            <h1 className={`${styles.titulo} ${styles.h1}`}>Cliente:</h1>
+            <h1 className={`${styles.titulo} ${styles.h1}`}>Cliente: {`El Cliente Aparecera Aquí Según su Numero de Cédula`}</h1>
             <h1 className={`${styles.titulo} ${styles.h1}`}>Cédula:</h1>
             <h1 className={`${styles.titulo} ${styles.h1}`}>
               Establecimiento: Porfiados &reg;

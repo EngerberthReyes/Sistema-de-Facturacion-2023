@@ -3,7 +3,7 @@
 import Image from "next/image";
 import head from "next/head";
 import style from "./styles-registrodecliente.module.css";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 
 export default function RegistroDeCliente() {
@@ -16,8 +16,10 @@ export default function RegistroDeCliente() {
 
   const enrutador = useRouter();
 
-  const onSubmit = handleSubmit((data) => {
-    console.log(data);
+  const onSubmit = handleSubmit((datos) => {
+    alert(JSON.stringify(
+        datos
+      ));
 
     reset();
 
@@ -29,7 +31,7 @@ export default function RegistroDeCliente() {
   };
 
   const clienteRegistrado = () => {
-    enrutador.push("/cliente-registrado");
+    enrutador.push(`/cliente-registrado`);
   };
 
   console.log(errors);
