@@ -213,7 +213,7 @@ const nombreDeUsuario = enrutadorValor.get('nombredeusuario').replace(/["']/g, '
         </section>
         <footer className={style.footer}>
           <p className={style.textoFooter}>
-            Sistema de Factuación. Versión 0.8 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 0.9 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>

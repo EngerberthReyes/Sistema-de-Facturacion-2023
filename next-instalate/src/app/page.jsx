@@ -80,7 +80,7 @@ enrutador.push(`/cliente-registrado?nombredeusuario=${JSON.stringify(
         </section>
         <footer className={styles.footer}>
           <p className={styles.textoFooter}>
-            Sistema de Factuación. Versión 0.8 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 0.9 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>
