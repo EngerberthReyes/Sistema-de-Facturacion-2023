@@ -22,6 +22,7 @@ export default function ClienteRegistrado() {
 const enrutadorValor = useSearchParams();
 const nombreDeUsuario = enrutadorValor.get("nombredeusuario");
 const nombreDeUsuarioDecodificado = JSON.parse(decodeURIComponent(nombreDeUsuario));
+const nombreDeUsarioPasado = nombreDeUsuario;
 const nombreUsuario = nombreDeUsuarioDecodificado.nombreUsuario;
 
   const onSubmit = handleSubmit((cedulacliente) => {
@@ -30,7 +31,8 @@ const nombreUsuario = nombreDeUsuarioDecodificado.nombreUsuario;
 
     enrutador.push(`/facturar?cedulacliente=${JSON.stringify(
         cedulacliente
-      )}&nombredeusuario=${JSON.stringify(nombreUsuario)}`);
+      )}&nombredeusuario=${JSON.stringify(nombreUsuario) || nombreDeUsarioPasado}`);
+       
   });
 
   const destruirSesion = () => {
