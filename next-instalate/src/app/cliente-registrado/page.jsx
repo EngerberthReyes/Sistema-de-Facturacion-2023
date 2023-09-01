@@ -19,34 +19,41 @@ export default function ClienteRegistrado() {
 
   const enrutador = useRouter();
 
-const enrutadorValor = useSearchParams();
-const nombreDeUsuario = enrutadorValor.get("nombredeusuario");
-const nombreDeUsuarioDecodificado = JSON.parse(decodeURIComponent(nombreDeUsuario));
-const nombreDeUsarioPasado = nombreDeUsuario;
-const nombreUsuario = nombreDeUsuarioDecodificado.nombreUsuario;
+  const enrutadorValor = useSearchParams();
+  const nombreDeUsuario = enrutadorValor.get("nombredeusuario");
+  const nombreDeUsuarioDecodificado = JSON.parse(
+    decodeURIComponent(nombreDeUsuario)
+  );
+  const nombreDeUsarioPasado = nombreDeUsuario;
+  const nombreUsuario = nombreDeUsuarioDecodificado.nombreUsuario;
 
   const onSubmit = handleSubmit((cedulacliente) => {
-
     reset();
 
-    enrutador.push(`/facturar?cedulacliente=${JSON.stringify(
+    enrutador.push(
+      `/facturar?cedulacliente=${JSON.stringify(
         cedulacliente
-      )}&nombredeusuario=${JSON.stringify(nombreUsuario) || nombreDeUsarioPasado}`);
-       
+      )}&nombredeusuario=${
+        JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
+      }`
+    );
   });
 
   const destruirSesion = () => {
     enrutador.push("/");
   };
 
-
   const nuevoCliente = (nombreDelUsuario, cedula) => {
-    enrutador.push(`/registro-de-cliente?nombredeusuario=${JSON.stringify(nombreUsuario) || nombreDeUsarioPasado}`);
+    enrutador.push(
+      `/registro-de-cliente?nombredeusuario=${
+        JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
+      }`
+    );
   };
 
   console.log(errors);
 
-    const [tipoDeCedula, setTipoDeCedula] = useState('V');
+  const [tipoDeCedula, setTipoDeCedula] = useState("V");
 
   const tipoDeCedulaFuncion = (event) => {
     setTipoDeCedula(event.target.value);
@@ -66,16 +73,13 @@ const nombreUsuario = nombreDeUsuarioDecodificado.nombreUsuario;
             </h1>
           </section>
           <section className={style.contenedorBotonesEnlace}>
-                                    <button className={style.botonUsuario}>
-                Usuario: {nombreUsuario || nombreDeUsarioPasado.replace(/["']/g, '')}
-                </button>
+            <button className={style.botonUsuario}>
+              Usuario:{" "}
+              {nombreUsuario || nombreDeUsarioPasado.replace(/["']/g, "")}
+            </button>
             <section>
-              <form
-                method="POST"
-                onSubmit={nuevoCliente}
-              >
-                <button
-                className={style.botonRegcliente}>
+              <form method="POST" onSubmit={nuevoCliente}>
+                <button className={style.botonRegcliente}>
                   ¿Nuevo Cliente?
                 </button>
               </form>
@@ -99,15 +103,18 @@ const nombreUsuario = nombreDeUsuarioDecodificado.nombreUsuario;
                     Nro de Cédula del Cliente: (8 Caracteres Min - Max)
                   </label>
                   <section className={style.contenedorCedulaInput}>
-                    <select 
-                         {...register("documentacion", {
+                    <select
+                      {...register("documentacion", {
                         required: {
                           value: true,
-                        }
+                        },
                       })}
-                    className={style.selecion} onChange={tipoDeCedulaFuncion} value={tipoDeCedula}>
-                      <option value='V'>V</option>
-                      <option value='E'>E</option>
+                      className={style.selecion}
+                      onChange={tipoDeCedulaFuncion}
+                      value={tipoDeCedula}
+                    >
+                      <option value="V">V</option>
+                      <option value="E">E</option>
                     </select>
                     <input
                       className={style.input}

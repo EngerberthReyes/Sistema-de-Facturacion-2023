@@ -4,8 +4,7 @@ import styles from "./styles-factura.module.css";
 import { useSearchParams, useRouter } from "next/navigation";
 
 const Factura = () => {
-
-  const enrutadorLink = useRouter()
+  const enrutadorLink = useRouter();
 
   const enrutador = useSearchParams();
   const cantidadTotal = enrutador.get("cantidadTotal");
@@ -13,19 +12,19 @@ const Factura = () => {
   const totalSinIva = enrutador.get("totalSinIva");
   const cedulaDeCliente = enrutador.get("cedulaDeCliente");
   const nombreDeUsuario = enrutador.get("nombreDeUsuario");
-  const tipoDocumentacion = enrutador.get("tipoDocumentacion")
+  const tipoDocumentacion = enrutador.get("tipoDocumentacion");
   const elementosUrl = enrutador.getAll("elementos");
   const elementos = elementosUrl
     ? JSON.parse(decodeURIComponent(elementosUrl))
     : [];
 
-    const finalizar = () => {
-
-
-enrutadorLink.push(`/cliente-registrado?nombredeusuario=${JSON.stringify(nombreDeUsuario) || nombreDeUsarioPasado}`)
-
-
-    }
+  const finalizar = () => {
+    enrutadorLink.push(
+      `/cliente-registrado?nombredeusuario=${
+        JSON.stringify(nombreDeUsuario) || nombreDeUsarioPasado
+      }`
+    );
+  };
 
   return (
     <>
@@ -37,8 +36,12 @@ enrutadorLink.push(`/cliente-registrado?nombredeusuario=${JSON.stringify(nombreD
         <section className={styles.contenedorPrincipal}>
           <h1 className={`${styles.tituloH1} ${styles.h1}`}>Factura.</h1>
           <section className={styles.titulosContenedor}>
-            <h1 className={`${styles.titulo} ${styles.h1}`}>Cliente: {`El Cliente Aparecera Aquí Según su Numero de Cédula`}</h1>
-            <h1 className={`${styles.titulo} ${styles.h1}`}>Cédula: {`${tipoDocumentacion} - ${cedulaDeCliente}`}</h1>
+            <h1 className={`${styles.titulo} ${styles.h1}`}>
+              Cliente: {`El Cliente Aparecera Aquí Según su Numero de Cédula`}
+            </h1>
+            <h1 className={`${styles.titulo} ${styles.h1}`}>
+              Cédula: {`${tipoDocumentacion} - ${cedulaDeCliente}`}
+            </h1>
             <h1 className={`${styles.titulo} ${styles.h1}`}>
               Establecimiento: Porfiados &reg;
             </h1>
@@ -128,7 +131,7 @@ enrutadorLink.push(`/cliente-registrado?nombredeusuario=${JSON.stringify(nombreD
             <h1 className={`${styles.tituloFactura} ${styles.h1}`}>
               Facturado Por: {nombreDeUsuario}
             </h1>
-                        <button className={styles.botonFactura} onClick={() => print()}>
+            <button className={styles.botonFactura} onClick={() => print()}>
               Imprimir Factura
             </button>
             <button className={styles.botonFactura} onClick={finalizar}>

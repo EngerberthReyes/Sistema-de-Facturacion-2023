@@ -167,13 +167,8 @@ const VentanaModal = ({
                 readOnly
               />
             </section>
-            <section
-            className={stylesModal.contenedorModalImagen}
-            >
-              <section
-              className={stylesModal.contenedorInternoImagen}
-
-              >
+            <section className={stylesModal.contenedorModalImagen}>
+              <section className={stylesModal.contenedorInternoImagen}>
                 <section
                   className={`${stylesModal.modalCabezera} ${stylesModal.modalCabezeraEditado}`}
                 >

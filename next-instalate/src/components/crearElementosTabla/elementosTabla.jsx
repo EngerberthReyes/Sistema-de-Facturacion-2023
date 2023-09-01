@@ -37,7 +37,7 @@ const ElementosTabla = ({
     setCantidad(cantidad);
 
     calcularPrecioTotal();
-  }, [cantidad, setCantidad, setPrecioConIva, setPrecioSinIva]);
+  }, [cantidad, setCantidad, setPrecioConIva, setPrecioSinIva, elementos, totalSinIva]);
 
   cantidad = elementos.reduce((acumuladoCantidad, elemento) => {
     return acumuladoCantidad + Number(elemento.cantidad);

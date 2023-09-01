@@ -89,8 +89,7 @@
 }
 
 .contenedorFormulario {
-  background: url(../IMG/Banner/Rosas.png) no-repeat center
-    center fixed;
+  background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
   background-size: cover;
   display: flex;
   position: absolute;

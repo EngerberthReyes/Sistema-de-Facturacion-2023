@@ -106,7 +106,7 @@ const VentanaModalEliminar = ({
                 fontSize: "1.2rem",
                 marginTop: ".5rem",
                 fontStyle: "italic",
-                textAlign: "justify"
+                textAlign: "justify",
               }}
             >
               Nota: Cada Vez Deseé Que Eliminar un Producto el Código de Este
@@ -119,7 +119,7 @@ const VentanaModalEliminar = ({
                 fontSize: "1.2rem",
                 marginTop: ".5rem",
                 fontStyle: "italic",
-                textAlign: "justify"
+                textAlign: "justify",
               }}
             >
               Se Le Agradece Eliminar Productos Desde Arriba Para Abajo, Ya Que

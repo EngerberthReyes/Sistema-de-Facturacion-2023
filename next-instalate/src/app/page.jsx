@@ -17,12 +17,11 @@ export default function Index() {
   const enrutador = useRouter();
 
   const onSubmit = handleSubmit((datosDeUsuario) => {
-
     reset();
 
-enrutador.push(`/cliente-registrado?nombredeusuario=${JSON.stringify(
-        datosDeUsuario
-      )}`);
+    enrutador.push(
+      `/cliente-registrado?nombredeusuario=${JSON.stringify(datosDeUsuario)}`
+    );
   });
 
   console.log(errors);

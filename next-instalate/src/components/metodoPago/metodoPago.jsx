@@ -13,7 +13,7 @@ const MetodoPago = ({
   quitarProducto,
   cedulaDeCliente,
   nombreDeUsuario,
-  tipoDocumentacion
+  tipoDocumentacion,
 }) => {
   const [checkboxSiChecked, setCheckboxSiChecked] = useState(false);
   const [checkboxNoChecked, setCheckboxNoChecked] = useState(false);
@@ -68,8 +68,8 @@ const MetodoPago = ({
   const enrutadorFactura = useRouter();
 
   const enrutador = () => {
-        enrutadorFactura.push(`/factura`);
-        
+    enrutadorFactura.push(`/factura`);
+
     enrutadorFactura.push(
       `/factura?elementos=${JSON.stringify(
         elementos
