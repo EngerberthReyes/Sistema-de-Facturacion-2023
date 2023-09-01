@@ -59,6 +59,9 @@ const nombreDeUsuario = enrutadorValor.get('nombredeusuario').replace(/["']/g, '
             <h1 className={style.tituloHeader}>Registro de Cliente</h1>
           </section>
           <section className={style.contenedorBotonesEnlace}>
+                          <button className={style.botonUsuario}>
+                Usuario: {nombreDeUsuario || nombreDeUsuarioPasado}
+                </button>
             <section>
               <form method="POST" onSubmit={clienteRegistrado}>
                 <button className={style.botonRegcliente}>

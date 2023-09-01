@@ -41,7 +41,7 @@ const nombreUsuario = nombreDeUsuarioDecodificado.nombreUsuario;
 
 
   const nuevoCliente = (nombreDelUsuario, cedula) => {
-    enrutador.push(`/registro-de-cliente?nombredeusuario=${JSON.stringify(nombreUsuario)}`);
+    enrutador.push(`/registro-de-cliente?nombredeusuario=${JSON.stringify(nombreUsuario) || nombreDeUsarioPasado}`);
   };
 
   console.log(errors);
@@ -66,14 +66,15 @@ const nombreUsuario = nombreDeUsuarioDecodificado.nombreUsuario;
             </h1>
           </section>
           <section className={style.contenedorBotonesEnlace}>
+                                    <button className={style.botonUsuario}>
+                Usuario: {nombreUsuario || nombreDeUsarioPasado.replace(/["']/g, '')}
+                </button>
             <section>
               <form
                 method="POST"
                 onSubmit={nuevoCliente}
               >
-                <button onClick={() =>
-                  nuevoCliente(nombreDelCliente, cedula)
-                }
+                <button
                 className={style.botonRegcliente}>
                   ¿Nuevo Cliente?
                 </button>

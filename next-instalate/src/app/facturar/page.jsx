@@ -36,8 +36,15 @@ const cedulaClienteDecodificado = JSON.parse(decodeURIComponent(cedulaCliente));
 const cedulaDeCliente = Number(cedulaClienteDecodificado.cedula).toLocaleString();
 const tipoDocumentacion = cedulaClienteDecodificado.documentacion;
 const nombreDelUsuario = cedulaClienteDecodificado.nombre;
+const nombreDeUsarioPasado = nombreDeUsuario;
 
   /* console.log(errors); */
+
+const volverRegistroCliente = () => {
+
+  enturador.push(`/cliente-registrado?nombredeusuario=${JSON.stringify(nombreDeUsuario) || nombreDelUsuario}`);
+
+}
 
   const detruirSesion = () => enturador.push('/');
 
@@ -353,6 +360,29 @@ const nombreDelUsuario = cedulaClienteDecodificado.nombre;
               </a>
               <ul className={styles.dropdown} id='menu'>
                 <li className={styles.dropdownLista}>
+                                  <a
+                    className={styles.dropdownLink}
+                    styleClienteRegistrado={{ textDecoration: 'none' }}
+                    onClick={volverRegistroCliente}
+                  >
+                    <Image
+                      width={20}
+                      height={20}
+                      alt='projects.svg'
+                      src='/IMG/SVG/projects.svg'
+                      className={styles.dropdownIcon}
+                    />
+                    <span
+                      className={styles.dropdownSpan}
+                      styleClienteRegistrado={{ color: 'rgb(184, 187, 191)' }}
+                    >
+                      <form method='POST' onSubmit={volverRegistroCliente}>
+                        <button className={styles.botonCerrarSesion}>
+                          Volver a Cliente Ya Registrado
+                        </button>
+                      </form>
+                    </span>
+                  </a>
                   <a
                     className={styles.dropdownLink}
                     styleClienteRegistrado={{ textDecoration: 'none' }}

@@ -1,9 +1,11 @@
 "use client";
 
 import styles from "./styles-factura.module.css";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 
 const Factura = () => {
+
+  const enrutadorLink = useRouter()
 
   const enrutador = useSearchParams();
   const cantidadTotal = enrutador.get("cantidadTotal");
@@ -16,6 +18,14 @@ const Factura = () => {
   const elementos = elementosUrl
     ? JSON.parse(decodeURIComponent(elementosUrl))
     : [];
+
+    const finalizar = () => {
+
+
+enrutadorLink.push(`/cliente-registrado?nombredeusuario=${JSON.stringify(nombreDeUsuario) || nombreDeUsarioPasado}`)
+
+
+    }
 
   return (
     <>
@@ -118,8 +128,11 @@ const Factura = () => {
             <h1 className={`${styles.tituloFactura} ${styles.h1}`}>
               Facturado Por: {nombreDeUsuario}
             </h1>
-            <button className={styles.botonFactura} onClick={() => print()}>
+                        <button className={styles.botonFactura} onClick={() => print()}>
               Imprimir Factura
+            </button>
+            <button className={styles.botonFactura} onClick={finalizar}>
+              Finalizar Facturación
             </button>
           </section>
         </section>
