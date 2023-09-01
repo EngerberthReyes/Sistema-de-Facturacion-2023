@@ -168,33 +168,14 @@ const VentanaModal = ({
               />
             </section>
             <section
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                width: "auto",
-              }}
+            className={stylesModal.contenedorModalImagen}
             >
               <section
-                style={{
-                  borderRadius: "0.5rem",
-                  display: "flex",
-                  padding: "1rem",
-                  width: "87.6vw",
-                  justifyContent: "center",
-                  flexDirection: "column",
-                  boxShadow: "0px 0px 0.7rem 0 #eeeeee36",
-                  alignItems: "center",
-                }}
+              className={stylesModal.contenedorInternoImagen}
+
               >
                 <section
-                  className={stylesModal.modalCabezera}
-                  style={{
-                    padding: "0px 0 10px 0px",
-                    fontSize: "26px",
-                    width: "65rem",
-                  }}
+                  className={`${stylesModal.modalCabezera} ${stylesModal.modalCabezeraEditado}`}
                 >
                   <h1 className={stylesModal.tituloModal}>
                     {nombreImagen
@@ -217,19 +198,9 @@ const VentanaModal = ({
                   }}
                 />
                 <section
-                  className={stylesModal.modalCabezera}
-                  style={{
-                    padding: "0px 0px 10px",
-                    borderTop: "1px solid rgb(232, 232, 232)",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    marginTop: "10px",
-                    width: "65rem",
-                    marginBottom: "0",
-                    borderBottom: "none",
-                  }}
+                  className={`${stylesModal.modalCabezera} ${stylesModal.modalCabezeraEditadoDos}`}
                 >
-                  <p style={{ fontSize: "20px", color: "#eeeeee" }}>
+                  <p className={stylesModal.textoImagenTitulo}>
                     El Tamano Apropiado Para la Imagen Debe Ser 200 x 200
                     Pixeles
                   </p>

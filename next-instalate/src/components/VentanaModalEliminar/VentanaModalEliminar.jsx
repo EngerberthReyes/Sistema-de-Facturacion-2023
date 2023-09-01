@@ -27,7 +27,7 @@ const VentanaModalEliminar = ({
           style={{
             boxShadow:
               "#eeeeee36 0.5rem 0.5rem 1rem, #eeeeee36 -0.5em -0.5rem 1rem",
-            width: "70vw",
+            width: "90vw",
             overflowY: "hidden",
             overflowX: "hidden",
           }}
@@ -106,6 +106,7 @@ const VentanaModalEliminar = ({
                 fontSize: "1.2rem",
                 marginTop: ".5rem",
                 fontStyle: "italic",
+                textAlign: "justify"
               }}
             >
               Nota: Cada Vez Deseé Que Eliminar un Producto el Código de Este
@@ -118,6 +119,7 @@ const VentanaModalEliminar = ({
                 fontSize: "1.2rem",
                 marginTop: ".5rem",
                 fontStyle: "italic",
+                textAlign: "justify"
               }}
             >
               Se Le Agradece Eliminar Productos Desde Arriba Para Abajo, Ya Que

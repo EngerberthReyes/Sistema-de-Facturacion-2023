@@ -18,25 +18,19 @@ export default function ClienteRegistrado() {
   } = useForm();
 
   const enrutador = useRouter();
-{/*
+
 const enrutadorValor = useSearchParams();
 const nombreDeUsuario = enrutadorValor.get("nombredeusuario");
 const nombreDeUsuarioDecodificado = JSON.parse(decodeURIComponent(nombreDeUsuario));
 const nombreUsuario = nombreDeUsuarioDecodificado.nombreUsuario;
-*/}
+
   const onSubmit = handleSubmit((cedulacliente) => {
-   alert(JSON.stringify(
-        cedulacliente
-      ));
 
     reset();
-        enrutador.push(`/facturar`);
-{/*
-    enrutador.push(`/facturar ?cedulacliente=${JSON.stringify(
+
+    enrutador.push(`/facturar?cedulacliente=${JSON.stringify(
         cedulacliente
       )}&nombredeusuario=${JSON.stringify(nombreUsuario)}`);
-      */}
-       
   });
 
   const destruirSesion = () => {
@@ -44,8 +38,8 @@ const nombreUsuario = nombreDeUsuarioDecodificado.nombreUsuario;
   };
 
 
-  const nuevoCliente = () => {
-    enrutador.push(`/registro-de-cliente`);
+  const nuevoCliente = (nombreDelUsuario, cedula) => {
+    enrutador.push(`/registro-de-cliente?nombredeusuario=${JSON.stringify(nombreUsuario)}`);
   };
 
   console.log(errors);
@@ -70,13 +64,15 @@ const nombreUsuario = nombreDeUsuarioDecodificado.nombreUsuario;
             </h1>
           </section>
           <section className={style.contenedorBotonesEnlace}>
-            <button className={style.botonUsuario}>Usuario: {/*{nombreUsuario || nombreDeUsuario}*/}</button>
             <section>
               <form
                 method="POST"
                 onSubmit={nuevoCliente}
               >
-                <button className={style.botonRegcliente}>
+                <button onClick={() =>
+                  nuevoCliente(nombreDelCliente, cedula)
+                }
+                className={style.botonRegcliente}>
                   ¿Nuevo Cliente?
                 </button>
               </form>

@@ -28,14 +28,15 @@ export default function Facturar() {
   } = useForm();
 
   const enturador = useRouter();
-/*
+
 const enrutadorValor = useSearchParams();
 const nombreDeUsuario = enrutadorValor.get('nombredeusuario').replace(/["']/g, '');
 const cedulaCliente = enrutadorValor.get('cedulacliente');
 const cedulaClienteDecodificado = JSON.parse(decodeURIComponent(cedulaCliente));
 const cedulaDeCliente = Number(cedulaClienteDecodificado.cedula).toLocaleString();
 const tipoDocumentacion = cedulaClienteDecodificado.documentacion;
-*/
+const nombreDelUsuario = cedulaClienteDecodificado.nombre;
+
   /* console.log(errors); */
 
   const detruirSesion = () => enturador.push('/');
@@ -381,9 +382,9 @@ const tipoDocumentacion = cedulaClienteDecodificado.documentacion;
           </nav>
         </header>
         <section className={styles.contenedorPosteriorDatos}>
-          <h2 className={styles.tituloPosterior}>Usuario: {/*{nombreDeUsuario}*/}</h2>
-          <h2 className={styles.tituloPosterior}>Cliente: {`El Cliente Aparecera Aquí Según su Numero de Cédula`}</h2>
-          <h2 className={styles.tituloPosterior}>C.I - Cliente: {/* {`${tipoDocumentacion} - ${cedulaDeCliente}`}*/}</h2>
+          <h2 className={styles.tituloPosterior}>Usuario: {nombreDeUsuario || nombreDelUsuario}</h2>
+          <h2 className={styles.tituloPosterior}>Cliente: {`Aparecera Según su Numero de Cédula`}</h2>
+          <h2 className={styles.tituloPosterior}>C.I - Cliente: {`${tipoDocumentacion} - ${cedulaDeCliente}`}</h2>
         </section>
         <section className={styles.contenedorPosteriorFecha}>
           <h2 className={styles.tituloPosterior}>
@@ -710,6 +711,9 @@ const tipoDocumentacion = cedulaClienteDecodificado.documentacion;
               totalSinIva={precioSinIva}
               cantidadTotal={cantidad}
               elementos={elementos}
+              cedulaDeCliente={cedulaDeCliente}
+              nombreDeUsuario={nombreDeUsuario}
+              tipoDocumentacion={tipoDocumentacion}
             />
           </article>
         </section>

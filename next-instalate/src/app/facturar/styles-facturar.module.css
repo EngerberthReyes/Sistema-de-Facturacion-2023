@@ -692,11 +692,69 @@
   display: none;
 }
 
+.contenedorModalImagen {
+                  display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+
+}
+
+.contenedorInternoImagen {
+      border-radius: 0.5rem;
+    display: flex;
+    padding: 1rem;
+    width: 87.6vw;
+    justify-content: center;
+    flex-direction: column;
+    box-shadow: rgba(238, 238, 238, 0.21) 0px 0px 0.7rem 0px;
+    align-items: center;
+}
+
+.textoImagenTitulo {
+
+  font-size: 20px;
+  color: #eeeeee;
+}
+
+.modalCabezeraEditado {
+
+                    padding: 0px 0 10px 0px;
+                    font-size: 26px;
+                    width: 65rem;
+            
+}
+.modalCabezeraEditadoDos{
+                    padding: 0px 0px 10px;
+                    border-top: 1px solid rgb(232, 232, 232);
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-top: 10px;
+                    width: 65rem;
+                    margin-bottom: 0;
+                    border-bottom: none;
+}
+
 @media screen and (max-width: 1260px) {
   .contenedorPrincipal {
     display: flex;
     flex-wrap: wrap;
     overflow-y: scroll;
+  }
+  .contenedorInternoImagen {
+                     width: auto;
+  }
+  .modalCabezeraEditado, .modalCabezeraEditadoDos {
+    width: auto;
+    flex-wrap: wrap;
+  }
+
+  .tituloModal {
+    text-align: center;
+  }
+
+  .textoImagenTitulo {
+    text-align: center;
   }
 
   .marcoProducto {

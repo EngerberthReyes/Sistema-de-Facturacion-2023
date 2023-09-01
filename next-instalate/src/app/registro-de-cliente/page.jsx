@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import head from "next/head";
+import { useState } from "react";
 import style from "./styles-registrodecliente.module.css";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -14,6 +15,8 @@ export default function RegistroDeCliente() {
     reset,
   } = useForm();
 
+const enrutadorValor = useSearchParams();
+const nombreDeUsuario = enrutadorValor.get('nombredeusuario').replace(/["']/g, '');
   const enrutador = useRouter();
 
   const onSubmit = handleSubmit((datos) => {
@@ -23,7 +26,9 @@ export default function RegistroDeCliente() {
 
     reset();
 
-    enrutador.push("/facturar");
+    enrutador.push(`/facturar?cedulacliente=${JSON.stringify(
+        datos
+      )}&nombredeusuario=${JSON.stringify(nombreDeUsuario)}`);
   });
 
   const romperSesion = () => {
@@ -31,10 +36,16 @@ export default function RegistroDeCliente() {
   };
 
   const clienteRegistrado = () => {
-    enrutador.push(`/cliente-registrado`);
+    enrutador.push(`/cliente-registrado?nombredeusuario=${JSON.stringify(nombreDeUsuario)}`);
   };
 
   console.log(errors);
+
+      const [tipoDeCedula, setTipoDeCedula] = useState('V');
+
+  const tipoDeCedulaFuncion = (event) => {
+    setTipoDeCedula(event.target.value);
+  };
 
   return (
     <>
@@ -48,12 +59,6 @@ export default function RegistroDeCliente() {
             <h1 className={style.tituloHeader}>Registro de Cliente</h1>
           </section>
           <section className={style.contenedorBotonesEnlace}>
-            <button
-              className={style.botonUsuario}
-              href="./clienteregistrado.html"
-            >
-              Usuario:
-            </button>
             <section>
               <form method="POST" onSubmit={clienteRegistrado}>
                 <button className={style.botonRegcliente}>
@@ -126,9 +131,15 @@ export default function RegistroDeCliente() {
                     Nro de Cédula del Cliente: (8 Caracteres Min - Max)
                   </label>
                   <section className={style.contenedorCedulaInput}>
-                    <select className={style.selecion}>
-                      <option>V</option>
-                      <option>E</option>
+                    <select 
+                         {...register("documentacion", {
+                        required: {
+                          value: true,
+                        }
+                      })}
+                    className={style.selecion} onChange={tipoDeCedulaFuncion} value={tipoDeCedula}>
+                      <option value='V'>V</option>
+                      <option value='E'>E</option>
                     </select>
                     <input
                       className={style.input}
