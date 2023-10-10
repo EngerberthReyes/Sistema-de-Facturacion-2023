@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import head from "next/head";
-import styles from "./styles-index.module.css";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import head from 'next/head';
+import styles from './styles-index.module.css';
+import { useRouter } from 'next/navigation';
+import { useForm } from 'react-hook-form';
+import { fetch } from '@/services/fetch.js';
 
 export default function Index() {
   const {
@@ -14,23 +14,30 @@ export default function Index() {
     reset,
   } = useForm();
 
-  const enrutador = useRouter();
+  const enturador = useRouter();
 
-  const onSubmit = handleSubmit((datosDeUsuario) => {
-    reset();
-
-    enrutador.push(
-      `/cliente-registrado?nombredeusuario=${JSON.stringify(datosDeUsuario)}`
-    );
+  const enviar = handleSubmit(async (datosDeUsuario) => {
+    (async () => {
+      const respuesta = await fetch({
+        url: 'http://localhost:3000/api/usuario',
+        method: 'POST',
+        body: { nombre: datosDeUsuario },
+      });
+      if (respuesta) {
+        enturador.push(
+          `/cliente-registrado?nombredeusuario=${JSON.stringify(
+            datosDeUsuario
+          )}`
+        );
+      }
+    })();
   });
-
-  console.log(errors);
 
   return (
     <>
       <head>
         <title>Inicio de Usuario - Sistema de Facturación</title>
-        <link rel="favicon" href="./favicon.ico" type="image/ico" />
+        <link rel='favicon' href='./favicon.ico' type='image/ico' />
       </head>
       <body className={styles.body}>
         <header className={styles.cabezera}>
@@ -40,31 +47,31 @@ export default function Index() {
         </header>
         <section className={styles.contenedorGeneral}>
           <section className={styles.contenedorInicio}>
-            <form method="POST" onSubmit={onSubmit}>
+            <form onSubmit={enviar}>
               <section className={styles.contenedorFormulario}>
                 <section className={styles.contenedorInputs}>
                   <h1 className={styles.titulo}>Iniciar Usuario</h1>
-                  <label className={styles.label} htmlFor="Nombre">
+                  <label className={styles.label} htmlFor='Nombre'>
                     Nombre de Usuario
                   </label>
                   <input
-                    {...register("nombreUsuario", {
+                    {...register('nombre_de_usuario', {
                       required: {
                         value: true,
-                        message: "El Nombre de Usuario es Requerido",
+                        message: 'El Nombre de Usuario es Requerido',
                       },
                       minLength: {
                         value: 2,
                         message:
-                          "El Nombre de Usuario Debe Tener Como Minimo 2 Caracteres",
+                          'El Nombre de Usuario Debe Tener Como Minimo 2 Caracteres',
                       },
                     })}
                     className={styles.input}
-                    id="Nombre"
-                    type="text"
-                    placeholder="Introduzca Su Nombre de Usuario"
+                    id='nombreUsuario'
+                    type='text'
+                    placeholder='Introduzca Su Nombre de Usuario'
                   />
-                  {errors.nombreUsuario && (
+                  {errors.nombre_de_usuario && (
                     <p className={styles.errorInput}>
                       {errors.nombreUsuario.message}
                     </p>
@@ -79,7 +86,7 @@ export default function Index() {
         </section>
         <footer className={styles.footer}>
           <p className={styles.textoFooter}>
-            Sistema de Factuación. Versión 0.9 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 1.0 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>

@@ -8,6 +8,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import Link from "next/link";
+import { fetch } from "@/services/fetch.js";
 
 export default function ClienteRegistrado() {
   const {
@@ -25,18 +26,43 @@ export default function ClienteRegistrado() {
     decodeURIComponent(nombreDeUsuario)
   );
   const nombreDeUsarioPasado = nombreDeUsuario;
-  const nombreUsuario = nombreDeUsuarioDecodificado.nombreUsuario;
+  const nombreUsuario = nombreDeUsuarioDecodificado.nombre_de_usuario;
 
-  const onSubmit = handleSubmit((cedulacliente) => {
-    reset();
+  const [numeroCedula, setNumeroCedula] = useState();
+  const [fetchComponents, setFetchComponents] = useState({});
+  const [mensajeErrorBase, setMensajeErrorBase] = useState("La Cedula Ingresada No Esta Registrada En La Base de Datos");
+  const [swicth, setSwicth] = useState(false);
 
-    enrutador.push(
-      `/facturar?cedulacliente=${JSON.stringify(
-        cedulacliente
-      )}&nombredeusuario=${
-        JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
-      }`
-    );
+  useEffect(() => {
+    (async () => {
+      const respuesta = await fetch({
+        url: "http://localhost:3000/api/cliente",
+      });
+      if (respuesta) {
+        setFetchComponents(respuesta.results);
+          console.log(fetchComponents)
+      }
+    })();
+  }, []);
+
+  const onSubmit = handleSubmit(async (cedulacliente) => {
+    const { cedula } = cedulacliente;
+    setNumeroCedula(Number(cedula));
+    if ((Object.keys(fetchComponents).length !== 0) && fetchComponents.some((obj) => obj.cedula_de_cliente === numeroCedula)) {
+      enrutador.push(
+        `/facturar?cedulacliente=${JSON.stringify(
+          cedulacliente
+        )}&nombredeusuario=${
+          JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
+        }`
+      );
+    } else {
+      setSwicth(true)
+
+    setTimeout(() => {
+      setSwicth(false)
+    }, 2500);
+    }
   });
 
   const destruirSesion = () => {
@@ -74,8 +100,7 @@ export default function ClienteRegistrado() {
           </section>
           <section className={style.contenedorBotonesEnlace}>
             <button className={style.botonUsuario}>
-              Usuario:{" "}
-              {nombreUsuario || nombreDeUsarioPasado.replace(/["']/g, "")}
+              Usuario: {nombreUsuario || nombreDeUsarioPasado.replace(/["']/g, "")}
             </button>
             <section>
               <form method="POST" onSubmit={nuevoCliente}>
@@ -140,7 +165,14 @@ export default function ClienteRegistrado() {
                     />
                   </section>
                   {errors.cedula && (
-                    <p className={style.errorInput}>{errors.cedula.message}</p>
+                    <p className={style.errorInput}>
+                      {errors.cedula.message || mensajeErrorBase}
+                    </p>
+                  )}
+                  {swicth &&(
+                    <p className={style.errorInput} style={{ marginTop: "0.5rem" }}>
+                      {mensajeErrorBase}
+                    </p>
                   )}
                   <section className={style.contenedorBotonFormulario}>
                     <button
@@ -156,7 +188,7 @@ export default function ClienteRegistrado() {
         </section>
         <footer className={style.footer}>
           <p className={style.textoFooter}>
-            Sistema de Factuación. Versión 0.9 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 1.0 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>

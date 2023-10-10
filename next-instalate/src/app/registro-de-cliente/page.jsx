@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import head from "next/head";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import style from "./styles-registrodecliente.module.css";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { fetch } from "@/services/fetch.js";
 
 export default function RegistroDeCliente() {
   const {
@@ -16,22 +17,44 @@ export default function RegistroDeCliente() {
   } = useForm();
 
   const enrutadorValor = useSearchParams();
-  const nombreDeUsuario = enrutadorValor
-    .get("nombredeusuario")
-    .replace(/["']/g, "");
+  const nombreDeUsuario = enrutadorValor.get("nombredeusuario").replace(/[/"]/g, '');
   const enrutador = useRouter();
 
-  const onSubmit = handleSubmit((datos) => {
-    alert(JSON.stringify(datos));
+  const [fetchComponents, setFetchComponents] = useState([]);
+  const [cedulaXD, setNumeroCedula] = useState();
+const recogerUsuario = (cedula) => {
 
-    reset();
+  if (cedula === cedulaXD) {
+    console.log("ya existes mamon");
+    return false;
+  } else {
+    return true;
+  }
+};
 
-    enrutador.push(
-      `/facturar?cedulacliente=${JSON.stringify(
-        datos
-      )}&nombredeusuario=${JSON.stringify(nombreDeUsuario)}`
-    );
-  });
+const onSubmit = handleSubmit(async (datos) => {
+  (async () => {
+    const respuesta = await fetch({
+      url: "http://localhost:3000/api/cliente",
+      method: "POST",
+      body: { clienteDatos: datos },
+    });
+    const { cedula } = datos;
+    setNumeroCedula(cedula);
+
+    const hola = recogerUsuario(cedula)
+
+    if (hola) {
+      enrutador.push(
+        `/facturar?cedulacliente=${JSON.stringify(
+          datos
+        )}&nombredeusuario=${JSON.stringify(nombreDeUsuario)}`
+      );
+    } else {
+      console.log("persona no registrada", cedula);
+    }
+  })();
+});
 
   const romperSesion = () => {
     enrutador.push("/");
@@ -220,7 +243,7 @@ export default function RegistroDeCliente() {
         </section>
         <footer className={style.footer}>
           <p className={style.textoFooter}>
-            Sistema de Factuación. Versión 0.9 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 1.0 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>

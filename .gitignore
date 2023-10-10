@@ -1,1 +1,3 @@
 /script_interactivo/node_modules/
+.env
+.env.example

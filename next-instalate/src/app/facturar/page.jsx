@@ -17,6 +17,7 @@ import {
 import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { useRouter, useSearchParams } from "next/navigation";
+import { fetch } from "@/services/fetch.js";
 
 export default function Facturar() {
   const {
@@ -29,10 +30,11 @@ export default function Facturar() {
 
   const enturador = useRouter();
 
+
   const enrutadorValor = useSearchParams();
   const nombreDeUsuario = enrutadorValor
     .get("nombredeusuario")
-    .replace(/["']/g, "");
+    .replace(/[""]/g, '');
   const cedulaCliente = enrutadorValor.get("cedulacliente");
   const cedulaClienteDecodificado = JSON.parse(
     decodeURIComponent(cedulaCliente)
@@ -43,6 +45,36 @@ export default function Facturar() {
   const tipoDocumentacion = cedulaClienteDecodificado.documentacion;
   const nombreDelUsuario = cedulaClienteDecodificado.nombre;
   const nombreDeUsarioPasado = nombreDeUsuario;
+
+  const [fetchComponents, setFetchComponents] = useState([]);
+  const [nombreCliente, setNombreCliente] = useState('');
+  const [apellidoCliente, setApellidoCliente] = useState('')
+
+  const recogerUsuario = (cedula) => {
+
+    console.log("se esta ejecutando", cedula)
+    return cedula.find(
+      (cedula) => cedula.cedula_de_cliente === Number(cedulaClienteDecodificado.cedula)
+    );
+  };
+
+  useEffect(() => {
+    (async () => {
+      const resp = await fetch({ url: 'http://localhost:3000/api/cliente' });
+      if (resp) {
+        console.log("esto es de este", resp.results)
+        setFetchComponents(resp.results);
+        console.log(resp.results);
+
+        const usuario = recogerUsuario(resp.results);
+        if (usuario) {
+          setNombreCliente(usuario.nombre);
+          setApellidoCliente(usuario.apellido);
+          console.log(usuario.nombre);
+        }
+      }
+    })();
+  }, []);
 
   /* console.log(errors); */
 
@@ -424,7 +456,7 @@ export default function Facturar() {
             Usuario: {nombreDeUsuario || nombreDelUsuario}
           </h2>
           <h2 className={styles.tituloPosterior}>
-            Cliente: {`Aparecera Según su Numero de Cédula`}
+            Cliente: {`${nombreCliente} ${apellidoCliente}`}
           </h2>
           <h2 className={styles.tituloPosterior}>
             C.I - Cliente: {`${tipoDocumentacion} - ${cedulaDeCliente}`}
