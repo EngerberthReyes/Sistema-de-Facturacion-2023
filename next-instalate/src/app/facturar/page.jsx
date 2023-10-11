@@ -47,6 +47,7 @@ export default function Facturar() {
   const nombreDeUsarioPasado = nombreDeUsuario;
 
   const [fetchComponents, setFetchComponents] = useState([]);
+  const [a, setA] = useState([]);
   const [nombreCliente, setNombreCliente] = useState('');
   const [apellidoCliente, setApellidoCliente] = useState('')
 
@@ -292,7 +293,20 @@ export default function Facturar() {
   const [nuevaImagenEditada, setNuevaImagenEditada] = useState("");
 
   const agregarInformacionModal = (nombre, precio, imagen, nombreImagen) => {
+    
     const codigo = generarNuevoCodigo();
+
+    (async () => {
+      const respuesta = await fetch({
+        url: "http://localhost:3000/api/producto",
+        method: "POST",
+        body: { codigo: `Code-${codigo}`, nombreProducto: nombre, precioProducto: precio, nombreImagen: nombreImagen }
+      });
+      if (respuesta) {
+        setA(respuesta.results);
+          console.log("este es el de ventana", respuesta.results)
+      }
+    })();
 
     const nuevosProductos = {
       nombre: nombre,
@@ -304,6 +318,7 @@ export default function Facturar() {
 
     setAgregarProductos([...agregarProductos, nuevosProductos]);
   };
+
 
   const manejadorOrdenInverso = (index) => {
     setProductosInvertidos((elementosAnteriores) => {
@@ -600,7 +615,7 @@ export default function Facturar() {
                     Disco Vinilo [Original]
                   </p>
                   <p className={styles.TituloProducto}>
-                    Precio:<span>40 US$</span>
+                    Precio: <span>40 US$</span>
                   </p>
                   <p className={styles.TituloProducto}>
                     Codigo: <span>Code-06</span>

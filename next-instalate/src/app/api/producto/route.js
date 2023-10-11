@@ -7,7 +7,7 @@ import { client } from "@/libreria/pgAdmin.js";
 
 export async function GET(request) {
   const data = await client.query(
-    "SELECT codigo, nombre_de_producto, precio_de_producto, url_imagen FROM producto;"
+    "SELECT * FROM producto;"
   );
 
   const { rows, rowCount } = data;
@@ -21,11 +21,11 @@ export async function GET(request) {
 
 export async function POST(request) {
   const body = await request.json();
-  const { nombreProducto, precioProducto, imagenSrc } = body;
+  const { codigo, nombreProducto, precioProducto, nombreImagen } = body;
 
   const inserted = await client.query(
-    "INSERT INTO usuario(nombre_de_producto, precio_de_producto, url_imagen) VALUES($1, $2, 3$) RETURNING *;",
-    [nombreProducto, precioProducto, imagenSrc]
+    "INSERT INTO producto(codigo, nombre_de_producto, precio_de_producto, url_imagen) VALUES($1, $2, $3, $4) RETURNING *;",
+    [codigo, nombreProducto, precioProducto, nombreImagen]
   );
 
   console.log(inserted);
