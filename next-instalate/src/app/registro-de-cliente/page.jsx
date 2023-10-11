@@ -41,9 +41,9 @@ const onSubmit = handleSubmit(async (datos) => {
     const { cedula } = datos;
     setNumeroCedula(cedula);
 
-    const hola = recogerUsuario(cedula)
+    const valorRetornado = recogerUsuario(cedula)
 
-    if (hola) {
+    if (valorRetornado) {
       enrutador.push(
         `/facturar?cedulacliente=${JSON.stringify(
           datos

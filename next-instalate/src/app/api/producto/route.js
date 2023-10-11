@@ -7,7 +7,7 @@ import { client } from "@/libreria/pgAdmin.js";
 
 export async function GET(request) {
   const data = await client.query(
-    "SELECT * FROM producto;"
+    "SELECT codigo, nombre_de_producto, precio_de_producto, url_imagen FROM producto;"
   );
 
   const { rows, rowCount } = data;
@@ -31,4 +31,26 @@ export async function POST(request) {
   console.log(inserted);
 
   return Response.json(inserted.rows[0]);
+}
+
+export async function DELETE(request) {
+  const body = await request.json();
+  const { codigo } = body;
+
+  const data = await client.query(
+    "DELETE FROM producto WHERE codigo = $1",
+    [codigo]
+  );
+
+  const rowCount = data.rowCount;
+
+  if (rowCount > 0) {
+    return new Response(JSON.stringify({ message: "Delete successful" }), {
+      headers: { "Content-Type": "application/json" },
+    });
+  } else {
+    return new Response(JSON.stringify({ message: "Delete failed" }), {
+      headers: { "Content-Type": "application/json" },
+    });
+  }
 }

@@ -291,10 +291,11 @@ export default function Facturar() {
   const [productosInvertidos, setProductosInvertidos] = useState([]);
   const [nombreImagenEditada, setNombreImagenEditada] = useState("");
   const [nuevaImagenEditada, setNuevaImagenEditada] = useState("");
-
+  const [codigoEliminar, setCodigoEliminar] = useState();
   const agregarInformacionModal = (nombre, precio, imagen, nombreImagen) => {
     
     const codigo = generarNuevoCodigo();
+    setCodigoEliminar(codigo);
 
     (async () => {
       const respuesta = await fetch({
@@ -303,7 +304,6 @@ export default function Facturar() {
         body: { codigo: `Code-${codigo}`, nombreProducto: nombre, precioProducto: precio, nombreImagen: nombreImagen }
       });
       if (respuesta) {
-        setA(respuesta.results);
           console.log("este es el de ventana", respuesta.results)
       }
     })();
@@ -353,8 +353,19 @@ export default function Facturar() {
 
   const productosElementosInvertidos = [...agregarProductos].reverse();
 
-  const manejadorInformacionEliminar = (valor, index) => {
+  const manejadorInformacionEliminar = async (valor, index) => {
     if (valor === "Si") {
+      (async () => {
+      const respuestaEliminar = await fetch({
+        url: "http://localhost:3000/api/producto",
+        method: "DELETE",
+        body: { codigo: `Code-${codigoEliminar}` }
+      });
+      if (respuestaEliminar) {
+          console.log("El Producto Se Ha Eliminado Con Exito")
+      }
+    })();
+
       quitarProductoInventario(index);
     }
 
