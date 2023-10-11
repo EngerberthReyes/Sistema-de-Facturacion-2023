@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import stylesModal from "../../app/facturar/styles-facturar.module.css";
 import styleInputs from "../../app/cliente-registrado/styles-clienteregistrado.module.css";
+import { fecth } from "@/services/fecth.js";
 
 const VentanaModal = ({
   estadoModal,
@@ -14,9 +15,24 @@ const VentanaModal = ({
   const [precioProducto, setPrecioProducto] = useState(0);
   const [nombreImagen, setNombreImagen] = useState("");
   const [imagen, setImagen] = useState();
+  const [fetchComponents, setFetchComponents] = useState({});
 
-  const manejadorInformacion = (event) => {
+  const manejadorInformacion = async (event) => {
     event.preventDefault();
+
+      useEffect(() => {
+    (async () => {
+      const respuesta = await fetch({
+        url: "http://localhost:3000/api/producto",
+        method: "POST",
+        body: { nombreProducto: nombreProducto, precioProducto: precioProducto, imagenSrc: imagen }
+      });
+      if (respuesta) {
+        setFetchComponents(respuesta.results);
+          console.log(fetchComponents)
+      }
+    })();
+  }, []);
 
     onSubmit(nombreProducto, precioProducto, imagen, nombreImagen);
     setNombreProducto("X Producto");
@@ -24,6 +40,9 @@ const VentanaModal = ({
     setImagen("");
     setNombreImagen("");
     modificadorEstadoModal(false);
+
+
+
   };
 
   const cambiarNombre = (event) => {

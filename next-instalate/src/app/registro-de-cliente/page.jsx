@@ -19,13 +19,12 @@ export default function RegistroDeCliente() {
   const enrutadorValor = useSearchParams();
   const nombreDeUsuario = enrutadorValor.get("nombredeusuario").replace(/[/"]/g, '');
   const enrutador = useRouter();
-
   const [fetchComponents, setFetchComponents] = useState([]);
-  const [cedulaXD, setNumeroCedula] = useState();
+  const [cedulaCliente, setNumeroCedula] = useState();
 const recogerUsuario = (cedula) => {
 
-  if (cedula === cedulaXD) {
-    console.log("ya existes mamon");
+  if (cedula === cedulaCliente) {
+    console.log("Este Cliente esta registrado");
     return false;
   } else {
     return true;
