@@ -47,7 +47,6 @@ export default function Facturar() {
   const nombreDeUsarioPasado = nombreDeUsuario;
 
   const [fetchComponents, setFetchComponents] = useState([]);
-  const [a, setA] = useState([]);
   const [nombreCliente, setNombreCliente] = useState('');
   const [apellidoCliente, setApellidoCliente] = useState('')
 
@@ -816,6 +815,8 @@ export default function Facturar() {
               cedulaDeCliente={cedulaDeCliente}
               nombreDeUsuario={nombreDeUsuario}
               tipoDocumentacion={tipoDocumentacion}
+              nombreCliente={nombreCliente}
+              apellidoCliente={apellidoCliente}
             />
           </article>
         </section>

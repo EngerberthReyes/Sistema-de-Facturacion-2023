@@ -14,6 +14,8 @@ const MetodoPago = ({
   cedulaDeCliente,
   nombreDeUsuario,
   tipoDocumentacion,
+  nombreCliente,
+  apellidoCliente
 }) => {
   const [checkboxSiChecked, setCheckboxSiChecked] = useState(false);
   const [checkboxNoChecked, setCheckboxNoChecked] = useState(false);
@@ -73,7 +75,7 @@ const MetodoPago = ({
     enrutadorFactura.push(
       `/factura?elementos=${JSON.stringify(
         elementos
-      )}&cantidadTotal=${cantidadTotal}&totalConIva=${totalConIva}&totalSinIva=${totalSinIva}&cedulaDeCliente=${cedulaDeCliente}&nombreDeUsuario=${nombreDeUsuario}&tipoDocumentacion=${tipoDocumentacion}`
+      )}&cantidadTotal=${cantidadTotal}&totalConIva=${totalConIva}&totalSinIva=${totalSinIva}&cedulaDeCliente=${cedulaDeCliente}&nombreCliente=${nombreCliente}&apellidoCliente=${apellidoCliente}&nombreDeUsuario=${nombreDeUsuario}&tipoDocumentacion=${tipoDocumentacion}`
     );
   };
 

@@ -2,6 +2,8 @@
 
 import styles from "../../app/facturar/styles-facturar.module.css";
 import Image from "next/image";
+import { useState } from 'react';
+import { fetch } from "@/services/fetch.js" 
 
 const CrearProducto = ({
   agregarElemento,
@@ -12,14 +14,34 @@ const CrearProducto = ({
   palancaModalEliminar,
   manejadorInformacionEliminar,
 }) => {
+
+  const [datosCompletos, setDatosCompletos] = useState([])
+
+  const recogerTodosLosDatos = (datos) => {
+
+    console.log(datos)
+  }
+
+    (async () => {
+      const resp = await fetch({ url: 'http://localhost:3000/api/producto' });
+      if (resp){
+
+        const datosRecibidos = recogerTodosLosDatos(resp.results);
+        if (datosRecibidos) {
+          setDatosCompletos(datosRecibidos);
+        }
+      }
+    })();
+
+
   return (
     <>
-      {productosElementosInvertidos.map((producto, index) => (
+      {productosElementosInvertidos.map((datosCompletos, index) => (
         <section
           className={`producto ${styles.producto}`}
-          data-nombre={producto.nombre}
-          data-precio={producto.precio}
-          data-codigo={`Code-${producto.codigo}`}
+          data-nombre={datosCompletos.nombre}
+          data-precio={datosCompletos.precio}
+          data-codigo={`Code-${datosCompletos.codigo}`}
           onClick={(event) => {
             agregarElemento(event);
             manejadorOrdenInverso(index);
@@ -32,29 +54,29 @@ const CrearProducto = ({
             <Image
               className={styles.imgProducto}
               src={
-                producto.imagen
-                  ? URL.createObjectURL(producto.imagen)
+                datosCompletos.imagen
+                  ? URL.createObjectURL(datosCompletos.imagen)
                   : "/PatronMas.png"
               }
               alt={
-                producto.nombreImagen ? producto.nombreImagen : "PatronMas.png"
+                datosCompletos.nombreImagen ? datosCompletos.nombreImagen : "PatronMas.png"
               }
               title={
-                producto.nombreImagen
-                  ? producto.nombreImagen
+                datosCompletos.nombreImagen
+                  ? datosCompletos.nombreImagen
                   : "Imagen Por Defecto."
               }
               width={200}
               height={200}
             />
             <h4 className={styles.h4}>
-              Producto: <span> {producto.nombre}</span>
+              Producto: <span> {datosCompletos.nombre}</span>
             </h4>
             <p className={styles.TituloProducto}>
-              Precio: <span> {`${producto.precio} US$`}</span>
+              Precio: <span> {`${datosCompletos.precio} US$`}</span>
             </p>
             <p className={styles.TituloProducto}>
-              Código: <span> {`Code-${producto.codigo}`}</span>
+              Código: <span> {`Code-${datosCompletos.codigo}`}</span>
             </p>
             <button
               className={styles.botonQuitarProducto}

@@ -1,22 +1,31 @@
 "use client";
 
 import styles from "./styles-factura.module.css";
+import {useState, useEffect} from 'react';
 import { useSearchParams, useRouter } from "next/navigation";
+import { fetch } from "@/services/fetch.js";
 
 const Factura = () => {
   const enrutadorLink = useRouter();
-
   const enrutador = useSearchParams();
   const cantidadTotal = enrutador.get("cantidadTotal");
   const totalConIva = enrutador.get("totalConIva");
   const totalSinIva = enrutador.get("totalSinIva");
   const cedulaDeCliente = enrutador.get("cedulaDeCliente");
+  const nombreDeCliente = enrutador.get("nombreCliente");
+  const apellidoDeCliente = enrutador.get("apellidoCliente")
   const nombreDeUsuario = enrutador.get("nombreDeUsuario");
   const tipoDocumentacion = enrutador.get("tipoDocumentacion");
   const elementosUrl = enrutador.getAll("elementos");
   const elementos = elementosUrl
     ? JSON.parse(decodeURIComponent(elementosUrl))
     : [];
+  useEffect(() => {
+    (async () => {
+      const respFactura = await fetch({ url: 'http://localhost:3000/api/factura', method: 'POST', body: { datos: elementos, nombreCliente: nombreDeCliente,  nombreUsuario: nombreDeUsuario, cedulaCliente: cedulaDeCliente.replace(/\./g, "") } });
+    })();
+  }, []);
+
 
   const finalizar = () => {
     enrutadorLink.push(
@@ -37,7 +46,7 @@ const Factura = () => {
           <h1 className={`${styles.tituloH1} ${styles.h1}`}>Factura.</h1>
           <section className={styles.titulosContenedor}>
             <h1 className={`${styles.titulo} ${styles.h1}`}>
-              Cliente: {`El Cliente Aparecera Aquí Según su Numero de Cédula`}
+              Cliente: {`${nombreDeCliente} ${apellidoDeCliente}`}
             </h1>
             <h1 className={`${styles.titulo} ${styles.h1}`}>
               Cédula: {`${tipoDocumentacion} - ${cedulaDeCliente}`}
