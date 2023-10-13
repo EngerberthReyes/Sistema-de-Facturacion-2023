@@ -563,7 +563,9 @@
 }
 
 .tituloPosterior {
+  text-wrap: balance;
   color: #ffffff;
+  text-align: center;
   font-size: 1.6rem;
 }
 

@@ -291,7 +291,8 @@ export default function Facturar() {
   const [nombreImagenEditada, setNombreImagenEditada] = useState("");
   const [nuevaImagenEditada, setNuevaImagenEditada] = useState("");
   const [codigoEliminar, setCodigoEliminar] = useState();
-  const agregarInformacionModal = (nombre, precio, imagen, nombreImagen) => {
+
+  const agregarInformacionModal = async (nombre, precio, imagen, nombreImagen, imagenAgregada) => {
     
     const codigo = generarNuevoCodigo();
     setCodigoEliminar(codigo);
@@ -300,9 +301,10 @@ export default function Facturar() {
       const respuesta = await fetch({
         url: "http://localhost:3000/api/producto",
         method: "POST",
-        body: { codigo: `Code-${codigo}`, nombreProducto: nombre, precioProducto: precio, nombreImagen: nombreImagen }
+        body: { codigo: `Code-${codigo}`, nombreProducto: nombre, precioProducto: precio, nombreImagen: imagenAgregada ? `${imagenAgregada}` : `http://localhost:3000/_next/image?url=%2F${nombreImagen.replace("/", "")}&w=256&q=75` }
       });
       if (respuesta) {
+        console.log(imagen)
           console.log("este es el de ventana", respuesta.results)
       }
     })();
@@ -316,7 +318,8 @@ export default function Facturar() {
     };
 
     setAgregarProductos([...agregarProductos, nuevosProductos]);
-  };
+};
+
 
 
   const manejadorOrdenInverso = (index) => {

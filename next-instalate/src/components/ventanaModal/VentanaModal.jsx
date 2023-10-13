@@ -14,14 +14,16 @@ const VentanaModal = ({
   const [precioProducto, setPrecioProducto] = useState(0);
   const [nombreImagen, setNombreImagen] = useState("/PatronMas.png");
   const [imagen, setImagen] = useState();
+  const [imagenAgregada, setImagenAgregada] = useState();
 
   const manejadorInformacion = async (event) => {
     event.preventDefault();
 
-    onSubmit(nombreProducto, precioProducto, imagen, nombreImagen);
+    onSubmit(nombreProducto, precioProducto, imagen, nombreImagen, imagenAgregada);
     setNombreProducto("X Producto");
     setPrecioProducto(0);
     setImagen("");
+    setImagenAgregada("");
     setNombreImagen("/PatronMas.png");
     modificadorEstadoModal(false);
 
@@ -45,12 +47,19 @@ const VentanaModal = ({
     }
   };
 
+
+let obtenerImagenValor;
+
   const obtenerImagen = (event) => {
     const archivo = event.target.files[0];
     const nombreImage = archivo.name;
+
     setImagen(archivo);
     setNombreImagen(nombreImage);
-  };
+
+         obtenerImagenValor = archivo ? URL.createObjectURL(archivo) : "/PatronMas.png";
+    setImagenAgregada(obtenerImagenValor)
+      };
 
   return estadoModal ? (
     <form method="POST" onSubmit={manejadorInformacion}>
@@ -182,7 +191,7 @@ const VentanaModal = ({
                   </h1>
                 </section>
                 <Image
-                  src={imagen ? URL.createObjectURL(imagen) : "/PatronMas.png"}
+                  src={imagenAgregada ? imagenAgregada : "/PatronMas.png"}
                   alt={nombreImagen ? nombreImagen : "PatronMas.png"}
                   title={nombreImagen ? nombreImagen : "Imagen Por Defecto"}
                   layout="intrinsic"
