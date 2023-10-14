@@ -9,6 +9,7 @@ import { useForm } from "react-hook-form";
 import { fetch } from "@/services/fetch.js";
 
 export default function RegistroDeCliente() {
+
   const {
     register,
     handleSubmit,
@@ -18,13 +19,17 @@ export default function RegistroDeCliente() {
 
   const enrutadorValor = useSearchParams();
   const nombreDeUsuario = enrutadorValor.get("nombredeusuario").replace(/[/"]/g, '');
+  const cedulaClienteNuevo = enrutadorValor.get("cedulaclientenuevo");
+  const documentacionClienteNuevo = enrutadorValor.get("documentacionclientenuevo");
   const enrutador = useRouter();
   const [fetchComponents, setFetchComponents] = useState([]);
   const [cedulaCliente, setNumeroCedula] = useState();
+  const [mensajeErrorBase, setMensajeErrorBase] = useState("La Cédula Proporcionada Ya Está Registrada. Por favor, Proporcione Otra Cédula Para Continuar")
+  const [swicth, setSwicth] = useState(false);
+
 const recogerUsuario = (cedula) => {
 
   if (cedula === cedulaCliente) {
-    console.log("Este Cliente esta registrado");
     return false;
   } else {
     return true;
@@ -33,26 +38,31 @@ const recogerUsuario = (cedula) => {
 
 const onSubmit = handleSubmit(async (datos) => {
   (async () => {
-    const respuesta = await fetch({
-      url: "http://localhost:3000/api/cliente",
-      method: "POST",
-      body: { clienteDatos: datos },
-    });
-    const { cedula } = datos;
-    setNumeroCedula(cedula);
+  const respuesta = await fetch( {url: "http://localhost:3000/api/cliente",
+    method: "POST",
+    body: { clienteDatos: datos },
+  });
 
-    const valorRetornado = recogerUsuario(cedula)
+      })();
+  const { cedula } = datos;
+  setNumeroCedula(cedula);
 
-    if (valorRetornado) {
-      enrutador.push(
-        `/facturar?cedulacliente=${JSON.stringify(
-          datos
-        )}&nombredeusuario=${JSON.stringify(nombreDeUsuario)}`
-      );
-    } else {
-      console.log("persona no registrada", cedula);
-    }
-  })();
+  const valorRetornado = recogerUsuario(cedula);
+
+  if (valorRetornado) {
+    enrutador.push(
+      `/facturar?cedulacliente=${JSON.stringify(
+        datos
+      )}&nombredeusuario=${JSON.stringify(nombreDeUsuario)}`
+    );
+
+  } else {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    setSwicth(true);
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+    setSwicth(false);
+  }
+
 });
 
   const romperSesion = () => {
@@ -64,8 +74,6 @@ const onSubmit = handleSubmit(async (datos) => {
       `/cliente-registrado?nombredeusuario=${JSON.stringify(nombreDeUsuario)}`
     );
   };
-
-  console.log(errors);
 
   const [tipoDeCedula, setTipoDeCedula] = useState("V");
 
@@ -168,7 +176,7 @@ const onSubmit = handleSubmit(async (datos) => {
                       })}
                       className={style.selecion}
                       onChange={tipoDeCedulaFuncion}
-                      value={tipoDeCedula}
+                      value={documentacionClienteNuevo ? documentacionClienteNuevo : tipoDeCedula}
                     >
                       <option value="V">V</option>
                       <option value="E">E</option>
@@ -191,6 +199,7 @@ const onSubmit = handleSubmit(async (datos) => {
                             "La Cedula Debe Tener 8 Caracteres Numericos [Caracter Oficial]",
                         },
                       })}
+                      value={cedulaClienteNuevo ? cedulaClienteNuevo : undefined}
                       type="number"
                       id="Cedula"
                       placeholder="Ejem: 30434485"
@@ -198,6 +207,11 @@ const onSubmit = handleSubmit(async (datos) => {
                   </section>
                   {errors.cedula && (
                     <p className={style.errorInput}>{errors.cedula.message}</p>
+                  )}
+                  {swicth &&(
+                    <p className={style.errorInput} style={{ textAlign: 'center', marginBottom: '0.5rem', color: '#000000', borderRadius: '1rem', fontWeight: '773', outline: '0.2rem dashed #ed143d', background: 'rgb(255, 238, 17)' }}>
+                      {mensajeErrorBase}
+                    </p>
                   )}
 
                   <label className={style.label} for="Telefono">

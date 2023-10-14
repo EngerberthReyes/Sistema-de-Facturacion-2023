@@ -29,6 +29,7 @@ export default function ClienteRegistrado() {
   const nombreUsuario = nombreDeUsuarioDecodificado.nombre_de_usuario;
 
   const [numeroCedula, setNumeroCedula] = useState();
+  const [documentacion, setDocumentacion] = useState();
   const [fetchComponents, setFetchComponents] = useState({});
   const [mensajeErrorBase, setMensajeErrorBase] = useState("La Cedula Ingresada No Esta Registrada En La Base de Datos");
   const [swicth, setSwicth] = useState(false);
@@ -46,9 +47,10 @@ export default function ClienteRegistrado() {
   }, []);
 
   const onSubmit = handleSubmit(async (cedulacliente) => {
-    const { cedula } = cedulacliente;
+    const { cedula, documentacion } = cedulacliente;
     setNumeroCedula(Number(cedula));
-    if ((Object.keys(fetchComponents).length !== 0) && fetchComponents.some((obj) => obj.cedula_de_cliente === numeroCedula)) {
+    setDocumentacion(documentacion)
+    if ((Object.keys(fetchComponents).length !== 0) && fetchComponents.some((obj) => obj.cedula_de_cliente === numeroCedula && obj.nacionalidad === documentacion )) {
       enrutador.push(
         `/facturar?cedulacliente=${JSON.stringify(
           cedulacliente
@@ -57,10 +59,10 @@ export default function ClienteRegistrado() {
         }`
       );
     } else {
-      setSwicth(true)
-
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    setSwicth(true);
     setTimeout(() => {
-      setSwicth(false)
+      setSwicth(false);
     }, 2500);
     }
   });
@@ -70,11 +72,23 @@ export default function ClienteRegistrado() {
   };
 
   const nuevoCliente = (nombreDelUsuario, cedula) => {
+    if (numeroCedula) {
+    enrutador.push(
+      `/registro-de-cliente?nombredeusuario=${
+        JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
+      }&cedulaclientenuevo=${JSON.stringify(
+          numeroCedula
+        )}&documentacionclientenuevo=${JSON.stringify(documentacion)}`
+    );
+  } else {
+
     enrutador.push(
       `/registro-de-cliente?nombredeusuario=${
         JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
       }`
     );
+
+  }
   };
 
   console.log(errors);
