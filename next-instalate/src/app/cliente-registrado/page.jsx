@@ -78,7 +78,7 @@ export default function ClienteRegistrado() {
         JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
       }&cedulaclientenuevo=${JSON.stringify(
           numeroCedula
-        )}&documentacionclientenuevo=${JSON.stringify(documentacion)}`
+        )}&documentacionclientenuevo=${JSON.stringify(documentacion.replace(/[/"]/g, ''))}`
     );
   } else {
 

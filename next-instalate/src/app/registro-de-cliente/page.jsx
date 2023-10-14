@@ -26,6 +26,16 @@ export default function RegistroDeCliente() {
   const [cedulaCliente, setNumeroCedula] = useState();
   const [mensajeErrorBase, setMensajeErrorBase] = useState("La Cédula Proporcionada Ya Está Registrada. Por favor, Proporcione Otra Cédula Para Continuar")
   const [swicth, setSwicth] = useState(false);
+  const [extranjero, setExtranjero] = useState();
+  const [venezolano, setVenezolano] = useState();
+
+useEffect(() => {
+
+setExtranjero(documentacionClienteNuevo === "E" ? "E" : "E");
+    setVenezolano(documentacionClienteNuevo === "V" ? "V" : "V");
+},[])
+  
+
 
 const recogerUsuario = (cedula) => {
 
@@ -75,7 +85,7 @@ const onSubmit = handleSubmit(async (datos) => {
     );
   };
 
-  const [tipoDeCedula, setTipoDeCedula] = useState("V");
+  const [tipoDeCedula, setTipoDeCedula] = useState(documentacionClienteNuevo);
 
   const tipoDeCedulaFuncion = (event) => {
     setTipoDeCedula(event.target.value);
@@ -178,8 +188,8 @@ const onSubmit = handleSubmit(async (datos) => {
                       onChange={tipoDeCedulaFuncion}
                       value={documentacionClienteNuevo ? documentacionClienteNuevo : tipoDeCedula}
                     >
-                      <option value="V">V</option>
-                      <option value="E">E</option>
+                      <option value={venezolano}>{venezolano}</option>
+                      <option value={extranjero}>{extranjero}</option>
                     </select>
                     <input
                       className={style.input}
