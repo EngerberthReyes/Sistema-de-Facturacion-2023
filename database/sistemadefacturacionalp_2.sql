@@ -5,7 +5,7 @@
 -- Dumped from database version 15.3
 -- Dumped by pg_dump version 15.3
 
--- Started on 2023-10-12 02:56:26
+-- Started on 2023-10-14 01:36:44
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -97,7 +97,9 @@ CREATE TABLE public.factura (
     fk_codigo_producto character varying(773) NOT NULL,
     nombre_de_producto character varying(773) NOT NULL,
     precio_de_producto integer NOT NULL,
-    fecha_de_registro timestamp with time zone DEFAULT date_trunc('second'::text, now()) NOT NULL
+    fecha_de_registro timestamp with time zone DEFAULT date_trunc('second'::text, now()) NOT NULL,
+    metodo_de_pago character varying(32) NOT NULL,
+    total double precision NOT NULL
 );
 
 
@@ -258,15 +260,23 @@ ALTER TABLE ONLY public.usuario ALTER COLUMN id_usuario SET DEFAULT nextval('pub
 -- Data for Name: cliente; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.cliente VALUES (93584354, 'Engerberth Reyes', '4534535', 32534534544, 'E');
-INSERT INTO public.cliente VALUES (30434485, 'Engerberth', 'Reyes 2', 4125418728, 'E');
-INSERT INTO public.cliente VALUES (30433543, 'Engerberth Reyes', '234234', 33433666666, 'E');
-INSERT INTO public.cliente VALUES (30886785, 'Engerberth Reyes', '33343434', 34434343434, 'V');
-INSERT INTO public.cliente VALUES (32829434, '45454545454545', '45454545', 34343434347, 'V');
-INSERT INTO public.cliente VALUES (30434444, 'Engerberth', 'Reyes 2', 54125418731, 'E');
-INSERT INTO public.cliente VALUES (39583535, 'asdasdasdasdasdasd', 'asdasdasdasdasdasd', 32234234234, 'V');
-INSERT INTO public.cliente VALUES (33455549, 'Engerberth', 'Reyes 2', 54125418731, 'E');
-INSERT INTO public.cliente VALUES (20000000, 'Canserbero', 'Jeremias', 39239232323, 'V');
+INSERT INTO public.cliente VALUES (77777723, 'xdxdxd2323233', 'xd2323233', 56353535347, 'V');
+INSERT INTO public.cliente VALUES (56356356, '456456456456456', '546456456', 56456456456, 'V');
+INSERT INTO public.cliente VALUES (77777714, 'xdxdxd2323233', 'xd2323233', 56353535353, 'V');
+INSERT INTO public.cliente VALUES (20000000, 'hola', 'todo', 23029382, 'V');
+INSERT INTO public.cliente VALUES (11111111, '1111111', '1111111', 11111111111, 'E');
+INSERT INTO public.cliente VALUES (77777711, '3453535', 'xd2323233', 35353534534, 'E');
+INSERT INTO public.cliente VALUES (12345678, '1111111', '1111111', 11111111111, 'E');
+INSERT INTO public.cliente VALUES (83678365, 'xdxdxd2323233', '53535345345', 35345354345, 'V');
+INSERT INTO public.cliente VALUES (77777777, '1111111', '1111111', 11111111111, 'E');
+INSERT INTO public.cliente VALUES (77777778, '1111111', '1111111', 11111111111, 'E');
+INSERT INTO public.cliente VALUES (77777779, 'Engerberth Reyes53535', '35353534535', 35353535344, 'E');
+INSERT INTO public.cliente VALUES (77777710, 'Engerberth Reyes53535', '35353534535', 35353535344, 'V');
+INSERT INTO public.cliente VALUES (77777726, 'xdxdxd2323233', 'xd2323233', 56353535347, 'V');
+INSERT INTO public.cliente VALUES (77777729, 'xdxdxd2323233', 'xd2323233', 56353535347, 'V');
+INSERT INTO public.cliente VALUES (75893789, 'xdxdxd2323233', 'xd2323233454545', 45454545454, 'V');
+INSERT INTO public.cliente VALUES (65834534, 'Agregando uno nuevo pa', 'Agregado papu', 35353535354, 'V');
+INSERT INTO public.cliente VALUES (77777720, 'xdxdxd2323233', 'xd2323233', 56353535347, 'V');
 
 
 --
@@ -283,10 +293,6 @@ INSERT INTO public.cliente VALUES (20000000, 'Canserbero', 'Jeremias', 392392323
 -- Data for Name: factura; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.factura VALUES (12, 1, 'Engerberth Reyes', 'Engerberth', 30434485, 'Code-07', 'Vida', 1, '2023-10-12 02:46:07.628402-04');
-INSERT INTO public.factura VALUES (13, 1, 'Engerberth Reyes', 'Engerberth', 30434485, 'Code-07', 'Vida', 1, '2023-10-12 02:46:07.732102-04');
-INSERT INTO public.factura VALUES (14, 1, 'Engerberth Reyes', 'Engerberth', 30434485, 'Code-07', 'Vida', 1, '2023-10-12 02:50:42-04');
-INSERT INTO public.factura VALUES (15, 1, 'Engerberth Reyes', 'Engerberth', 30434485, 'Code-07', 'Vida', 1, '2023-10-12 02:50:42-04');
 
 
 --
@@ -295,8 +301,8 @@ INSERT INTO public.factura VALUES (15, 1, 'Engerberth Reyes', 'Engerberth', 3043
 -- Data for Name: producto; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
-INSERT INTO public.producto VALUES ('Code-13', 'X Producto', 0, '/PatronMas.png');
-INSERT INTO public.producto VALUES ('Code-09', 'X Producto', 0, '/PatronMas.png');
+INSERT INTO public.producto VALUES ('Code-09', 'X Producto', 0, 'http://localhost:3000/_next/image?url=%2FPatronMas.png&w=256&q=75');
+INSERT INTO public.producto VALUES ('Code-10', 'But Venezuela Mete', 200, 'blob:http://localhost:3000/ff97b062-98bf-4cdf-b737-2505b7b4558f');
 
 
 --
@@ -321,6 +327,18 @@ INSERT INTO public.usuario VALUES (27, 'Usuario de base de datos');
 INSERT INTO public.usuario VALUES (28, 'Usuario de base de datos');
 INSERT INTO public.usuario VALUES (29, 'Usuario de base de datos');
 INSERT INTO public.usuario VALUES (30, 'Engerberth Reyes');
+INSERT INTO public.usuario VALUES (31, 'Engerberth Reyes HOLA');
+INSERT INTO public.usuario VALUES (32, 'El Cuarteto de Nos');
+INSERT INTO public.usuario VALUES (33, 'Tu mama en tanga');
+INSERT INTO public.usuario VALUES (34, 'Tu mama en tanga 2');
+INSERT INTO public.usuario VALUES (35, 'y34y289349234yu389y59345');
+INSERT INTO public.usuario VALUES (36, 'asdasdasd');
+INSERT INTO public.usuario VALUES (37, 'asdasdasd');
+INSERT INTO public.usuario VALUES (38, 'asdasdasd');
+INSERT INTO public.usuario VALUES (39, 'Engerberth Reyes');
+INSERT INTO public.usuario VALUES (40, 'hola amigos de youtube');
+INSERT INTO public.usuario VALUES (41, 'T39759387458934');
+INSERT INTO public.usuario VALUES (42, 'T39759387458934');
 
 
 --
@@ -347,7 +365,7 @@ SELECT pg_catalog.setval('public."Factura_FK_idUsuario_seq"', 1, false);
 -- Name: Factura_idFactura_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public."Factura_idFactura_seq"', 15, true);
+SELECT pg_catalog.setval('public."Factura_idFactura_seq"', 33, true);
 
 
 --
@@ -356,7 +374,7 @@ SELECT pg_catalog.setval('public."Factura_idFactura_seq"', 15, true);
 -- Name: usuario_id_usuario_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.usuario_id_usuario_seq', 30, true);
+SELECT pg_catalog.setval('public.usuario_id_usuario_seq', 42, true);
 
 
 --
@@ -431,7 +449,7 @@ ALTER TABLE ONLY public.factura
     ADD CONSTRAINT fk_factura_cedula_de_cliente FOREIGN KEY (fk_cedula_de_cliente) REFERENCES public.cliente(cedula_de_cliente);
 
 
--- Completed on 2023-10-12 02:56:28
+-- Completed on 2023-10-14 01:36:45
 
 --
 -- PostgreSQL database dump complete

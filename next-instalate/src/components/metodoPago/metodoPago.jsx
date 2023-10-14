@@ -25,6 +25,7 @@ const MetodoPago = ({
   const [checkboxUnoChecked, setCheckboxUnoChecked] = useState(false);
   const [checkboxDosChecked, setCheckboxDosChecked] = useState(false);
   const [checkboxTresChecked, setCheckboxTresChecked] = useState(false);
+  const [metodoSelecionado, setMetodoSelecionado] = useState(null);
 
   const handleChangeCheckBoxMetodo = (e) => {
     const id = e.target.id;
@@ -32,14 +33,17 @@ const MetodoPago = ({
       setCheckboxUnoChecked(e.target.checked);
       setCheckboxDosChecked(false);
       setCheckboxTresChecked(false);
+      setMetodoSelecionado("Tarjeta");
     } else if (id === "checkboxDos") {
       setCheckboxUnoChecked(false);
       setCheckboxDosChecked(e.target.checked);
       setCheckboxTresChecked(false);
+      setMetodoSelecionado("Pago Movil");
     } else if (id === "checkboxTres") {
       setCheckboxUnoChecked(false);
       setCheckboxDosChecked(false);
       setCheckboxTresChecked(e.target.checked);
+      setMetodoSelecionado("Divisa");
     }
   };
 
@@ -75,7 +79,7 @@ const MetodoPago = ({
     enrutadorFactura.push(
       `/factura?elementos=${JSON.stringify(
         elementos
-      )}&cantidadTotal=${cantidadTotal}&totalConIva=${totalConIva}&totalSinIva=${totalSinIva}&cedulaDeCliente=${cedulaDeCliente}&nombreCliente=${nombreCliente}&apellidoCliente=${apellidoCliente}&nombreDeUsuario=${nombreDeUsuario}&tipoDocumentacion=${tipoDocumentacion}`
+      )}&cantidadTotal=${cantidadTotal}&totalConIva=${totalConIva}&totalSinIva=${totalSinIva}&cedulaDeCliente=${cedulaDeCliente}&nombreCliente=${nombreCliente}&apellidoCliente=${apellidoCliente}&nombreDeUsuario=${nombreDeUsuario}&tipoDocumentacion=${tipoDocumentacion}&metodoPago=${metodoSelecionado}`
     );
   };
 

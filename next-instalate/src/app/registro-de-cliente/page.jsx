@@ -266,7 +266,7 @@ const onSubmit = handleSubmit(async (datos) => {
         </section>
         <footer className={style.footer}>
           <p className={style.textoFooter}>
-            Sistema de Factuación. Versión 1.0 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 1.1 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>

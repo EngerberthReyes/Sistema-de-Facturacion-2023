@@ -65,6 +65,11 @@ export default function Index() {
                         message:
                           'El Nombre de Usuario Debe Tener Como Minimo 2 Caracteres',
                       },
+                      maxLength: {
+                        value: 32,
+                        message:
+                          'El Nombre de Usuario Debe Ser ó Tener Menos de 32 Caracteres',
+                      },
                     })}
                     className={styles.input}
                     id='nombreUsuario'
@@ -73,7 +78,7 @@ export default function Index() {
                   />
                   {errors.nombre_de_usuario && (
                     <p className={styles.errorInput}>
-                      {errors.nombreUsuario.message}
+                      {errors.nombre_de_usuario.message}
                     </p>
                   )}
                   <section className={styles.contenedorBotonFormulario}>
@@ -86,7 +91,7 @@ export default function Index() {
         </section>
         <footer className={styles.footer}>
           <p className={styles.textoFooter}>
-            Sistema de Factuación. Versión 1.0 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 1.1 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>
