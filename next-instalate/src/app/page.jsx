@@ -35,20 +35,8 @@ useEffect(()=>{
 },[])
   const enviar = handleSubmit(async (datosDeUsuario) => {
     const { nombre_de_usuario } = datosDeUsuario;
-    console.log(nombre_de_usuario)
-    let [usuarioVerificado] = await Promise.all([
-      (async () => {
-        const usuarioVerificado = await encontrarUsuario
-          .filter((obj) => obj.nombre_de_usuario !== nombre_de_usuario)
-          .some((obj) => obj.nombre_de_usuario !== nombre_de_usuario);
-        return usuarioVerificado;
-      })(),
-    ]);
 
-    console.log(usuarioVerificado)
-
-    if (usuarioVerificado) {
-    (async () => {
+        (async () => {
       const respuesta = await fetch({
         url: "http://localhost:3000/api/usuario",
         method: "POST",
@@ -62,7 +50,27 @@ useEffect(()=>{
       enrutador.push(
         `/cliente-registrado?nombredeusuario=${JSON.stringify(datosDeUsuario)}`
       );
-    } else {
+  });
+
+
+    /*
+
+    Con esto se puede verificar a un usuario ya registrado (se necesita registro de usuario)
+
+    console.log(nombre_de_usuario)
+    let [usuarioVerificado] = await Promise.all([
+      (async () => {
+        const usuarioVerificado = await encontrarUsuario
+          .filter((obj) => obj.nombre_de_usuario !== nombre_de_usuario)
+          .some((obj) => obj.nombre_de_usuario !== nombre_de_usuario);
+        return usuarioVerificado;
+      })(),
+    ]);
+
+    console.log(usuarioVerificado)
+
+  if (usuarioVerificado) {
+     else {
 
 
       await new Promise((resolve) => setTimeout(resolve, 1500));
@@ -70,8 +78,9 @@ useEffect(()=>{
       setTimeout(() => {
         setSwicth(false);
       }, 2500);
-    }
-  });
+    } 
+
+    */
 
   return (
     <>
@@ -121,14 +130,14 @@ useEffect(()=>{
                       {errors.nombre_de_usuario.message}
                     </p>
                   )}
-                  {swicth && (
+                  {/*swicth && (
                     <p
                       className={styles.errorInput}
                       style={{ marginTop: "0.5rem" }}
                     >
                       {mensajeErrorBase}
                     </p>
-                  )}
+                  )*/}
                   <section className={styles.contenedorBotonFormulario}>
                     <button className={styles.botonEnviar}>Ingresar</button>
                   </section>
