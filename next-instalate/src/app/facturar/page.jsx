@@ -30,11 +30,10 @@ export default function Facturar() {
 
   const enturador = useRouter();
 
-
   const enrutadorValor = useSearchParams();
   const nombreDeUsuario = enrutadorValor
     .get("nombredeusuario")
-    .replace(/[""]/g, '');
+    .replace(/[""]/g, "");
   const cedulaCliente = enrutadorValor.get("cedulacliente");
   const cedulaClienteDecodificado = JSON.parse(
     decodeURIComponent(cedulaCliente)
@@ -47,22 +46,22 @@ export default function Facturar() {
   const nombreDeUsarioPasado = nombreDeUsuario;
 
   const [fetchComponents, setFetchComponents] = useState([]);
-  const [nombreCliente, setNombreCliente] = useState('');
-  const [apellidoCliente, setApellidoCliente] = useState('')
-
-  const recogerUsuario = (cedula) => {
-
-    console.log("se esta ejecutando", cedula)
-    return cedula.find(
-      (cedula) => cedula.cedula_de_cliente === Number(cedulaClienteDecodificado.cedula)
-    );
-  };
+  const [nombreCliente, setNombreCliente] = useState("");
+  const [apellidoCliente, setApellidoCliente] = useState("");
 
   useEffect(() => {
+    const recogerUsuario = (cedula) => {
+      console.log("se esta ejecutando", cedula);
+      return cedula.find(
+        (cedula) =>
+          cedula.cedula_de_cliente === Number(cedulaClienteDecodificado.cedula)
+      );
+    };
+
     (async () => {
-      const resp = await fetch({ url: 'http://localhost:3000/api/cliente' });
+      const resp = await fetch({ url: "http://localhost:3000/api/cliente" });
       if (resp) {
-        console.log("esto es de este", resp.results)
+        console.log("esto es de este", resp.results);
         setFetchComponents(resp.results);
         console.log(resp.results);
 
@@ -74,7 +73,7 @@ export default function Facturar() {
         }
       }
     })();
-  }, []);
+  }, [cedulaClienteDecodificado.cedula]);
 
   /* console.log(errors); */
 
@@ -244,7 +243,7 @@ export default function Facturar() {
     };
   }, []);
 
-  const quitarProducto = (index) => {
+  const quitarProducto = async (index) => {
     const nuevosElementos = [...elementos];
 
     nuevosElementos.splice(index, 1);
@@ -292,8 +291,13 @@ export default function Facturar() {
   const [nuevaImagenEditada, setNuevaImagenEditada] = useState("");
   const [codigoEliminar, setCodigoEliminar] = useState();
 
-  const agregarInformacionModal = async (nombre, precio, imagen, nombreImagen, imagenAgregada) => {
-    
+  const agregarInformacionModal = async (
+    nombre,
+    precio,
+    imagen,
+    nombreImagen,
+    imagenAgregada
+  ) => {
     const codigo = generarNuevoCodigo();
     setCodigoEliminar(codigo);
 
@@ -301,11 +305,21 @@ export default function Facturar() {
       const respuesta = await fetch({
         url: "http://localhost:3000/api/producto",
         method: "POST",
-        body: { codigo: `Code-${codigo}`, nombreProducto: nombre, precioProducto: precio, nombreImagen: imagenAgregada ? `${imagenAgregada}` : `http://localhost:3000/_next/image?url=%2F${nombreImagen.replace("/", "")}&w=256&q=75` }
+        body: {
+          codigo: `Code-${codigo}`,
+          nombreProducto: nombre,
+          precioProducto: precio,
+          nombreImagen: imagenAgregada
+            ? `${imagenAgregada}`
+            : `http://localhost:3000/_next/image?url=%2F${nombreImagen.replace(
+                "/",
+                ""
+              )}&w=256&q=75`,
+        },
       });
       if (respuesta) {
-        console.log(imagen)
-          console.log("este es el de ventana", respuesta.results)
+        console.log(imagen);
+        console.log("este es el de ventana", respuesta.results);
       }
     })();
 
@@ -318,9 +332,7 @@ export default function Facturar() {
     };
 
     setAgregarProductos([...agregarProductos, nuevosProductos]);
-};
-
-
+  };
 
   const manejadorOrdenInverso = (index) => {
     setProductosInvertidos((elementosAnteriores) => {
@@ -358,15 +370,15 @@ export default function Facturar() {
   const manejadorInformacionEliminar = async (valor, index) => {
     if (valor === "Si") {
       (async () => {
-      const respuestaEliminar = await fetch({
-        url: "http://localhost:3000/api/producto",
-        method: "DELETE",
-        body: { codigo: `Code-${codigoEliminar}` }
-      });
-      if (respuestaEliminar) {
-          console.log("El Producto Se Ha Eliminado Con Exito")
-      }
-    })();
+        const respuestaEliminar = await fetch({
+          url: "http://localhost:3000/api/producto",
+          method: "DELETE",
+          body: { codigo: `Code-${codigoEliminar}` },
+        });
+        if (respuestaEliminar) {
+          console.log("El Producto Se Ha Eliminado Con Exito");
+        }
+      })();
 
       quitarProductoInventario(index);
     }

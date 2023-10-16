@@ -41,16 +41,4 @@ export async function DELETE(request) {
     "DELETE FROM producto WHERE codigo = $1",
     [codigo]
   );
-
-  const rowCount = data.rowCount;
-
-  if (rowCount > 0) {
-    return new Response(JSON.stringify({ message: "Delete successful" }), {
-      headers: { "Content-Type": "application/json" },
-    });
-  } else {
-    return new Response(JSON.stringify({ message: "Delete failed" }), {
-      headers: { "Content-Type": "application/json" },
-    });
-  }
 }

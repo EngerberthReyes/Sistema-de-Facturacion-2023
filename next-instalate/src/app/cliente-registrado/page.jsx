@@ -41,23 +41,35 @@ export default function ClienteRegistrado() {
       });
       if (respuesta) {
         setFetchComponents(respuesta.results);
-          console.log(fetchComponents)
       }
     })();
   }, []);
 
   const onSubmit = handleSubmit(async (cedulacliente) => {
-    const { cedula, documentacion } = cedulacliente;
-    setNumeroCedula(Number(cedula));
-    setDocumentacion(documentacion)
-    if ((Object.keys(fetchComponents).length !== 0) && fetchComponents.some((obj) => obj.cedula_de_cliente === numeroCedula && obj.nacionalidad === documentacion )) {
-      enrutador.push(
+  const { cedula, documentacion } = cedulacliente;
+  setNumeroCedula(Number(cedula));
+  setDocumentacion(documentacion);
+
+  let [documentacionVerificada] = await Promise.all([
+    (async () => {
+      const resultadoSeguroDocumentacion = await fetchComponents
+        .filter((obj) => obj.nacionalidad === documentacion && obj.cedula_de_cliente === Number(cedula))
+        .some((obj) => obj.nacionalidad === documentacion && obj.cedula_de_cliente === Number(cedula));
+      return resultadoSeguroDocumentacion;
+    })()
+  ]);
+
+    if (documentacionVerificada) {
+     enrutador.push(
         `/facturar?cedulacliente=${JSON.stringify(
           cedulacliente
         )}&nombredeusuario=${
           JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
         }`
       );
+    
+
+  console.log(documentacionVerificada)
     } else {
     await new Promise(resolve => setTimeout(resolve, 1500));
     setSwicth(true);
@@ -78,7 +90,7 @@ export default function ClienteRegistrado() {
         JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
       }&cedulaclientenuevo=${JSON.stringify(
           numeroCedula
-        )}&documentacionclientenuevo=${JSON.stringify(documentacion.replace(/[/"]/g, ''))}`
+        )}`
     );
   } else {
 
@@ -202,7 +214,7 @@ export default function ClienteRegistrado() {
         </section>
         <footer className={style.footer}>
           <p className={style.textoFooter}>
-            Sistema de Factuación. Versión 1.1 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 1.2 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>

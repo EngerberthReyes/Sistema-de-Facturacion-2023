@@ -27,7 +27,6 @@ const Factura = () => {
     })();
   }, []);
 
-
   const finalizar = () => {
     enrutadorLink.push(
       `/cliente-registrado?nombredeusuario=${

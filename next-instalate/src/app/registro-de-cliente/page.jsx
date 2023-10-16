@@ -20,58 +20,57 @@ export default function RegistroDeCliente() {
   const enrutadorValor = useSearchParams();
   const nombreDeUsuario = enrutadorValor.get("nombredeusuario").replace(/[/"]/g, '');
   const cedulaClienteNuevo = enrutadorValor.get("cedulaclientenuevo");
-  const documentacionClienteNuevo = enrutadorValor.get("documentacionclientenuevo");
   const enrutador = useRouter();
-  const [fetchComponents, setFetchComponents] = useState([]);
-  const [cedulaCliente, setNumeroCedula] = useState();
+  const [fetchComponents, setFetchComponents] = useState({});
   const [mensajeErrorBase, setMensajeErrorBase] = useState("La Cédula Proporcionada Ya Está Registrada. Por favor, Proporcione Otra Cédula Para Continuar")
   const [swicth, setSwicth] = useState(false);
-  const [extranjero, setExtranjero] = useState();
-  const [venezolano, setVenezolano] = useState();
-
-useEffect(() => {
-
-setExtranjero(documentacionClienteNuevo === "E" ? "E" : "E");
-    setVenezolano(documentacionClienteNuevo === "V" ? "V" : "V");
-},[])
   
 
+  const [tipoDeCedula, setTipoDeCedula] = useState("V");
 
-const recogerUsuario = (cedula) => {
+  const tipoDeCedulaFuncion = (event) => {
+    setTipoDeCedula(event.target.value);
+  };
 
-  if (cedula === cedulaCliente) {
-    return false;
-  } else {
-    return true;
-  }
-};
 
+  useEffect(() => {
+    (async () => {
+      const respuesta = await fetch({
+        url: "http://localhost:3000/api/cliente",
+      });
+      if (respuesta) {
+        setFetchComponents(respuesta.results);
+      }
+    })();
+},[])
 const onSubmit = handleSubmit(async (datos) => {
-  (async () => {
-  const respuesta = await fetch( {url: "http://localhost:3000/api/cliente",
-    method: "POST",
-    body: { clienteDatos: datos },
-  });
+  const { cedula, documentacion } = datos;
+  let [documentacionVerificada] = await Promise.all([
+    (async () => {
+      const resultadoSeguroDocumentacion = await fetchComponents
+        .filter((obj) => obj.cedula_de_cliente === Number(cedula))
+        .some((obj) => obj.cedula_de_cliente === Number(cedula));
+      return resultadoSeguroDocumentacion;
+    })()
+  ]);
 
-      })();
-  const { cedula } = datos;
-  setNumeroCedula(cedula);
-
-  const valorRetornado = recogerUsuario(cedula);
-
-  if (valorRetornado) {
-    enrutador.push(
-      `/facturar?cedulacliente=${JSON.stringify(
-        datos
-      )}&nombredeusuario=${JSON.stringify(nombreDeUsuario)}`
-    );
-
-  } else {
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+  if (documentacionVerificada) {
     setSwicth(true);
-    await new Promise((resolve) => setTimeout(resolve, 2500));
-    setSwicth(false);
-  }
+    setTimeout(() => {
+      setSwicth(false);
+    }, 2500);
+  } else {
+
+    (async () => {
+      const response = await fetch({
+        url: "http://localhost:3000/api/cliente",
+        method: "POST",
+        body: { clienteDatos: datos }
+      })
+      return response;
+    })();
+      enrutador.push(`/facturar?cedulacliente=${JSON.stringify(datos)}&nombredeusuario=${JSON.stringify(nombreDeUsuario)}`);
+}
 
 });
 
@@ -83,12 +82,6 @@ const onSubmit = handleSubmit(async (datos) => {
     enrutador.push(
       `/cliente-registrado?nombredeusuario=${JSON.stringify(nombreDeUsuario)}`
     );
-  };
-
-  const [tipoDeCedula, setTipoDeCedula] = useState(documentacionClienteNuevo);
-
-  const tipoDeCedulaFuncion = (event) => {
-    setTipoDeCedula(event.target.value);
   };
 
   return (
@@ -186,10 +179,10 @@ const onSubmit = handleSubmit(async (datos) => {
                       })}
                       className={style.selecion}
                       onChange={tipoDeCedulaFuncion}
-                      value={documentacionClienteNuevo ? documentacionClienteNuevo : tipoDeCedula}
-                    >
-                      <option value={venezolano}>{venezolano}</option>
-                      <option value={extranjero}>{extranjero}</option>
+  value={tipoDeCedula}
+>
+      <option value="V">V</option>
+      <option value="E">E</option>
                     </select>
                     <input
                       className={style.input}
@@ -266,7 +259,7 @@ const onSubmit = handleSubmit(async (datos) => {
         </section>
         <footer className={style.footer}>
           <p className={style.textoFooter}>
-            Sistema de Factuación. Versión 1.1 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 1.2 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>

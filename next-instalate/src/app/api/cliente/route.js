@@ -31,4 +31,5 @@ export async function POST(request) {
   console.log(inserted);
 
   return Response.json(inserted.rows[0]);
+
 }

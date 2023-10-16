@@ -3,6 +3,7 @@
 import head from 'next/head';
 import styles from './styles-index.module.css';
 import { useRouter } from 'next/navigation';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { fetch } from '@/services/fetch.js';
 
@@ -14,24 +15,58 @@ export default function Index() {
     reset,
   } = useForm();
 
+  const [encontrarUsuario, setEncontrarUsario] = useState({});
+  const [mensajeErrorBase, setMensajeErrorBase] = useState("El Nombre de Usuario Ingresado Ya Se Encuentra Registrado");
+  const [swicth, setSwicth] = useState(false);
+
   const enturador = useRouter();
 
-  const enviar = handleSubmit(async (datosDeUsuario) => {
+  useEffect(() => {
     (async () => {
       const respuesta = await fetch({
-        url: 'http://localhost:3000/api/usuario',
-        method: 'POST',
-        body: { nombre: datosDeUsuario },
+        url: "http://localhost:3000/api/cliente",
       });
       if (respuesta) {
-        enturador.push(
+              setEncontrarUsario(respuesta.results);
+      }
+    })();
+  }, []);
+
+  const enviar = handleSubmit(async (datosDeUsuario) => {
+      const { nombre } = datosDeUsuario;
+
+
+  let [usuarioVerificado] = await Promise.all([
+    (async () => {
+      const resultadoSeguroDocumentacion = await encontrarUsuario
+        .filter((obj) => obj.nombre_de_usuario !== nombre)
+        .some((obj) => obj.nombre_de_usuario !== nombre);
+      return usuarioVerificado;
+    })()
+  ]);
+
+  if (usuarioVerificado) {
+
+            enturador.push(
           `/cliente-registrado?nombredeusuario=${JSON.stringify(
             datosDeUsuario
           )}`
-        );
-      }
-    })();
+
+  } else {
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    setSwicth(true);
+    setTimeout(() => {
+      setSwicth(false);
+    }, 2500);
+
+
+  }
+
+
+
+
   });
+
 
   return (
     <>
@@ -81,6 +116,11 @@ export default function Index() {
                       {errors.nombre_de_usuario.message}
                     </p>
                   )}
+                                   {swicth &&(
+                    <p className={style.errorInput} style={{ marginTop: "0.5rem" }}>
+                      {mensajeErrorBase}
+                    </p>
+                  )}
                   <section className={styles.contenedorBotonFormulario}>
                     <button className={styles.botonEnviar}>Ingresar</button>
                   </section>
@@ -91,7 +131,7 @@ export default function Index() {
         </section>
         <footer className={styles.footer}>
           <p className={styles.textoFooter}>
-            Sistema de Factuación. Versión 1.1 - Kleiver Chacón y Engerberth
+            Sistema de Factuación. Versión 1.2 - Kleiver Chacón y Engerberth
             Reyes &copy;
           </p>
         </footer>
