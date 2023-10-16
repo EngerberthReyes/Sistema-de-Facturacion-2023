@@ -1,3 +1,4 @@
 /script_interactivo/node_modules/
 next-instalate/.env
+.env
 .env.example
