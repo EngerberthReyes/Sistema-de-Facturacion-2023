@@ -1,6 +1,6 @@
 import style from "./fecha.module.css";
 import stylesFacturar from "../../app/facturar/styles-facturar.module.css";
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
 const Reloj = () => {
   const [hora, setHora] = useState("");

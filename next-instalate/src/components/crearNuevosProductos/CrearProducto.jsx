@@ -2,8 +2,6 @@
 
 import styles from "../../app/facturar/styles-facturar.module.css";
 import Image from "next/image";
-import { useState, useEffect } from 'react';
-import { fetch } from "@/services/fetch.js" 
 
 const CrearProducto = ({
   agregarElemento,
@@ -14,7 +12,6 @@ const CrearProducto = ({
   palancaModalEliminar,
   manejadorInformacionEliminar,
 }) => {
-
   return (
     <>
       {productosElementosInvertidos.map((elementos, index) => (
@@ -40,7 +37,9 @@ const CrearProducto = ({
                   : "/PatronMas.png"
               }
               alt={
-                elementos.nombreImagen ? elementos.nombreImagen : "PatronMas.png"
+                elementos.nombreImagen
+                  ? elementos.nombreImagen
+                  : "PatronMas.png"
               }
               title={
                 elementos.nombreImagen

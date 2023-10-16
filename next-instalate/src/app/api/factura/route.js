@@ -7,14 +7,28 @@ import { client } from "@/libreria/pgAdmin.js";
 
 export async function POST(request) {
   const body = await request.json();
-  const { datos, nombreCliente, nombreUsuario, cedulaCliente, metodoDePago, totalConIva } = body;
+  const {
+    datos,
+    nombreCliente,
+    nombreUsuario,
+    cedulaCliente,
+    metodoDePago,
+    totalConIva,
+  } = body;
 
   for (let i = 0; i < datos.length; i++) {
     const inserted = await client.query(
       "INSERT INTO factura(nombre_de_usuario, nombre_de_cliente, codigo_de_producto, cedula_de_cliente, nombre_de_producto, precio_de_producto, metodo_de_pago, total) VALUES($1, $2, $3, $4, $5, $6, $7, $8) RETURNING *;",
-      [nombreUsuario, nombreCliente, datos[i].codigo, Number(cedulaCliente), datos[i].nombre, datos[i].precio, metodoDePago, Number(totalConIva)]
+      [
+        nombreUsuario,
+        nombreCliente,
+        datos[i].codigo,
+        Number(cedulaCliente),
+        datos[i].nombre,
+        datos[i].precio,
+        metodoDePago,
+        Number(totalConIva),
+      ]
     );
-    // Puedes hacer algo con el resultado 'inserted' si lo necesitas
-  }
-  
-}
+  };
+};

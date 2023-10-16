@@ -19,16 +19,19 @@ const VentanaModal = ({
   const manejadorInformacion = async (event) => {
     event.preventDefault();
 
-    onSubmit(nombreProducto, precioProducto, imagen, nombreImagen, imagenAgregada);
+    onSubmit(
+      nombreProducto,
+      precioProducto,
+      imagen,
+      nombreImagen,
+      imagenAgregada
+    );
     setNombreProducto("X Producto");
     setPrecioProducto(0);
     setImagen("");
     setImagenAgregada("");
     setNombreImagen("/PatronMas.png");
     modificadorEstadoModal(false);
-
-
-
   };
 
   const cambiarNombre = (event) => {
@@ -47,8 +50,7 @@ const VentanaModal = ({
     }
   };
 
-
-let obtenerImagenValor;
+  let obtenerImagenValor;
 
   const obtenerImagen = (event) => {
     const archivo = event.target.files[0];
@@ -57,9 +59,11 @@ let obtenerImagenValor;
     setImagen(archivo);
     setNombreImagen(nombreImage);
 
-         obtenerImagenValor = archivo ? URL.createObjectURL(archivo) : "/PatronMas.png";
-    setImagenAgregada(obtenerImagenValor)
-      };
+    obtenerImagenValor = archivo
+      ? URL.createObjectURL(archivo)
+      : "/PatronMas.png";
+    setImagenAgregada(obtenerImagenValor);
+  };
 
   return estadoModal ? (
     <form method="POST" onSubmit={manejadorInformacion}>

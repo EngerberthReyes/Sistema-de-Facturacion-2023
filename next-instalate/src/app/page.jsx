@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import head from 'next/head';
-import styles from './styles-index.module.css';
-import { useRouter } from 'next/navigation';
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { fetch } from '@/services/fetch.js';
+import head from "next/head";
+import styles from "./styles-index.module.css";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { fetch } from "@/services/fetch.js";
 
 export default function Index() {
   const {
@@ -16,10 +16,12 @@ export default function Index() {
   } = useForm();
 
   const [encontrarUsuario, setEncontrarUsario] = useState({});
-  const [mensajeErrorBase, setMensajeErrorBase] = useState("El Nombre de Usuario Ingresado Ya Se Encuentra Registrado");
+  const [mensajeErrorBase, setMensajeErrorBase] = useState(
+    "El Nombre de Usuario Ingresado Ya Se Encuentra Registrado"
+  );
   const [swicth, setSwicth] = useState(false);
 
-  const enturador = useRouter();
+  const enrutador = useRouter();
 
   useEffect(() => {
     (async () => {
@@ -27,52 +29,41 @@ export default function Index() {
         url: "http://localhost:3000/api/cliente",
       });
       if (respuesta) {
-              setEncontrarUsario(respuesta.results);
+        setEncontrarUsario(respuesta.results);
       }
     })();
   }, []);
 
   const enviar = handleSubmit(async (datosDeUsuario) => {
-      const { nombre } = datosDeUsuario;
+    const { nombre } = datosDeUsuario;
 
+    let [usuarioVerificado] = await Promise.all([
+      (async () => {
+        const resultadoSeguroDocumentacion = await encontrarUsuario
+          .filter((obj) => obj.nombre_de_usuario !== nombre)
+          .some((obj) => obj.nombre_de_usuario !== nombre);
+        return usuarioVerificado;
+      })(),
+    ]);
 
-  let [usuarioVerificado] = await Promise.all([
-    (async () => {
-      const resultadoSeguroDocumentacion = await encontrarUsuario
-        .filter((obj) => obj.nombre_de_usuario !== nombre)
-        .some((obj) => obj.nombre_de_usuario !== nombre);
-      return usuarioVerificado;
-    })()
-  ]);
-
-  if (usuarioVerificado) {
-
-            enturador.push(
-          `/cliente-registrado?nombredeusuario=${JSON.stringify(
-            datosDeUsuario
-          )}`
-
-  } else {
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setSwicth(true);
-    setTimeout(() => {
-      setSwicth(false);
-    }, 2500);
-
-
-  }
-
-
-
-
+    if (usuarioVerificado) {
+      enrutador.push(
+        `/cliente-registrado?nombredeusuario=${JSON.stringify(datosDeUsuario)}`
+      );
+    } else {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      setSwicth(true);
+      setTimeout(() => {
+        setSwicth(false);
+      }, 2500);
+    }
   });
-
 
   return (
     <>
       <head>
         <title>Inicio de Usuario - Sistema de Facturación</title>
-        <link rel='favicon' href='./favicon.ico' type='image/ico' />
+        <link rel="favicon" href="./favicon.ico" type="image/ico" />
       </head>
       <body className={styles.body}>
         <header className={styles.cabezera}>
@@ -86,38 +77,41 @@ export default function Index() {
               <section className={styles.contenedorFormulario}>
                 <section className={styles.contenedorInputs}>
                   <h1 className={styles.titulo}>Iniciar Usuario</h1>
-                  <label className={styles.label} htmlFor='Nombre'>
+                  <label className={styles.label} htmlFor="Nombre">
                     Nombre de Usuario
                   </label>
                   <input
-                    {...register('nombre_de_usuario', {
+                    {...register("nombre_de_usuario", {
                       required: {
                         value: true,
-                        message: 'El Nombre de Usuario es Requerido',
+                        message: "El Nombre de Usuario es Requerido",
                       },
                       minLength: {
                         value: 2,
                         message:
-                          'El Nombre de Usuario Debe Tener Como Minimo 2 Caracteres',
+                          "El Nombre de Usuario Debe Tener Como Minimo 2 Caracteres",
                       },
                       maxLength: {
                         value: 32,
                         message:
-                          'El Nombre de Usuario Debe Ser ó Tener Menos de 32 Caracteres',
+                          "El Nombre de Usuario Debe Ser ó Tener Menos de 32 Caracteres",
                       },
                     })}
                     className={styles.input}
-                    id='nombreUsuario'
-                    type='text'
-                    placeholder='Introduzca Su Nombre de Usuario'
+                    id="nombreUsuario"
+                    type="text"
+                    placeholder="Introduzca Su Nombre de Usuario"
                   />
                   {errors.nombre_de_usuario && (
                     <p className={styles.errorInput}>
                       {errors.nombre_de_usuario.message}
                     </p>
                   )}
-                                   {swicth &&(
-                    <p className={style.errorInput} style={{ marginTop: "0.5rem" }}>
+                  {swicth && (
+                    <p
+                      className={style.errorInput}
+                      style={{ marginTop: "0.5rem" }}
+                    >
                       {mensajeErrorBase}
                     </p>
                   )}
@@ -138,4 +132,4 @@ export default function Index() {
       </body>
     </>
   );
-}
+};

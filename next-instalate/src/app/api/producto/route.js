@@ -37,8 +37,7 @@ export async function DELETE(request) {
   const body = await request.json();
   const { codigo } = body;
 
-  const data = await client.query(
-    "DELETE FROM producto WHERE codigo = $1",
-    [codigo]
-  );
+  const data = await client.query("DELETE FROM producto WHERE codigo = $1", [
+    codigo,
+  ]);
 }

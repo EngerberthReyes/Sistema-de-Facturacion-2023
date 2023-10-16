@@ -25,11 +25,16 @@ export async function POST(request) {
 
   const inserted = await client.query(
     "INSERT INTO cliente(cedula_de_cliente, nombre, apellido, telefono, nacionalidad) VALUES($1, $2, $3, $4, $5) RETURNING *;",
-    [Number(clienteDatos.cedula), clienteDatos.nombre, clienteDatos.apellido, Number(clienteDatos.telefono), clienteDatos.documentacion]
+    [
+      Number(clienteDatos.cedula),
+      clienteDatos.nombre,
+      clienteDatos.apellido,
+      Number(clienteDatos.telefono),
+      clienteDatos.documentacion,
+    ]
   );
 
   console.log(inserted);
 
   return Response.json(inserted.rows[0]);
-
-}
+};

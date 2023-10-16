@@ -838,4 +838,4 @@ export default function Facturar() {
       </body>
     </>
   );
-}
+};

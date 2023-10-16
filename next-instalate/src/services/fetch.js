@@ -1,23 +1,19 @@
-export async function fetch ({ method = 'GET', url, body = null} ) {
+export async function fetch({ method = "GET", url, body = null }) {
+  const opciones = {
+    body: body ? JSON.stringify(body) : body,
+    method,
+    headers: { "Content-Type": "application/json" },
+  };
 
-	const opciones = {
-		body: body ? JSON.stringify(body) : body,
-		method,
-		headers: { 'Content-Type' : 'application/json' }
-	}
+  const response = await window.fetch(url, opciones);
 
-	const response = await window.fetch(url, opciones);
+  if (response.ok) {
+    //response.ok es Estatus 200 (Correcto / Exitoso)
 
-	if (response.ok) {
+    const resBody = await response.json();
 
-		//response.ok es Estatus 200 (Correcto / Exitoso)
+    return resBody;
+  }
 
-			const resBody = await response.json()
-
-			return resBody;
-
-	}
-
-	return null;
-
+  return null;
 }

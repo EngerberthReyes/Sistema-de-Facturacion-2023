@@ -31,7 +31,9 @@ export default function ClienteRegistrado() {
   const [numeroCedula, setNumeroCedula] = useState();
   const [documentacion, setDocumentacion] = useState();
   const [fetchComponents, setFetchComponents] = useState({});
-  const [mensajeErrorBase, setMensajeErrorBase] = useState("La Cedula Ingresada No Esta Registrada En La Base de Datos");
+  const [mensajeErrorBase, setMensajeErrorBase] = useState(
+    "La Cedula Ingresada No Esta Registrada En La Base de Datos"
+  );
   const [swicth, setSwicth] = useState(false);
 
   useEffect(() => {
@@ -46,36 +48,43 @@ export default function ClienteRegistrado() {
   }, []);
 
   const onSubmit = handleSubmit(async (cedulacliente) => {
-  const { cedula, documentacion } = cedulacliente;
-  setNumeroCedula(Number(cedula));
-  setDocumentacion(documentacion);
+    const { cedula, documentacion } = cedulacliente;
+    setNumeroCedula(Number(cedula));
+    setDocumentacion(documentacion);
 
-  let [documentacionVerificada] = await Promise.all([
-    (async () => {
-      const resultadoSeguroDocumentacion = await fetchComponents
-        .filter((obj) => obj.nacionalidad === documentacion && obj.cedula_de_cliente === Number(cedula))
-        .some((obj) => obj.nacionalidad === documentacion && obj.cedula_de_cliente === Number(cedula));
-      return resultadoSeguroDocumentacion;
-    })()
-  ]);
+    let [documentacionVerificada] = await Promise.all([
+      (async () => {
+        const resultadoSeguroDocumentacion = await fetchComponents
+          .filter(
+            (obj) =>
+              obj.nacionalidad === documentacion &&
+              obj.cedula_de_cliente === Number(cedula)
+          )
+          .some(
+            (obj) =>
+              obj.nacionalidad === documentacion &&
+              obj.cedula_de_cliente === Number(cedula)
+          );
+        return resultadoSeguroDocumentacion;
+      })(),
+    ]);
 
     if (documentacionVerificada) {
-     enrutador.push(
+      enrutador.push(
         `/facturar?cedulacliente=${JSON.stringify(
           cedulacliente
         )}&nombredeusuario=${
           JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
         }`
       );
-    
 
-  console.log(documentacionVerificada)
+      console.log(documentacionVerificada);
     } else {
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    setSwicth(true);
-    setTimeout(() => {
-      setSwicth(false);
-    }, 2500);
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      setSwicth(true);
+      setTimeout(() => {
+        setSwicth(false);
+      }, 2500);
     }
   });
 
@@ -85,22 +94,18 @@ export default function ClienteRegistrado() {
 
   const nuevoCliente = (nombreDelUsuario, cedula) => {
     if (numeroCedula) {
-    enrutador.push(
-      `/registro-de-cliente?nombredeusuario=${
-        JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
-      }&cedulaclientenuevo=${JSON.stringify(
-          numeroCedula
-        )}`
-    );
-  } else {
-
-    enrutador.push(
-      `/registro-de-cliente?nombredeusuario=${
-        JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
-      }`
-    );
-
-  }
+      enrutador.push(
+        `/registro-de-cliente?nombredeusuario=${
+          JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
+        }&cedulaclientenuevo=${JSON.stringify(numeroCedula)}`
+      );
+    } else {
+      enrutador.push(
+        `/registro-de-cliente?nombredeusuario=${
+          JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
+        }`
+      );
+    }
   };
 
   console.log(errors);
@@ -126,7 +131,8 @@ export default function ClienteRegistrado() {
           </section>
           <section className={style.contenedorBotonesEnlace}>
             <button className={style.botonUsuario}>
-              Usuario: {nombreUsuario || nombreDeUsarioPasado.replace(/["']/g, "")}
+              Usuario:{" "}
+              {nombreUsuario || nombreDeUsarioPasado.replace(/["']/g, "")}
             </button>
             <section>
               <form method="POST" onSubmit={nuevoCliente}>
@@ -191,12 +197,13 @@ export default function ClienteRegistrado() {
                     />
                   </section>
                   {errors.cedula && (
-                    <p className={style.errorInput}>
-                      {errors.cedula.message}
-                    </p>
+                    <p className={style.errorInput}>{errors.cedula.message}</p>
                   )}
-                  {swicth &&(
-                    <p className={style.errorInput} style={{ marginTop: "0.5rem" }}>
+                  {swicth && (
+                    <p
+                      className={style.errorInput}
+                      style={{ marginTop: "0.5rem" }}
+                    >
                       {mensajeErrorBase}
                     </p>
                   )}
@@ -221,4 +228,4 @@ export default function ClienteRegistrado() {
       </body>
     </>
   );
-}
+};

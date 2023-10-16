@@ -1,7 +1,7 @@
 "use client";
 
 import styles from "./styles-factura.module.css";
-import {useState, useEffect} from 'react';
+import { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { fetch } from "@/services/fetch.js";
 
@@ -11,10 +11,10 @@ const Factura = () => {
   const cantidadTotal = enrutador.get("cantidadTotal");
   const totalConIva = enrutador.get("totalConIva");
   const totalSinIva = enrutador.get("totalSinIva");
-  const metodoDePago = enrutador.get("metodoPago")
+  const metodoDePago = enrutador.get("metodoPago");
   const cedulaDeCliente = enrutador.get("cedulaDeCliente");
   const nombreDeCliente = enrutador.get("nombreCliente");
-  const apellidoDeCliente = enrutador.get("apellidoCliente")
+  const apellidoDeCliente = enrutador.get("apellidoCliente");
   const nombreDeUsuario = enrutador.get("nombreDeUsuario");
   const tipoDocumentacion = enrutador.get("tipoDocumentacion");
   const elementosUrl = enrutador.getAll("elementos");
@@ -23,7 +23,18 @@ const Factura = () => {
     : [];
   useEffect(() => {
     (async () => {
-      const respFactura = await fetch({ url: 'http://localhost:3000/api/factura', method: 'POST', body: { datos: elementos, nombreCliente: nombreDeCliente,  nombreUsuario: nombreDeUsuario, cedulaCliente: cedulaDeCliente.replace(/\./g, ""), metodoDePago: metodoDePago, totalConIva: totalConIva } });
+      const respFactura = await fetch({
+        url: "http://localhost:3000/api/factura",
+        method: "POST",
+        body: {
+          datos: elementos,
+          nombreCliente: nombreDeCliente,
+          nombreUsuario: nombreDeUsuario,
+          cedulaCliente: cedulaDeCliente.replace(/\./g, ""),
+          metodoDePago: metodoDePago,
+          totalConIva: totalConIva,
+        },
+      });
     })();
   }, []);
 

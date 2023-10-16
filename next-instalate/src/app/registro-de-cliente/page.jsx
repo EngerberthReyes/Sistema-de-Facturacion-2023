@@ -9,7 +9,6 @@ import { useForm } from "react-hook-form";
 import { fetch } from "@/services/fetch.js";
 
 export default function RegistroDeCliente() {
-
   const {
     register,
     handleSubmit,
@@ -18,20 +17,22 @@ export default function RegistroDeCliente() {
   } = useForm();
 
   const enrutadorValor = useSearchParams();
-  const nombreDeUsuario = enrutadorValor.get("nombredeusuario").replace(/[/"]/g, '');
+  const nombreDeUsuario = enrutadorValor
+    .get("nombredeusuario")
+    .replace(/[/"]/g, "");
   const cedulaClienteNuevo = enrutadorValor.get("cedulaclientenuevo");
   const enrutador = useRouter();
   const [fetchComponents, setFetchComponents] = useState({});
-  const [mensajeErrorBase, setMensajeErrorBase] = useState("La Cédula Proporcionada Ya Está Registrada. Por favor, Proporcione Otra Cédula Para Continuar")
+  const [mensajeErrorBase, setMensajeErrorBase] = useState(
+    "La Cédula Proporcionada Ya Está Registrada. Por favor, Proporcione Otra Cédula Para Continuar"
+  );
   const [swicth, setSwicth] = useState(false);
-  
 
   const [tipoDeCedula, setTipoDeCedula] = useState("V");
 
   const tipoDeCedulaFuncion = (event) => {
     setTipoDeCedula(event.target.value);
   };
-
 
   useEffect(() => {
     (async () => {
@@ -42,37 +43,39 @@ export default function RegistroDeCliente() {
         setFetchComponents(respuesta.results);
       }
     })();
-},[])
-const onSubmit = handleSubmit(async (datos) => {
-  const { cedula, documentacion } = datos;
-  let [documentacionVerificada] = await Promise.all([
-    (async () => {
-      const resultadoSeguroDocumentacion = await fetchComponents
-        .filter((obj) => obj.cedula_de_cliente === Number(cedula))
-        .some((obj) => obj.cedula_de_cliente === Number(cedula));
-      return resultadoSeguroDocumentacion;
-    })()
-  ]);
+  }, []);
+  const onSubmit = handleSubmit(async (datos) => {
+    const { cedula, documentacion } = datos;
+    let [documentacionVerificada] = await Promise.all([
+      (async () => {
+        const resultadoSeguroDocumentacion = await fetchComponents
+          .filter((obj) => obj.cedula_de_cliente === Number(cedula))
+          .some((obj) => obj.cedula_de_cliente === Number(cedula));
+        return resultadoSeguroDocumentacion;
+      })(),
+    ]);
 
-  if (documentacionVerificada) {
-    setSwicth(true);
-    setTimeout(() => {
-      setSwicth(false);
-    }, 2500);
-  } else {
-
-    (async () => {
-      const response = await fetch({
-        url: "http://localhost:3000/api/cliente",
-        method: "POST",
-        body: { clienteDatos: datos }
-      })
-      return response;
-    })();
-      enrutador.push(`/facturar?cedulacliente=${JSON.stringify(datos)}&nombredeusuario=${JSON.stringify(nombreDeUsuario)}`);
-}
-
-});
+    if (documentacionVerificada) {
+      setSwicth(true);
+      setTimeout(() => {
+        setSwicth(false);
+      }, 2500);
+    } else {
+      (async () => {
+        const response = await fetch({
+          url: "http://localhost:3000/api/cliente",
+          method: "POST",
+          body: { clienteDatos: datos },
+        });
+        return response;
+      })();
+      enrutador.push(
+        `/facturar?cedulacliente=${JSON.stringify(
+          datos
+        )}&nombredeusuario=${JSON.stringify(nombreDeUsuario)}`
+      );
+    }
+  });
 
   const romperSesion = () => {
     enrutador.push("/");
@@ -179,10 +182,10 @@ const onSubmit = handleSubmit(async (datos) => {
                       })}
                       className={style.selecion}
                       onChange={tipoDeCedulaFuncion}
-  value={tipoDeCedula}
->
-      <option value="V">V</option>
-      <option value="E">E</option>
+                      value={tipoDeCedula}
+                    >
+                      <option value="V">V</option>
+                      <option value="E">E</option>
                     </select>
                     <input
                       className={style.input}
@@ -202,7 +205,9 @@ const onSubmit = handleSubmit(async (datos) => {
                             "La Cedula Debe Tener 8 Caracteres Numericos [Caracter Oficial]",
                         },
                       })}
-                      value={cedulaClienteNuevo ? cedulaClienteNuevo : undefined}
+                      value={
+                        cedulaClienteNuevo ? cedulaClienteNuevo : undefined
+                      }
                       type="number"
                       id="Cedula"
                       placeholder="Ejem: 30434485"
@@ -211,8 +216,19 @@ const onSubmit = handleSubmit(async (datos) => {
                   {errors.cedula && (
                     <p className={style.errorInput}>{errors.cedula.message}</p>
                   )}
-                  {swicth &&(
-                    <p className={style.errorInput} style={{ textAlign: 'center', marginBottom: '0.5rem', color: '#000000', borderRadius: '1rem', fontWeight: '773', outline: '0.2rem dashed #ed143d', background: 'rgb(255, 238, 17)' }}>
+                  {swicth && (
+                    <p
+                      className={style.errorInput}
+                      style={{
+                        textAlign: "center",
+                        marginBottom: "0.5rem",
+                        color: "#000000",
+                        borderRadius: "1rem",
+                        fontWeight: "773",
+                        outline: "0.2rem dashed #ed143d",
+                        background: "rgb(255, 238, 17)",
+                      }}
+                    >
                       {mensajeErrorBase}
                     </p>
                   )}
@@ -266,4 +282,4 @@ const onSubmit = handleSubmit(async (datos) => {
       </body>
     </>
   );
-}
+};

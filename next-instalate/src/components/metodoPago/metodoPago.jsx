@@ -15,7 +15,7 @@ const MetodoPago = ({
   nombreDeUsuario,
   tipoDocumentacion,
   nombreCliente,
-  apellidoCliente
+  apellidoCliente,
 }) => {
   const [checkboxSiChecked, setCheckboxSiChecked] = useState(false);
   const [checkboxNoChecked, setCheckboxNoChecked] = useState(false);
