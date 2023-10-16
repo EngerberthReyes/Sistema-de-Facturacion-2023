@@ -3,7 +3,7 @@
 import head from "next/head";
 import styles from "./styles-index.module.css";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { fetch } from "@/services/fetch.js";
 
