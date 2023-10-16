@@ -25,7 +25,7 @@ export async function POST(request) {
 
   const inserted = await client.query(
     "INSERT INTO usuario(nombre_de_usuario) VALUES($1) RETURNING *;",
-    [nombre.nombre_de_usuario]
+    [nombre]
   );
 
   console.log(inserted);

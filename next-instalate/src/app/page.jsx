@@ -23,34 +23,48 @@ export default function Index() {
 
   const enrutador = useRouter();
 
-  useEffect(() => {
+useEffect(()=>{
     (async () => {
       const respuesta = await fetch({
-        url: "http://localhost:3000/api/cliente",
+        url: "http://localhost:3000/api/usuario",
       });
       if (respuesta) {
         setEncontrarUsario(respuesta.results);
       }
     })();
-  }, []);
-
+},[])
   const enviar = handleSubmit(async (datosDeUsuario) => {
-    const { nombre } = datosDeUsuario;
-
+    const { nombre_de_usuario } = datosDeUsuario;
+    console.log(nombre_de_usuario)
     let [usuarioVerificado] = await Promise.all([
       (async () => {
-        const resultadoSeguroDocumentacion = await encontrarUsuario
-          .filter((obj) => obj.nombre_de_usuario !== nombre)
-          .some((obj) => obj.nombre_de_usuario !== nombre);
+        const usuarioVerificado = await encontrarUsuario
+          .filter((obj) => obj.nombre_de_usuario !== nombre_de_usuario)
+          .some((obj) => obj.nombre_de_usuario !== nombre_de_usuario);
         return usuarioVerificado;
       })(),
     ]);
 
+    console.log(usuarioVerificado)
+
     if (usuarioVerificado) {
+    (async () => {
+      const respuesta = await fetch({
+        url: "http://localhost:3000/api/usuario",
+        method: "POST",
+        body: { nombre: nombre_de_usuario }
+      });
+      if (respuesta) {
+        setEncontrarUsario(respuesta.results);
+        console.log(respuesta.results)
+      }
+    })();
       enrutador.push(
         `/cliente-registrado?nombredeusuario=${JSON.stringify(datosDeUsuario)}`
       );
     } else {
+
+
       await new Promise((resolve) => setTimeout(resolve, 1500));
       setSwicth(true);
       setTimeout(() => {
@@ -109,7 +123,7 @@ export default function Index() {
                   )}
                   {swicth && (
                     <p
-                      className={style.errorInput}
+                      className={styles.errorInput}
                       style={{ marginTop: "0.5rem" }}
                     >
                       {mensajeErrorBase}
