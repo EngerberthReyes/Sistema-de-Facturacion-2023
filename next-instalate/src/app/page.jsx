@@ -16,14 +16,14 @@ export default function Index() {
   } = useForm();
 
   const [encontrarUsuario, setEncontrarUsario] = useState({});
-  const [mensajeErrorBase, setMensajeErrorBase] = useState(
+  /* const [mensajeErrorBase, setMensajeErrorBase] = useState(
     "El Nombre de Usuario Ingresado Ya Se Encuentra Registrado"
   );
-  const [swicth, setSwicth] = useState(false);
+  const [swicth, setSwicth] = useState(false); */
 
   const enrutador = useRouter();
 
-useEffect(()=>{
+  useEffect(() => {
     (async () => {
       const respuesta = await fetch({
         url: "http://localhost:3000/api/usuario",
@@ -32,31 +32,29 @@ useEffect(()=>{
         setEncontrarUsario(respuesta.results);
       }
     })();
-},[])
+  }, []);
   const enviar = handleSubmit(async (datosDeUsuario) => {
     const { nombre_de_usuario } = datosDeUsuario;
 
-        (async () => {
+    (async () => {
       const respuesta = await fetch({
         url: "http://localhost:3000/api/usuario",
         method: "POST",
-        body: { nombre: nombre_de_usuario }
+        body: { nombre: nombre_de_usuario },
       });
       if (respuesta) {
         setEncontrarUsario(respuesta.results);
-        console.log(respuesta.results)
+        console.log(respuesta.results);
       }
     })();
-      enrutador.push(
-        `/cliente-registrado?nombredeusuario=${JSON.stringify(datosDeUsuario)}`
-      );
+    enrutador.push(
+      `/cliente-registrado?nombredeusuario=${JSON.stringify(datosDeUsuario)}`
+    );
   });
 
-
-    /*
-
+  /*
     Con esto se puede verificar a un usuario ya registrado (se necesita registro de usuario)
-
+    
     console.log(nombre_de_usuario)
     let [usuarioVerificado] = await Promise.all([
       (async () => {
@@ -70,8 +68,10 @@ useEffect(()=>{
     console.log(usuarioVerificado)
 
   if (usuarioVerificado) {
-     else {
+      
+      Hacer algo si todo esta bien
 
+     } else {
 
       await new Promise((resolve) => setTimeout(resolve, 1500));
       setSwicth(true);
@@ -79,7 +79,6 @@ useEffect(()=>{
         setSwicth(false);
       }, 2500);
     } 
-
     */
 
   return (
