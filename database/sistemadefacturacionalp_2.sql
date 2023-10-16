@@ -5,7 +5,7 @@
 -- Dumped from database version 15.3
 -- Dumped by pg_dump version 15.3
 
--- Started on 2023-10-15 23:52:28
+-- Started on 2023-10-16 13:17:21
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -20,7 +20,7 @@ SET row_security = off;
 
 DROP DATABASE IF EXISTS sistemadefacturacionalp_2;
 --
--- TOC entry 3354 (class 1262 OID 33097)
+-- TOC entry 3356 (class 1262 OID 33097)
 -- Name: sistemadefacturacionalp_2; Type: DATABASE; Schema: -; Owner: postgres
 --
 
@@ -83,7 +83,7 @@ CREATE SEQUENCE public."Factura_idFactura_seq"
 ALTER TABLE public."Factura_idFactura_seq" OWNER TO postgres;
 
 --
--- TOC entry 3355 (class 0 OID 0)
+-- TOC entry 3357 (class 0 OID 0)
 -- Dependencies: 216
 -- Name: Factura_idFactura_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -121,6 +121,21 @@ CREATE SEQUENCE public.cliente_id_usuario_fk_seq
 
 
 ALTER TABLE public.cliente_id_usuario_fk_seq OWNER TO postgres;
+
+--
+-- TOC entry 221 (class 1259 OID 57539)
+-- Name: factura_id_factura_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.factura_id_factura_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER TABLE public.factura_id_factura_seq OWNER TO postgres;
 
 --
 -- TOC entry 217 (class 1259 OID 33111)
@@ -167,7 +182,7 @@ CREATE SEQUENCE public.usuario_id_usuario_seq
 ALTER TABLE public.usuario_id_usuario_seq OWNER TO postgres;
 
 --
--- TOC entry 3356 (class 0 OID 0)
+-- TOC entry 3358 (class 0 OID 0)
 -- Dependencies: 219
 -- Name: usuario_id_usuario_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
 --
@@ -176,7 +191,7 @@ ALTER SEQUENCE public.usuario_id_usuario_seq OWNED BY public.usuario.id_usuario;
 
 
 --
--- TOC entry 3187 (class 2604 OID 33123)
+-- TOC entry 3188 (class 2604 OID 33123)
 -- Name: factura id_factura; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -184,7 +199,7 @@ ALTER TABLE ONLY public.factura ALTER COLUMN id_factura SET DEFAULT nextval('pub
 
 
 --
--- TOC entry 3189 (class 2604 OID 49406)
+-- TOC entry 3190 (class 2604 OID 49406)
 -- Name: usuario id_usuario; Type: DEFAULT; Schema: public; Owner: postgres
 --
 
@@ -192,15 +207,17 @@ ALTER TABLE ONLY public.usuario ALTER COLUMN id_usuario SET DEFAULT nextval('pub
 
 
 --
--- TOC entry 3342 (class 0 OID 33098)
+-- TOC entry 3343 (class 0 OID 33098)
 -- Dependencies: 214
 -- Data for Name: cliente; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
+INSERT INTO public.cliente VALUES (30434485, 'Engerberth', 'Reyes', 0, 'E');
+INSERT INTO public.cliente VALUES (31047324, 'Kleiver', 'Chac¢n', 0, 'V');
 
 
 --
--- TOC entry 3343 (class 0 OID 33105)
+-- TOC entry 3344 (class 0 OID 33105)
 -- Dependencies: 215
 -- Data for Name: factura; Type: TABLE DATA; Schema: public; Owner: postgres
 --
@@ -208,32 +225,42 @@ ALTER TABLE ONLY public.usuario ALTER COLUMN id_usuario SET DEFAULT nextval('pub
 
 
 --
--- TOC entry 3345 (class 0 OID 33111)
+-- TOC entry 3346 (class 0 OID 33111)
 -- Dependencies: 217
 -- Data for Name: producto; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
+INSERT INTO public.producto VALUES ('Code-01', 'Trompeta', 820, 'http://localhost:3000/_next/image?url=%2FIMG%2FProductos-Img%2Trompeta.jpg&w=256&q=75');
+INSERT INTO public.producto VALUES ('Code-02', 'Microfono', 100, 'http://localhost:3000/_next/image?url=%2FIMG%2FProductos-Img%2FMicrofono.jpg&w=256&q=75');
+INSERT INTO public.producto VALUES ('Code-03', 'Piano', 760, 'http://localhost:3000/_next/image?url=%2FIMG%2FProductos-Img%2FPiano.jpg&w=256&q=75');
+INSERT INTO public.producto VALUES ('Code-04', 'Bateria', 473, 'http://localhost:3000/_next/image?url=%2FIMG%2FProductos-Img%2FBateria.jpg&w=256&q=75');
+INSERT INTO public.producto VALUES ('Code-05', 'SX Vintage ST 57 Vintage', 250, 'http://localhost:3000/_next/image?url=%2FIMG%2FProductos-Img%2FSX Vintage ST 57 Vintage.png&w=256&q=75');
+INSERT INTO public.producto VALUES ('Code-06', 'Porfiado', 40, 'http://localhost:3000/_next/image?url=%2FIMG%2FProductos-Img%2FPorfiado.jpg&w=256&q=75');
+INSERT INTO public.producto VALUES ('Code-07', 'Vida', 1, 'http://localhost:3000/_next/image?url=%2FIMG%2FProductos-Img%2FVida.jpg&w=256&q=75');
+INSERT INTO public.producto VALUES ('Code-08', 'Muerte', 1, 'http://localhost:3000/_next/image?url=%2FIMG%2FProductos-Img%2FMuerte.jpg&w=256&q=75');
 
 
 --
--- TOC entry 3346 (class 0 OID 33196)
+-- TOC entry 3347 (class 0 OID 33196)
 -- Dependencies: 218
 -- Data for Name: usuario; Type: TABLE DATA; Schema: public; Owner: postgres
 --
 
+INSERT INTO public.usuario VALUES (1, 'Engerberth Reyes');
+INSERT INTO public.usuario VALUES (2, 'Kleiver Chac¢n');
 
 
 --
--- TOC entry 3357 (class 0 OID 0)
+-- TOC entry 3359 (class 0 OID 0)
 -- Dependencies: 216
 -- Name: Factura_idFactura_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public."Factura_idFactura_seq"', 70, true);
+SELECT pg_catalog.setval('public."Factura_idFactura_seq"', 74, true);
 
 
 --
--- TOC entry 3358 (class 0 OID 0)
+-- TOC entry 3360 (class 0 OID 0)
 -- Dependencies: 220
 -- Name: cliente_id_usuario_fk_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
@@ -242,16 +269,25 @@ SELECT pg_catalog.setval('public.cliente_id_usuario_fk_seq', 1, false);
 
 
 --
--- TOC entry 3359 (class 0 OID 0)
+-- TOC entry 3361 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: factura_id_factura_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.factura_id_factura_seq', 1, false);
+
+
+--
+-- TOC entry 3362 (class 0 OID 0)
 -- Dependencies: 219
 -- Name: usuario_id_usuario_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.usuario_id_usuario_seq', 1, false);
+SELECT pg_catalog.setval('public.usuario_id_usuario_seq', 2, true);
 
 
 --
--- TOC entry 3191 (class 2606 OID 33128)
+-- TOC entry 3192 (class 2606 OID 33128)
 -- Name: cliente Cliente_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -260,7 +296,7 @@ ALTER TABLE ONLY public.cliente
 
 
 --
--- TOC entry 3193 (class 2606 OID 33130)
+-- TOC entry 3194 (class 2606 OID 33130)
 -- Name: factura Factura_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -269,7 +305,7 @@ ALTER TABLE ONLY public.factura
 
 
 --
--- TOC entry 3197 (class 2606 OID 33132)
+-- TOC entry 3198 (class 2606 OID 33132)
 -- Name: producto Producto_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -278,7 +314,7 @@ ALTER TABLE ONLY public.producto
 
 
 --
--- TOC entry 3195 (class 2606 OID 49443)
+-- TOC entry 3196 (class 2606 OID 49443)
 -- Name: factura nombre_de_producto_unique; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -287,7 +323,7 @@ ALTER TABLE ONLY public.factura
 
 
 --
--- TOC entry 3199 (class 2606 OID 49408)
+-- TOC entry 3200 (class 2606 OID 49408)
 -- Name: usuario usuario_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
 --
 
@@ -295,7 +331,7 @@ ALTER TABLE ONLY public.usuario
     ADD CONSTRAINT usuario_pkey PRIMARY KEY (id_usuario);
 
 
--- Completed on 2023-10-15 23:52:29
+-- Completed on 2023-10-16 13:17:25
 
 --
 -- PostgreSQL database dump complete
