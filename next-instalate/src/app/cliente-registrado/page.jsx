@@ -32,9 +32,11 @@ export default function ClienteRegistrado() {
   const [documentacion, setDocumentacion] = useState();
   const [fetchComponents, setFetchComponents] = useState({});
   const [mensajeErrorBase, setMensajeErrorBase] = useState(
-    "La Cedula Ingresada No Esta Registrada En La Base de Datos"
+    "La Cédula Ingresada No Esta Registrada"
   );
+  const [mensajeErrorDocumentacion, setMensajeErrorDocumentacion] = useState("La Cédula Ingresada Ya Esta Registrada Pero, La Nacionalidad Seleccionada Es Incorrecta");
   const [swicth, setSwicth] = useState(false);
+  const [swicthDocumentacion, setSwicthDocumentacion] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -69,6 +71,24 @@ export default function ClienteRegistrado() {
       })(),
     ]);
 
+
+        let [documentacionVerificadaPorMinimoError] = await Promise.all([
+      (async () => {
+        const resultadoSeguroDocumentacion = await fetchComponents
+          .filter(
+            (obj) =>
+              obj.nacionalidad !== documentacion &&
+              obj.cedula_de_cliente === Number(cedula)
+          )
+          .some(
+            (obj) =>
+              obj.nacionalidad !== documentacion &&
+              obj.cedula_de_cliente === Number(cedula)
+          );
+        return resultadoSeguroDocumentacion;
+      })(),
+    ]);
+
     if (documentacionVerificada) {
       enrutador.push(
         `/facturar?cedulacliente=${JSON.stringify(
@@ -77,8 +97,15 @@ export default function ClienteRegistrado() {
           JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
         }`
       );
+    } else if (documentacionVerificadaPorMinimoError) {
 
-      console.log(documentacionVerificada);
+            await new Promise((resolve) => setTimeout(resolve, 1500));
+      setSwicthDocumentacion(true);
+      setTimeout(() => {
+        setSwicthDocumentacion(false);
+      }, 2500);
+
+
     } else {
       await new Promise((resolve) => setTimeout(resolve, 1500));
       setSwicth(true);
@@ -108,8 +135,6 @@ export default function ClienteRegistrado() {
     }
   };
 
-  console.log(errors);
-
   const [tipoDeCedula, setTipoDeCedula] = useState("V");
 
   const tipoDeCedulaFuncion = (event) => {
@@ -131,8 +156,7 @@ export default function ClienteRegistrado() {
           </section>
           <section className={style.contenedorBotonesEnlace}>
             <button className={style.botonUsuario}>
-              Usuario:{" "}
-              {nombreUsuario || nombreDeUsarioPasado.replace(/["']/g, "")}
+              Usuario: {nombreUsuario || nombreDeUsarioPasado.replace(/["']/g, "")}
             </button>
             <section>
               <form method="POST" onSubmit={nuevoCliente}>
@@ -148,7 +172,7 @@ export default function ClienteRegistrado() {
             </section>
           </section>
         </header>
-        <section className={style.contenedorGeneral}>
+        <section className={style.contenedorGeneral} style={{ top: "0.5rem" }}>
           <section className={style.contenedorInicio}>
             <form method="POST" onSubmit={onSubmit}>
               <section className={style.contenedorFormulario}>
@@ -207,6 +231,14 @@ export default function ClienteRegistrado() {
                       {mensajeErrorBase}
                     </p>
                   )}
+                  {swicthDocumentacion && (
+                    <p
+                      className={style.errorInput}
+                      style={{ marginTop: "0.5rem", textAlign: "center" }}
+                    >
+                      {mensajeErrorDocumentacion}
+                    </p>
+                    )}
                   <section className={style.contenedorBotonFormulario}>
                     <button
                       className={`${style.botonEnviar} ${style.botonFactura}`}
