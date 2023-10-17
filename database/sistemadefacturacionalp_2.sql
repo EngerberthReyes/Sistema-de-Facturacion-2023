@@ -5,7 +5,7 @@
 -- Dumped from database version 15.3
 -- Dumped by pg_dump version 15.3
 
--- Started on 2023-10-16 13:17:21
+-- Started on 2023-10-17 10:56:32
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -61,7 +61,8 @@ CREATE TABLE public.factura (
     precio_de_producto integer NOT NULL,
     fecha_de_registro timestamp with time zone DEFAULT date_trunc('second'::text, now()) NOT NULL,
     metodo_de_pago character varying(32) NOT NULL,
-    total double precision NOT NULL
+    total double precision NOT NULL,
+    cantidad_de_producto integer NOT NULL
 );
 
 
@@ -256,7 +257,7 @@ INSERT INTO public.usuario VALUES (2, 'Kleiver Chac¢n');
 -- Name: Factura_idFactura_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public."Factura_idFactura_seq"', 74, true);
+SELECT pg_catalog.setval('public."Factura_idFactura_seq"', 78, true);
 
 
 --
@@ -283,7 +284,7 @@ SELECT pg_catalog.setval('public.factura_id_factura_seq', 1, false);
 -- Name: usuario_id_usuario_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
 --
 
-SELECT pg_catalog.setval('public.usuario_id_usuario_seq', 2, true);
+SELECT pg_catalog.setval('public.usuario_id_usuario_seq', 4, true);
 
 
 --
@@ -331,7 +332,7 @@ ALTER TABLE ONLY public.usuario
     ADD CONSTRAINT usuario_pkey PRIMARY KEY (id_usuario);
 
 
--- Completed on 2023-10-16 13:17:25
+-- Completed on 2023-10-17 10:56:33
 
 --
 -- PostgreSQL database dump complete
