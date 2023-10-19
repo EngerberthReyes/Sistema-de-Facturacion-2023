@@ -71,7 +71,6 @@ export default function ClienteRegistrado() {
       })(),
     ]);
 
-
         let [documentacionVerificadaPorMinimoError] = await Promise.all([
       (async () => {
         const resultadoSeguroDocumentacion = await fetchComponents
@@ -90,6 +89,14 @@ export default function ClienteRegistrado() {
     ]);
 
     if (documentacionVerificada) {
+          (async () => {
+      const respuesta = await fetch({
+        url: "http://localhost:3000/api/cliente_usuario",
+      });
+      if (respuesta) {
+        setFetchComponents(respuesta.results);
+      }
+    })();
       enrutador.push(
         `/facturar?cedulacliente=${JSON.stringify(
           cedulacliente
@@ -97,9 +104,10 @@ export default function ClienteRegistrado() {
           JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
         }`
       );
+
     } else if (documentacionVerificadaPorMinimoError) {
 
-            await new Promise((resolve) => setTimeout(resolve, 1500));
+      await new Promise((resolve) => setTimeout(resolve, 1500));
       setSwicthDocumentacion(true);
       setTimeout(() => {
         setSwicthDocumentacion(false);

@@ -69,6 +69,14 @@ export default function RegistroDeCliente() {
         });
         return response;
       })();
+          (async () => {
+      const respuesta = await fetch({
+        url: "http://localhost:3000/api/cliente_usuario",
+      });
+      if (respuesta) {
+        setFetchComponents(respuesta.results);
+      }
+    })();
       enrutador.push(
         `/facturar?cedulacliente=${JSON.stringify(
           datos
