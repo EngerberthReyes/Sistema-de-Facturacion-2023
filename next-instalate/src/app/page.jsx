@@ -44,7 +44,6 @@ export default function Index() {
       });
       if (respuesta) {
         setEncontrarUsario(respuesta.results);
-        console.log(respuesta.results);
       }
     })();
     enrutador.push(

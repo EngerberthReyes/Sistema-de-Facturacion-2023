@@ -51,7 +51,6 @@ export default function Facturar() {
 
   useEffect(() => {
     const recogerUsuario = (cedula) => {
-      console.log("se esta ejecutando", cedula);
       return cedula.find(
         (cedula) =>
           cedula.cedula_de_cliente === Number(cedulaClienteDecodificado.cedula)
@@ -61,15 +60,11 @@ export default function Facturar() {
     (async () => {
       const resp = await fetch({ url: "http://localhost:3000/api/cliente" });
       if (resp) {
-        console.log("esto es de este", resp.results);
         setFetchComponents(resp.results);
-        console.log(resp.results);
-
         const usuario = recogerUsuario(resp.results);
         if (usuario) {
           setNombreCliente(usuario.nombre);
           setApellidoCliente(usuario.apellido);
-          console.log(usuario.nombre);
         }
       }
     })();
@@ -317,10 +312,6 @@ export default function Facturar() {
               )}&w=256&q=75`,
         },
       });
-      if (respuesta) {
-        console.log(imagen);
-        console.log("este es el de ventana", respuesta.results);
-      }
     })();
 
     const nuevosProductos = {
@@ -375,9 +366,6 @@ export default function Facturar() {
           method: "DELETE",
           body: { codigo: `Code-${codigoEliminar}` },
         });
-        if (respuestaEliminar) {
-          console.log("El Producto Se Ha Eliminado Con Exito");
-        }
       })();
 
       quitarProductoInventario(index);
