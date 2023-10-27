@@ -28,8 +28,6 @@ export async function POST(request) {
     [codigo, nombreProducto, precioProducto, nombreImagen]
   );
 
-  console.log(inserted);
-
   return Response.json(inserted.rows[0]);
 }
 

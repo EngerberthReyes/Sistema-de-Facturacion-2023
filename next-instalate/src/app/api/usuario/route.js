@@ -28,7 +28,5 @@ export async function POST(request) {
     [nombre]
   );
 
-  console.log(inserted);
-
   return Response.json(inserted.rows[0]);
 }
