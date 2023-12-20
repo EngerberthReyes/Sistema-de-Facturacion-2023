@@ -34,7 +34,9 @@ export default function ClienteRegistrado() {
   const [mensajeErrorBase, setMensajeErrorBase] = useState(
     "La Cédula Ingresada No Esta Registrada"
   );
-  const [mensajeErrorDocumentacion, setMensajeErrorDocumentacion] = useState("La Cédula Ingresada Ya Esta Registrada Pero, La Nacionalidad Seleccionada Es Incorrecta");
+  const [mensajeErrorDocumentacion, setMensajeErrorDocumentacion] = useState(
+    "La Cédula Ingresada Ya Esta Registrada Pero, La Nacionalidad Seleccionada Es Incorrecta"
+  );
   const [swicth, setSwicth] = useState(false);
   const [swicthDocumentacion, setSwicthDocumentacion] = useState(false);
 
@@ -53,73 +55,75 @@ export default function ClienteRegistrado() {
     const { cedula, documentacion } = cedulacliente;
     setNumeroCedula(Number(cedula));
     setDocumentacion(documentacion);
-
-    let [documentacionVerificada] = await Promise.all([
-      (async () => {
-        const resultadoSeguroDocumentacion = await fetchComponents
-          .filter(
-            (obj) =>
-              obj.nacionalidad === documentacion &&
-              obj.cedula_de_cliente === Number(cedula)
-          )
-          .some(
-            (obj) =>
-              obj.nacionalidad === documentacion &&
-              obj.cedula_de_cliente === Number(cedula)
-          );
-        return resultadoSeguroDocumentacion;
-      })(),
-    ]);
-
-        let [documentacionVerificadaPorMinimoError] = await Promise.all([
-      (async () => {
-        const resultadoSeguroDocumentacion = await fetchComponents
-          .filter(
-            (obj) =>
-              obj.nacionalidad !== documentacion &&
-              obj.cedula_de_cliente === Number(cedula)
-          )
-          .some(
-            (obj) =>
-              obj.nacionalidad !== documentacion &&
-              obj.cedula_de_cliente === Number(cedula)
-          );
-        return resultadoSeguroDocumentacion;
-      })(),
-    ]);
-
-    if (documentacionVerificada) {
-          (async () => {
-      const respuesta = await fetch({
-        url: "http://localhost:3000/api/cliente_usuario",
-      });
-      if (respuesta) {
-        setFetchComponents(respuesta.results);
-      }
-    })();
-      enrutador.push(
-        `/facturar?cedulacliente=${JSON.stringify(
-          cedulacliente
-        )}&nombredeusuario=${
-          JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
-        }`
-      );
-
-    } else if (documentacionVerificadaPorMinimoError) {
-
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-      setSwicthDocumentacion(true);
-      setTimeout(() => {
-        setSwicthDocumentacion(false);
-      }, 2500);
-
-
-    } else {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+    if (Object.keys(fetchComponents).length === 0) {
       setSwicth(true);
       setTimeout(() => {
         setSwicth(false);
-      }, 2500);
+      }, 1500);
+    } else {
+      let [documentacionVerificada] = await Promise.all([
+        (async () => {
+          const resultadoSeguroDocumentacion = await fetchComponents
+            .filter(
+              (obj) =>
+                obj.nacionalidad === documentacion &&
+                obj.cedula_de_cliente === Number(cedula)
+            )
+            .some(
+              (obj) =>
+                obj.nacionalidad === documentacion &&
+                obj.cedula_de_cliente === Number(cedula)
+            );
+          return resultadoSeguroDocumentacion;
+        })(),
+      ]);
+
+      let [documentacionVerificadaPorMinimoError] = await Promise.all([
+        (async () => {
+          const resultadoSeguroDocumentacion = await fetchComponents
+            .filter(
+              (obj) =>
+                obj.nacionalidad !== documentacion &&
+                obj.cedula_de_cliente === Number(cedula)
+            )
+            .some(
+              (obj) =>
+                obj.nacionalidad !== documentacion &&
+                obj.cedula_de_cliente === Number(cedula)
+            );
+          return resultadoSeguroDocumentacion;
+        })(),
+      ]);
+
+      if (documentacionVerificada) {
+        (async () => {
+          const respuesta = await fetch({
+            url: "http://localhost:3000/api/cliente_usuario",
+          });
+          if (respuesta) {
+            setFetchComponents(respuesta.results);
+          }
+        })();
+        enrutador.push(
+          `/facturar?cedulacliente=${JSON.stringify(
+            cedulacliente
+          )}&nombredeusuario=${
+            JSON.stringify(nombreUsuario) || nombreDeUsarioPasado
+          }`
+        );
+      } else if (documentacionVerificadaPorMinimoError) {
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        setSwicthDocumentacion(true);
+        setTimeout(() => {
+          setSwicthDocumentacion(false);
+        }, 2500);
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        setSwicth(true);
+        setTimeout(() => {
+          setSwicth(false);
+        }, 2500);
+      }
     }
   });
 
@@ -164,7 +168,8 @@ export default function ClienteRegistrado() {
           </section>
           <section className={style.contenedorBotonesEnlace}>
             <button className={style.botonUsuario}>
-              Usuario: {nombreUsuario || nombreDeUsarioPasado.replace(/["']/g, "")}
+              Usuario:{" "}
+              {nombreUsuario || nombreDeUsarioPasado.replace(/["']/g, "")}
             </button>
             <section>
               <form method="POST" onSubmit={nuevoCliente}>
@@ -246,7 +251,7 @@ export default function ClienteRegistrado() {
                     >
                       {mensajeErrorDocumentacion}
                     </p>
-                    )}
+                  )}
                   <section className={style.contenedorBotonFormulario}>
                     <button
                       className={`${style.botonEnviar} ${style.botonFactura}`}

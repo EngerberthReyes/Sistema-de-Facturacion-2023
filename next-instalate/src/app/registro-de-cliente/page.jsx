@@ -44,17 +44,23 @@ export default function RegistroDeCliente() {
       }
     })();
   }, []);
+
+  let documentacionVerificada;
+
   const onSubmit = handleSubmit(async (datos) => {
     const { cedula, documentacion } = datos;
-    let [documentacionVerificada] = await Promise.all([
-      (async () => {
-        const resultadoSeguroDocumentacion = await fetchComponents
-          .filter((obj) => obj.cedula_de_cliente === Number(cedula))
-          .some((obj) => obj.cedula_de_cliente === Number(cedula));
-        return resultadoSeguroDocumentacion;
-      })(),
-    ]);
-
+    if (Object.keys(fetchComponents).length === 0) {
+      documentacionVerificada = false;
+    } else {
+      [documentacionVerificada] = await Promise.all([
+        (async () => {
+          const resultadoSeguroDocumentacion = await fetchComponents
+            .filter((obj) => obj.cedula_de_cliente === Number(cedula))
+            .some((obj) => obj.cedula_de_cliente === Number(cedula));
+          return resultadoSeguroDocumentacion;
+        })(),
+      ]);
+    }
     if (documentacionVerificada) {
       setSwicth(true);
       setTimeout(() => {
@@ -69,14 +75,14 @@ export default function RegistroDeCliente() {
         });
         return response;
       })();
-          (async () => {
-      const respuesta = await fetch({
-        url: "http://localhost:3000/api/cliente_usuario",
-      });
-      if (respuesta) {
-        setFetchComponents(respuesta.results);
-      }
-    })();
+      (async () => {
+        const respuesta = await fetch({
+          url: "http://localhost:3000/api/cliente_usuario",
+        });
+        if (respuesta) {
+          setFetchComponents(respuesta.results);
+        }
+      })();
       enrutador.push(
         `/facturar?cedulacliente=${JSON.stringify(
           datos
