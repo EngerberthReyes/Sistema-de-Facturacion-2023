@@ -12,6 +12,6 @@ NAME_DATABASE=sistemadefacturacionalp_2
 USER_DATABASE=postgres
 PASSWORD_DATABASE=CONTRASEÑA
 
-Comando para crear e importar la base de datos:
+Comando para crear e importar la base de datos, recuerde que debe estar en la carpeta raíz del proyecto:
 
 psql -h localhost -p 5432 -U postgres -d postgres -v ON_ERROR_STOP=1 -f "./database/sistemadefacturacionalp_2.sql" && psql -h localhost -p 5432 -U postgres -d sistemadefacturacionalp_2 -c "\dt"
