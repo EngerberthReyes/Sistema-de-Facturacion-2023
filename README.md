@@ -1,20 +1,17 @@
-# Proyecto_ALP-365 - Sistema de Facturación.
-Algoritmo y Programacion II (2). Sección: "V". IUJO. 3er Semestre
-
-Estudiantes:
-
-Engerberth Reyes. C.I: 30.434.485
-
-Usuario de Engerberth Reyes en Git Hub: @EngerberthReyes
-
-Kleiver Chacón. C.I: 31.047.324
-
-Usuario de Kleiver Chacón en Git Hub: @KleiverChacon
-
-Profesor: Reynaldo González.
+# Sistema de Facturación.
 
 Breve explicación de que es un sistema de facturación:
 
 Un sistema de facturación es una plataforma específica para organizar y gestionar los procesos de cobro/pago de una empresa. Se trata de una solución enfocada a optimizar el flujo de caja y agilizar el cobro, así como hacerlo más seguro y eficiente.
 
-La herramienta profesionaliza la gestión de los cobros haciendo que los procesos sean automáticos, modernos y sistemáticos.
+Deberá crear un .env o .env.local y crear las siguientes variables y coloque sus datos correpondientes, los ya colocados son de ejemplo menos la NAME_DATABASE:
+
+HOST_DATABASE=localhost
+PORT_DATABASE=5432
+NAME_DATABASE=sistemadefacturacionalp_2
+USER_DATABASE=postgres
+PASSWORD_DATABASE=CONTRASEÑA
+
+Comando para crear e importar la base de datos:
+
+psql -h localhost -p 5432 -U postgres -d postgres -v ON_ERROR_STOP=1 -f "./database/sistemadefacturacionalp_2.sql" && psql -h localhost -p 5432 -U postgres -d sistemadefacturacionalp_2 -c "\dt"
