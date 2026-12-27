@@ -32,7 +32,6 @@
   margin: 0;
 }
 
-/* Navegación */
 .navegacion {
   box-sizing: border-box;
   background: rgba(0, 0, 0, 0.92);
@@ -1008,7 +1007,6 @@
   border-bottom: none;
 }
 
-/* Responsividad */
 @media screen and (max-width: 1260px) {
   .marcoProducto {
     grid-template-columns: repeat(2, minmax(0, 1fr));

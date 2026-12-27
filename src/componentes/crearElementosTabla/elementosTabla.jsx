@@ -121,7 +121,11 @@ const ElementosTabla = ({
               style={{ borderBottom: "2px solid #eeeeee" }}
             ></td>
             <td
-              style={{ borderTop: "none", borderBottom: "2px solid #eeeeee" }}
+              style={{
+                borderTop: "none",
+                borderBottom: "2px solid #eeeeee",
+                borderRight: "2px solid #eeeeee",
+              }}
             ></td>
           </tr>
           <tr>
@@ -131,7 +135,9 @@ const ElementosTabla = ({
             <td className={styles.celdasSinBordes}></td>
             <td className={styles.celdasSinBordes}></td>
             <td className={styles.celdasSinBordesTotal}>+ 16%</td>
-            <td style={{ borderTop: "none" }}></td>
+            <td
+              style={{ borderTop: "none", borderRight: "2px solid #eeeeee" }}
+            ></td>
           </tr>
           <tr>
             <td className={styles.td} style={{ padding: "14px 0" }}>
@@ -139,22 +145,40 @@ const ElementosTabla = ({
             </td>
             <td
               className={styles.celdasSinBordes}
-              style={{ borderTop: "2px solid #eeeeee" }}
+              style={{
+                borderTop: "2px solid #eeeeee",
+                borderBottom: "2px solid #eeeeee",
+              }}
             >{`Precio Neto: ${totalSinIva.toFixed(2)} US$`}</td>
             <td
               className={styles.celdasSinBordes}
-              style={{ borderTop: "2px solid #eeeeee" }}
+              style={{
+                borderTop: "2px solid #eeeeee",
+                borderBottom: "2px solid #eeeeee",
+              }}
             ></td>
             <td
               className={styles.celdasSinBordesTotal}
-              style={{ borderTop: "2px solid #eeeeee" }}
+              style={{
+                borderTop: "2px solid #eeeeee",
+                borderBottom: "2px solid #eeeeee",
+              }}
             >
               Total:{" "}
               <span
-                style={{ color: "#00ff00", fontSize: "15px" }}
+                style={{
+                  color: "#00ff00",
+                  fontSize: "15px",
+                }}
               >{`${totalConIva} US$`}</span>
             </td>
-            <td style={{ borderTop: "2px solid #eeeeee" }}></td>
+            <td
+              style={{
+                borderTop: "2px solid #eeeeee",
+                borderBottom: "2px solid #eeeeee",
+                borderRight: "2px solid #eeeeee",
+              }}
+            ></td>
           </tr>
         </>
       )}

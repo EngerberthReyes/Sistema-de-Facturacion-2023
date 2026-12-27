@@ -197,9 +197,7 @@ const FacturarContenido = () => {
             return;
           }
         }
-      } catch {
-        // Sin base de datos o sin conexión: consulta respaldo en localStorage
-      }
+      } catch {}
 
       if (activo) {
         const clientesLocales = leerArrayLocal(CLAVE_CLIENTES_LOCAL);
