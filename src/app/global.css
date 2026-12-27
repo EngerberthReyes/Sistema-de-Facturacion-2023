@@ -1,0 +1,74 @@
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  overflow-x: hidden;
+  color-scheme: dark;
+}
+
+@font-face {
+  font-family: ProximaNovaFont;
+  src: url(./ProximaNovaFont.otf) format("opentype");
+}
+
+.body {
+  overflow-y: auto;
+}
+
+::-webkit-scrollbar {
+  width: 18px;
+}
+
+::-webkit-scrollbar-button,
+::-webkit-scrollbar-button:single-button,
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5) inset;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  border: 2px dashed #ffffff;
+}
+
+/* Quita las flechas de arriba y abajo en input[type="number"] */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Todos los inputs en negro con !important */
+input {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+input::placeholder {
+  color: #cccccc !important;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  word-break: break-word;
+  font-family: "ProximaNovaFont", sans-serif;
+}
+
+::selection {
+  background-color: #000000;
+  color: #fe1;
+}

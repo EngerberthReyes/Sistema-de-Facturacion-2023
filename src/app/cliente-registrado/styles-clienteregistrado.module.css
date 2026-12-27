@@ -1,0 +1,401 @@
+/* @font-face se utiliza para precargar fuentes descargadas y guardadas en una carpeta para mostrarlas en un HTML sin recurrir a etiqueta <link> */
+
+@font-face {
+  font-family: ProximaNovaFont;
+  src: url(../ProximaNovaFont.otf) format("opentype");
+}
+
+.input::placeholder {
+  color: #cccccc;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: 100%;
+  margin: 0;
+  font-family: ProximaNovaFont, sans-serif, arial;
+  box-sizing: border-box;
+  text-align: justify;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
+  background-size: cover;
+}
+
+.body *,
+.body *::before,
+.body *::after {
+  box-sizing: border-box;
+}
+
+.cabezera {
+  flex: 0 0 auto;
+  display: flex;
+  background: #000000;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  width: 100%;
+  min-height: 5.5rem;
+  padding: 0.4rem 1.25rem;
+  border-bottom: 8px double #ffffff;
+}
+
+.contenedorTitulo {
+  min-width: 0;
+}
+
+.tituloHeader,
+.titulo {
+  font-size: clamp(1.25rem, 2.3vw, 1.875rem);
+  color: #ffffff;
+}
+
+.titulo {
+  width: 100%;
+  font-weight: bold;
+  font-size: clamp(1.2rem, 2.3vw, 1.85rem);
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 0.4s ease;
+  box-shadow:
+    0.5rem 0.5rem 1rem #000000,
+    -0.5em -0.5rem 1rem #000;
+  margin: 0 0 8px 0;
+  position: relative;
+  bottom: 6px;
+  padding: 6px 10px;
+  border-style: dashed solid;
+  border-color: #ffffff;
+  text-align: center;
+  background: #090303;
+  color: #ffffff;
+}
+
+.contenedorCedulaInput {
+  width: 100%;
+  max-width: 37.5rem;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  column-gap: clamp(0.5rem, 2vw, 1rem);
+}
+
+.selecion {
+  flex: 0 0 auto;
+  width: clamp(4rem, 14vw, 5.25rem);
+  background: #000000;
+  font-weight: bold;
+  color: #ffffff;
+  font-size: clamp(0.95rem, 1.8vw, 1rem);
+  padding: 0.85rem 0.75rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 0.4s ease;
+  box-shadow:
+    0.5rem 0.5rem 1rem #000000,
+    -0.5em -0.5rem 1rem #000;
+  margin: 12px 0 8px 0;
+  outline: none;
+  font-family: "ProximaNovaFont", sans-serif;
+}
+
+.contenedorGeneral {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  position: relative;
+  background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
+  background-size: cover;
+  width: 100%;
+  padding: 0.75rem 1rem 4.5rem 1rem;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.contenedorInicio {
+  width: 100%;
+  max-width: 960px;
+  max-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contenedorInicio > form {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.contenedorFormulario {
+  background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: clamp(1rem, 3vw, 2rem) clamp(0.85rem, 3vw, 1.75rem);
+  -webkit-clip-path: polygon(
+    0 20px,
+    20px 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    20px 100%,
+    0 calc(100% - 20px)
+  );
+  clip-path: polygon(
+    0 20px,
+    20px 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    20px 100%,
+    0 calc(100% - 20px)
+  );
+  border-style: dashed solid;
+  border-color: #ffffff;
+}
+
+.contenedorInputs {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 38rem;
+  min-width: 0;
+}
+
+.input {
+  flex: 1;
+  width: 100%;
+  max-width: 600px;
+  min-width: 0;
+  background: #000000;
+  font-weight: bold;
+  color: #ffffff;
+  font-size: clamp(0.95rem, 1.8vw, 1rem);
+  padding: 0.85rem 1rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 0.4s ease;
+  box-shadow:
+    0.5rem 0.5rem 1rem #000000,
+    -0.5em -0.5rem 1rem #000;
+  margin: 12px 0 8px 0;
+  outline: none;
+  font-family: "ProximaNovaFont", sans-serif;
+}
+
+.label[for="Cedula"],
+.label[for="Telefono"],
+.label[for="Nombre"],
+.label[for="Apellido"],
+.label[for="Precio"] {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 0.4s ease;
+  box-shadow:
+    0.5rem 0.5rem 1rem #000000,
+    -0.5em -0.5rem 1rem #000;
+  margin: 10px 0 -6px 0;
+  position: relative;
+  bottom: 0.35rem;
+  text-align: center;
+  font-size: clamp(0.875rem, 1.5vw, 1rem);
+  padding: 5px 12px;
+  border-style: dashed solid;
+  border-color: #ffffff;
+  background: #090303;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.contenedorBotonFormulario {
+  width: 100%;
+  text-align: center;
+}
+
+.botonEnviar {
+  background: #e5e1e1;
+  font-weight: bold;
+  color: #000;
+  font-size: 1rem;
+  padding: 0.85rem 2rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow:
+    0.5rem 0.5rem 1rem #000000,
+    -0.5em -0.5rem 1rem #000;
+  margin: 12px 0 6px 0;
+  width: 70%;
+  max-width: 420px;
+}
+
+.botonEnviar:hover {
+  box-shadow:
+    0.5em 0.5rem 1rem #fff,
+    -0.5em -0.5rem 1rem #ccc;
+  background: #000;
+  color: #fff;
+}
+
+.contenedorBotonesEnlace {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.4rem 1rem;
+}
+
+.botonRegcliente,
+.botonUsuario {
+  background: #e5e1e1;
+  font-weight: bold;
+  color: #000;
+  font-size: clamp(0.85rem, 1.4vw, 0.95rem);
+  padding: 0.65rem 0.95rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow:
+    0.5rem 0.5rem 1rem #000000,
+    -0.5em -0.5rem 1rem #000;
+  margin: 0.25rem 0;
+  max-width: 100%;
+}
+
+.botonUsuario {
+  cursor: default;
+}
+
+.botonRegcliente:hover,
+.botonUsuario:hover {
+  box-shadow:
+    0.5em 0.5rem 1rem #fff,
+    -0.5em -0.5rem 1rem #ccc;
+  background: #000;
+  color: #fff;
+}
+
+.footer {
+  flex: 0 0 auto;
+  display: grid;
+  position: fixed;
+  border-top: 4px dashed #ffffff;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3.75rem;
+  padding: 0.35rem 0.75rem;
+  background: #000000;
+  z-index: 10;
+}
+
+.textoFooter {
+  justify-self: center;
+  align-self: center;
+  text-align: center;
+  color: #ffffff;
+  font-size: clamp(0.85rem, 1.8vw, 1.15rem);
+  word-break: break-word;
+  margin: 0 10px;
+}
+
+.errorInput {
+  color: #ffeb3b;
+  background: #000000e8;
+  font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+  border-radius: 14px;
+  align-self: center;
+  padding: 8px 12px;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+/* Tablets y pantallas medianas */
+@media screen and (max-width: 1100px) {
+  .body {
+    text-align: center;
+  }
+
+  .cabezera {
+    padding: 0.45rem 0.75rem;
+    justify-content: center;
+  }
+
+  .titulo {
+    width: 100%;
+  }
+
+  .contenedorCedulaInput {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .contenedorFormulario {
+    width: 96%;
+  }
+
+  .contenedorInputs {
+    width: 100%;
+    align-items: center;
+  }
+
+  .label[for="Cedula"],
+  .label[for="Telefono"],
+  .label[for="Nombre"],
+  .label[for="Apellido"],
+  .label[for="Precio"] {
+    margin-top: 8px;
+    text-align: center;
+  }
+
+  .input {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .botonEnviar {
+    width: 75%;
+    max-width: 100%;
+  }
+}
+
+/* Celulares */
+@media screen and (max-width: 480px) {
+  .cabezera {
+    border-bottom-width: 5px;
+  }
+
+  .contenedorGeneral {
+    padding: 0.5rem 0.6rem 4.25rem 0.6rem;
+  }
+
+  .contenedorFormulario {
+    width: 100%;
+    padding: 1rem 0.8rem;
+  }
+
+  .contenedorBotonesEnlace {
+    gap: 0.35rem 0.6rem;
+  }
+
+  .botonEnviar {
+    width: 100%;
+    padding: 0.8rem 1rem;
+  }
+}

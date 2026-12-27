@@ -1,0 +1,243 @@
+@font-face {
+  font-family: ProximaNovaFont;
+  src: url(../ProximaNovaFont.otf) format("opentype");
+}
+
+.body,
+.body *,
+.body *::before,
+.body *::after {
+  box-sizing: border-box;
+}
+
+.body {
+  font-family: ProximaNovaFont, sans-serif, arial;
+  background: url(../IMG/Banner/Patron.png) no-repeat center center fixed;
+  background-size: cover;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: 100%;
+  margin: 0;
+  padding: clamp(0.35rem, 1.2vw, 0.75rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.contenedorPrincipal {
+  width: 100%;
+  max-width: 1400px;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: url(../IMG/Banner/Rosas.png) no-repeat center center fixed;
+  background-size: cover;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  margin: auto;
+  padding: clamp(0.5rem, 1.5vw, 1.1rem);
+  gap: 0.5rem;
+  border: 1px solid #ffffff;
+  overflow: hidden;
+}
+
+.tablaContenedor {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0.25rem 0;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+.table,
+.td,
+.tr,
+.th {
+  border: 2px solid #eeeeee;
+  background: #0f0f0f;
+  border-collapse: collapse;
+  padding: clamp(0.45rem, 1vw, 0.75rem) clamp(0.3rem, 0.8vw, 0.65rem);
+  font-size: clamp(0.75rem, 1.35vw, 0.95rem);
+  text-align: center;
+  word-break: break-word;
+  color: #eeeeee;
+}
+
+.table {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.cantidad {
+  width: auto;
+  min-width: 5.5rem;
+}
+
+.textoCantidad {
+  margin: 0;
+  color: #eeeeee;
+  font-size: clamp(0.8rem, 1.35vw, 1rem);
+}
+
+.celdasSinBordes,
+.celdaSinbordes {
+  border: none;
+}
+
+.celdasSinBordesTotal,
+.celdaSinbordesTotal {
+  min-width: 7rem;
+  border: none;
+}
+
+.p,
+.h1 {
+  color: #ffffff;
+  text-align: center;
+  margin: 0;
+  font-weight: bold;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+}
+
+.contenedorFlex {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-direction: row;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.titulosContenedor {
+  flex: 0 0 auto;
+  width: 96%;
+  max-width: 1200px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.h1,
+.titulo {
+  margin-top: 0.25rem;
+  font-size: clamp(1.35rem, 2.8vw, 2.15rem);
+}
+
+.tituloH1 {
+  margin-bottom: 0.25rem;
+}
+
+.titulo {
+  font-size: clamp(0.9rem, 1.65vw, 1.45rem);
+  background: #000000;
+  padding: 0.45rem 0.75rem;
+  border: 2px solid #ffffff;
+  margin-top: 0;
+}
+
+.tituloFactura {
+  font-size: clamp(0.9rem, 1.65vw, 1.45rem);
+  background: #000000;
+  padding: 0.45rem 0.85rem;
+  border: 2px solid #ffffff;
+  margin: 0;
+}
+
+.botonFactura {
+  background: #e5e1e1;
+  font-weight: bold;
+  color: #000;
+  font-size: clamp(0.85rem, 1.3vw, 1rem);
+  padding: 0.7rem clamp(1.25rem, 3vw, 3rem);
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  box-shadow:
+    0.5rem 0.5rem 1rem #000000,
+    -0.5em -0.5rem 1rem #000;
+}
+
+.botonFactura:hover {
+  box-shadow:
+    0.5em 0.5rem 1rem #fff,
+    -0.5em -0.5rem 1rem #ccc;
+  background: #000;
+  color: #fff;
+}
+
+.botonFactura:active {
+  transform: scale(0.95);
+  box-shadow:
+    0.2rem 0.2rem 1rem #fff,
+    inset -0.2rem -0.2rem 1rem #ccc;
+}
+
+@media screen and (max-width: 1260px) {
+  .contenedorPrincipal {
+    justify-content: flex-start;
+  }
+
+  .titulosContenedor {
+    justify-content: center;
+  }
+
+  .tablaContenedor {
+    margin: 0.25rem 0;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .titulosContenedor,
+  .contenedorFlex {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .titulo,
+  .tituloFactura {
+    text-align: center;
+    width: 100%;
+  }
+
+  .botonFactura {
+    width: 100%;
+    padding: 0.65rem 1rem;
+  }
+}
+
+@media print {
+  .body {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    background: #ffffff;
+  }
+
+  .contenedorPrincipal {
+    height: auto;
+    overflow: visible;
+    background: #ffffff;
+    border: 1px solid #000000;
+  }
+
+  .tablaContenedor {
+    overflow: visible;
+  }
+
+  .botonFactura {
+    display: none;
+  }
+}

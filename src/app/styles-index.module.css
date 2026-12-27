@@ -1,0 +1,329 @@
+/* @font-face se utiliza para precargar fuentes descargadas y guardadas en una carpeta para mostrarlas en un HTML sin recurrir a etiqueta <link> */
+
+@font-face {
+  font-family: ProximaNovaFont;
+  src: url(./ProximaNovaFont.otf) format("opentype");
+}
+
+.input::placeholder {
+  color: #000000;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  width: 100%;
+  margin: 0;
+  font-family: ProximaNovaFont, sans-serif, arial;
+  box-sizing: border-box;
+  text-align: justify;
+  overflow-wrap: break-word;
+  overflow-x: clip;
+  background: url(IMG/Banner/Facturacion.png) no-repeat center center fixed;
+  background-size: cover;
+}
+
+.body *,
+.body *::before,
+.body *::after {
+  box-sizing: border-box;
+}
+
+.cabezera {
+  display: flex;
+  background: #000000;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 6.5rem;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 8px double #ffffff;
+}
+
+.contenedorTitulo {
+  margin-left: 3rem;
+}
+
+.tituloHeader,
+.titulo {
+  font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+  color: #ffffff;
+}
+
+.titulo {
+  width: 100%;
+  font-weight: bold;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 0.4s ease;
+  box-shadow:
+    0.5rem 0.5rem 1rem #000000,
+    -0.5em -0.5rem 1rem #000;
+  margin: 0 0 10px 0;
+  position: relative;
+  bottom: 12px;
+  padding: 6px 10px;
+  border-style: dashed solid;
+  border-color: #ffffff;
+  text-align: center;
+  background: #090303;
+  color: #ffffff;
+}
+
+.contenedorGeneral {
+  flex: 1;
+  display: flex;
+  position: relative;
+  background: url(IMG/Banner/Facturacion.png) no-repeat center center fixed;
+  background-size: cover;
+  width: 100%;
+  padding: 1.5rem 1rem 5.5rem 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.contenedorInicio {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contenedorInicio > form {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.contenedorFormulario {
+  background: url(IMG/Banner/RosasOpacas.png) center / cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 320px;
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2rem);
+  clip-path: polygon(
+    0 20px,
+    20px 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    20px 100%,
+    0 calc(100% - 20px)
+  );
+  border-style: dashed solid;
+  border-color: #ffffff;
+}
+
+.contenedorInputs {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 38rem;
+  min-width: 0;
+}
+
+.input {
+  width: 100%;
+  max-width: 600px;
+  min-width: 0;
+  background: #e5e1e1;
+  font-weight: bold;
+  color: #000;
+  font-size: clamp(0.95rem, 1.8vw, 1rem);
+  padding: 0.9rem 1rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 0.4s ease;
+  box-shadow:
+    0.5rem 0.5rem 1rem #000000,
+    -0.5em -0.5rem 1rem #000;
+  margin: 17px 0 10px 0;
+  outline: none;
+  font-family: "ProximaNovaFont", sans-serif;
+}
+
+.label {
+  width: fit-content;
+  min-width: 12rem;
+  max-width: 100%;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  transition: all 0.4s ease;
+  box-shadow:
+    0.5rem 0.5rem 1rem #000000,
+    -0.5em -0.5rem 1rem #000;
+  margin: 13px 0 -9px 0;
+  position: relative;
+  bottom: 12px;
+  text-align: center;
+  font-size: clamp(0.95rem, 1.6vw, 1.0625rem);
+  padding: 6px 12px;
+  border-style: dashed solid;
+  border-color: #ffffff;
+  background: #090303;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.contenedorBotonFormulario {
+  width: 100%;
+  text-align: center;
+}
+
+.botonEnviar {
+  background: #e5e1e1;
+  font-weight: bold;
+  color: #000;
+  font-size: 1rem;
+  padding: 1rem 2rem;
+  border: 2px solid #eee;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow:
+    0.5rem 0.5rem 1rem #000000,
+    -0.5em -0.5rem 1rem #000;
+  margin: 17px 0 10px 0;
+  width: 70%;
+  max-width: 420px;
+}
+
+.botonEnviar:hover:not(:disabled) {
+  box-shadow:
+    0.5em 0.5rem 1rem #fff,
+    -0.5em -0.5rem 1rem #ccc;
+  background: #000;
+  color: #fff;
+}
+
+.botonEnviar:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.textoUsuario {
+  text-align: left;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.footer {
+  display: grid;
+  position: fixed;
+  border-top: 4px dashed #ffffff;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 64px;
+  padding: 0.5rem 0.75rem;
+  background: #000000;
+  z-index: 10;
+}
+
+.textoFooter {
+  justify-self: center;
+  align-self: center;
+  text-align: center;
+  overflow-wrap: break-word;
+  color: #ffffff;
+  font-size: clamp(0.9rem, 2vw, 1.25rem);
+  margin: 0 10px;
+}
+
+.label:hover {
+  color: #ffffff;
+}
+
+.errorInput {
+  color: #ffeb3b;
+  background: #000000e8;
+  font-size: clamp(0.875rem, 1.6vw, 1rem);
+  align-self: center;
+  border-radius: 14px;
+  padding: 10px 14px;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* Tablets y pantallas medianas */
+@media screen and (max-width: 1066px) {
+  .body {
+    text-align: center;
+  }
+
+  .cabezera {
+    justify-content: center;
+    padding: 0.75rem 1rem;
+  }
+
+  .contenedorTitulo {
+    margin: 0;
+  }
+
+  .titulo {
+    width: 100%;
+  }
+
+  .contenedorFormulario {
+    width: 96%;
+    min-height: auto;
+  }
+
+  .contenedorInputs {
+    width: 100%;
+    align-items: center;
+  }
+
+  .label {
+    width: fit-content;
+    min-width: 50%;
+    text-align: center;
+  }
+
+  .enlaceRegcliente {
+    margin: 5px;
+  }
+
+  .input {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .botonEnviar {
+    width: 85%;
+    max-width: 100%;
+  }
+}
+
+/* Celulares */
+@media screen and (max-width: 480px) {
+  .cabezera {
+    min-height: 5rem;
+    border-bottom-width: 5px;
+  }
+
+  .contenedorGeneral {
+    padding: 1rem 0.65rem 5rem 0.65rem;
+  }
+
+  .contenedorFormulario {
+    width: 100%;
+    padding: 1.25rem 0.85rem;
+  }
+
+  .label {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .botonEnviar {
+    width: 100%;
+    padding: 0.9rem 1rem;
+  }
+}
