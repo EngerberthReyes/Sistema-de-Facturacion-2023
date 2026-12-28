@@ -5,6 +5,17 @@ import Image from "next/image";
 import stylesModal from "../../app/facturar/styles-facturar.module.css";
 import styleInputs from "../../app/cliente-registrado/styles-clienteregistrado.module.css";
 
+const sanitizarDecimal = (texto) => {
+  const soloPermitidos = String(texto ?? "").replace(/[^0-9.]/g, "");
+  const partes = soloPermitidos.split(".");
+  const entero = (partes[0] || "").slice(0, 5);
+  if (partes.length === 1) {
+    return entero;
+  }
+  const decimales = (partes[1] || "").slice(0, 2);
+  return `${entero}.${decimales}`;
+};
+
 const VentanaModal = ({
   estadoModal,
   modificadorEstadoModal,
@@ -17,23 +28,29 @@ const VentanaModal = ({
   const [nombreImagen, setNombreImagen] = useState("/PatronMas.png");
   const [imagen, setImagen] = useState(null);
   const [imagenAgregada, setImagenAgregada] = useState("");
+  const [enviando, setEnviando] = useState(false);
+
   const timeoutRef = useRef(null);
+  const blobUrlRef = useRef("");
+
+  const liberarBlobActual = () => {
+    if (blobUrlRef.current && blobUrlRef.current.startsWith("blob:")) {
+      URL.revokeObjectURL(blobUrlRef.current);
+      blobUrlRef.current = "";
+    }
+  };
 
   useEffect(() => {
     return () => {
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
-      if (imagenAgregada && imagenAgregada.startsWith("blob:")) {
-        URL.revokeObjectURL(imagenAgregada);
-      }
+      liberarBlobActual();
     };
-  }, [imagenAgregada]);
+  }, []);
 
   const limpiarEstadoModal = () => {
-    if (imagenAgregada && imagenAgregada.startsWith("blob:")) {
-      URL.revokeObjectURL(imagenAgregada);
-    }
+    liberarBlobActual();
     setNombreProducto("X Producto");
     setPrecioProducto(0);
     setImagen(null);
@@ -42,45 +59,55 @@ const VentanaModal = ({
   };
 
   const cerrarModalConAnimacion = () => {
+    if (enviando) return;
     if (typeof setMostrarModal === "function") {
       setMostrarModal(false);
+    }
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
     }
     timeoutRef.current = setTimeout(() => {
       if (typeof modificadorEstadoModal === "function") {
         modificadorEstadoModal(false);
       }
-    }, 500);
+    }, 300);
   };
 
   const manejadorInformacion = async (event) => {
     event.preventDefault();
+    if (enviando) return;
 
     const nombreFinal =
       nombreProducto && nombreProducto.trim() !== ""
         ? nombreProducto.trim()
         : "X Producto";
+    const precioNum = Number(precioProducto);
     const precioFinal =
-      Number(precioProducto) >= 0 ? Number(precioProducto) : 0;
+      Number.isFinite(precioNum) && precioNum >= 0 ? precioNum : 0;
 
-    if (typeof onSubmit === "function") {
-      await onSubmit(nombreFinal, precioFinal, imagen, nombreImagen, "");
-    }
-
-    limpiarEstadoModal();
-    if (typeof setMostrarModal === "function") {
-      setMostrarModal(false);
-    }
-    if (typeof modificadorEstadoModal === "function") {
-      modificadorEstadoModal(false);
+    setEnviando(true);
+    try {
+      if (typeof onSubmit === "function") {
+        await onSubmit(nombreFinal, precioFinal, imagen, nombreImagen, "");
+      }
+      limpiarEstadoModal();
+      if (typeof setMostrarModal === "function") {
+        setMostrarModal(false);
+      }
+      if (typeof modificadorEstadoModal === "function") {
+        modificadorEstadoModal(false);
+      }
+    } finally {
+      setEnviando(false);
     }
   };
 
   const cambiarNombre = (event) => {
     const { value, scrollHeight } = event.target;
-
     event.target.style.height = "auto";
-    event.target.style.height = `${scrollHeight}px`;
-
+    if (scrollHeight > 0) {
+      event.target.style.height = `${scrollHeight}px`;
+    }
     setNombreProducto(value);
   };
 
@@ -96,50 +123,49 @@ const VentanaModal = ({
       setPrecioProducto(0);
       return;
     }
-    if (value.length <= 7 && /^\d*(\.\d{0,2})?$/.test(value)) {
-      const numero = parseFloat(value);
-      if (!Number.isNaN(numero) && numero >= 0) {
-        setPrecioProducto(numero);
-      }
+    const formateado = sanitizarDecimal(value).slice(0, 7);
+    if (formateado !== value) {
+      event.target.value = formateado;
+    }
+    const numero = parseFloat(formateado);
+    if (!Number.isNaN(numero) && numero >= 0) {
+      setPrecioProducto(numero);
+    } else if (formateado === "") {
+      setPrecioProducto(0);
     }
   };
 
   const manejarPegadoPrecio = (event) => {
-    const textoPegado = event.clipboardData.getData("text");
-    const limpio = textoPegado.replace(/[^0-9.]/g, "");
-    if (!limpio) {
-      event.preventDefault();
-      return;
-    }
-    const numero = parseFloat(limpio);
-    if (Number.isNaN(numero) || numero < 0) {
-      event.preventDefault();
-      return;
-    }
+    const textoPegado = event.clipboardData?.getData("text") ?? "";
+    const limpio = sanitizarDecimal(textoPegado).slice(0, 7);
     event.preventDefault();
-    event.target.value = limpio;
-    setPrecioProducto(numero);
+    if (!limpio) return;
+    const numero = parseFloat(limpio);
+    if (!Number.isNaN(numero) && numero >= 0) {
+      event.target.value = limpio;
+      setPrecioProducto(numero);
+    }
   };
 
   const obtenerImagen = (event) => {
     const archivo = event.target.files?.[0];
     if (!archivo) return;
 
-    if (imagenAgregada && imagenAgregada.startsWith("blob:")) {
-      URL.revokeObjectURL(imagenAgregada);
-    }
+    liberarBlobActual();
 
     const nombreImage = archivo.name;
     setImagen(archivo);
     setNombreImagen(nombreImage);
 
     const urlVistaPrevia = URL.createObjectURL(archivo);
+    blobUrlRef.current = urlVistaPrevia;
     setImagenAgregada(urlVistaPrevia);
   };
 
   if (!estadoModal) return null;
 
   const srcVistaPrevia = imagenAgregada || "/PatronMas.png";
+  const esBlob = srcVistaPrevia.startsWith("blob:");
 
   return (
     <form method="POST" onSubmit={manejadorInformacion}>
@@ -176,6 +202,7 @@ const VentanaModal = ({
               border: "2px solid #eeeeee",
             }}
             onClick={cerrarModalConAnimacion}
+            disabled={enviando}
           >
             <Image
               width={20}
@@ -275,7 +302,7 @@ const VentanaModal = ({
                   title={nombreImagen || "Imagen Por Defecto"}
                   width={350}
                   height={350}
-                  unoptimized={srcVistaPrevia.startsWith("blob:")}
+                  unoptimized={esBlob}
                   style={{
                     width: "100%",
                     maxWidth: "350px",
@@ -321,6 +348,7 @@ const VentanaModal = ({
               <button
                 type="submit"
                 className={stylesModal.botonFactura}
+                disabled={enviando}
                 style={{
                   width: "27rem",
                   margin: "1rem 0",
@@ -329,7 +357,7 @@ const VentanaModal = ({
                   boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
                 }}
               >
-                Agregar Nuevo Producto
+                {enviando ? "Agregando..." : "Agregar Nuevo Producto"}
               </button>
             </section>
           </section>

@@ -127,9 +127,7 @@ const ClienteRegistrado = () => {
           setUsandoLocalStorage(false);
           return;
         }
-      } catch {
-        
-      }
+      } catch {}
 
       if (activo) {
         const locales = leerClientesLocales();
@@ -213,9 +211,7 @@ const ClienteRegistrado = () => {
         if (respuesta?.results) {
           setFetchComponents(respuesta.results);
         }
-      } catch {
-        
-      }
+      } catch {}
 
       reset();
       enrutador.push(
@@ -363,7 +359,7 @@ const ClienteRegistrado = () => {
                     min="0"
                     step="1"
                     id="Cedula"
-                    placeholder="Ejem: 30434485"
+                    placeholder="Ejem: 11223344"
                     onKeyDown={bloquearTeclasNegativas}
                     onPaste={manejarPegado}
                   />

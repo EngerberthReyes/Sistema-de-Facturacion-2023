@@ -31,9 +31,7 @@ const guardarFacturaEnRespaldoLocal = (facturaData) => {
     const lista = Array.isArray(existentes) ? existentes : [];
     lista.push(facturaData);
     window.localStorage.setItem(CLAVE_FACTURAS_LOCAL, JSON.stringify(lista));
-  } catch {
-    
-  }
+  } catch {}
 };
 
 const parsearElementosUrl = (rawElementos, respaldoLocal) => {
@@ -46,13 +44,35 @@ const parsearElementosUrl = (rawElementos, respaldoLocal) => {
       try {
         const parseadoDirecto = JSON.parse(rawElementos);
         if (Array.isArray(parseadoDirecto)) return parseadoDirecto;
-      } catch {
-        
-      }
+      } catch {}
     }
   }
 
   return Array.isArray(respaldoLocal?.elementos) ? respaldoLocal.elementos : [];
+};
+
+const convertirNumeroMonto = (valor, fallback = 0) => {
+  if (typeof valor === "number") {
+    return Number.isFinite(valor) ? valor : fallback;
+  }
+  if (valor === null || valor === undefined || valor === "") {
+    return fallback;
+  }
+  const limpio = String(valor)
+    .trim()
+    .replace(/\s+/g, "")
+    .replace(/\.(?=\d{3}(\D|$))/g, "")
+    .replace(",", ".");
+  const num = Number(limpio);
+  return Number.isFinite(num) ? num : fallback;
+};
+
+const formatearMontoVE = (valor) => {
+  const num = convertirNumeroMonto(valor, 0);
+  return num.toLocaleString("es-VE", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
 };
 
 const FacturaContenido = () => {
@@ -68,9 +88,9 @@ const FacturaContenido = () => {
 
   const cantidadTotal =
     enrutador.get("cantidadTotal") ?? respaldoLocal?.cantidadTotal ?? "00";
-  const totalConIva =
+  const totalConIvaRaw =
     enrutador.get("totalConIva") ?? respaldoLocal?.totalConIva ?? "0.00";
-  const totalSinIva =
+  const totalSinIvaRaw =
     enrutador.get("totalSinIva") ?? respaldoLocal?.totalSinIva ?? "0.00";
   const metodoDePago =
     enrutador.get("metodoPago") ?? respaldoLocal?.metodoPago ?? "";
@@ -95,17 +115,25 @@ const FacturaContenido = () => {
     [primerValorElementos, respaldoLocal],
   );
 
+  const totalSinIvaNum = useMemo(
+    () => convertirNumeroMonto(totalSinIvaRaw, 0),
+    [totalSinIvaRaw],
+  );
+  const totalConIvaNum = useMemo(
+    () => convertirNumeroMonto(totalConIvaRaw, 0),
+    [totalConIvaRaw],
+  );
+
   useEffect(() => {
     if (enviadaRef.current) return;
     const tieneDatos =
-      elementos.length > 0 ||
-      Boolean(nombreDeCliente) ||
-      Boolean(cedulaDeCliente);
+      elementos.length > 0 &&
+      (Boolean(nombreDeCliente) || Boolean(cedulaDeCliente));
     if (!tieneDatos) return;
 
     enviadaRef.current = true;
 
-    const cedulaLimpia = String(cedulaDeCliente || "").replace(/[.,\s]/g, "");
+    const cedulaLimpia = String(cedulaDeCliente || "").replace(/[^\d]/g, "");
     const payloadFactura = {
       datos: elementos,
       elementos,
@@ -118,8 +146,8 @@ const FacturaContenido = () => {
       metodoDePago: metodoDePago,
       metodoPago: metodoDePago,
       cantidadTotal: cantidadTotal,
-      totalSinIva: totalSinIva,
-      totalConIva: totalConIva,
+      totalSinIva: totalSinIvaNum,
+      totalConIva: totalConIvaNum,
       fecha: new Date().toISOString(),
     };
 
@@ -132,9 +160,7 @@ const FacturaContenido = () => {
           method: "POST",
           body: payloadFactura,
         });
-      } catch {
-        
-      }
+      } catch {}
     })();
   }, [
     elementos,
@@ -145,8 +171,8 @@ const FacturaContenido = () => {
     tipoDocumentacion,
     metodoDePago,
     cantidadTotal,
-    totalSinIva,
-    totalConIva,
+    totalSinIvaNum,
+    totalConIvaNum,
   ]);
 
   const finalizar = () => {
@@ -195,7 +221,9 @@ const FacturaContenido = () => {
                   <td className={`${styles.td} ${styles.cantidad}`}>
                     <p className={styles.textoCantidad}>{elemento.cantidad}</p>
                   </td>
-                  <td className={styles.td}>{`${elemento.precio} US$`}</td>
+                  <td className={styles.td}>
+                    {`${formatearMontoVE(elemento.precio)} US$`}
+                  </td>
                 </tr>
               ))}
               <tr>
@@ -230,7 +258,9 @@ const FacturaContenido = () => {
                 <td
                   className={styles.celdasSinBordes}
                   style={{ borderTop: "2px solid #eeeeee" }}
-                >{`Precio Neto: ${totalSinIva} US$`}</td>
+                >
+                  {`Precio Neto: ${formatearMontoVE(totalSinIvaNum)} US$`}
+                </td>
                 <td
                   className={styles.celdasSinBordes}
                   style={{ borderTop: "2px solid #eeeeee" }}
@@ -240,9 +270,9 @@ const FacturaContenido = () => {
                   style={{ borderTop: "2px solid #eeeeee" }}
                 >
                   Total:{" "}
-                  <span
-                    style={{ color: "#00ff00", fontSize: "15px" }}
-                  >{`${totalConIva} US$`}</span>
+                  <span style={{ color: "#00ff00", fontSize: "15px" }}>
+                    {`${formatearMontoVE(totalConIvaNum)} US$`}
+                  </span>
                 </td>
               </tr>
             </tbody>

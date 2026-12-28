@@ -23,22 +23,20 @@ const guardarFacturaEnLocalStorage = (datosFactura) => {
       CLAVE_FACTURAS_LOCAL,
       JSON.stringify(listaSegura),
     );
-  } catch {
-    
-  }
+  } catch {}
 };
 
 const MetodoPago = ({
   register,
   elementos = [],
-  cantidadTotal,
-  totalConIva,
-  totalSinIva,
-  cedulaDeCliente,
-  nombreDeUsuario,
-  tipoDocumentacion,
-  nombreCliente,
-  apellidoCliente,
+  cantidadTotal = "00",
+  totalConIva = "0.00",
+  totalSinIva = "0.00",
+  cedulaDeCliente = "",
+  nombreDeUsuario = "",
+  tipoDocumentacion = "V",
+  nombreCliente = "",
+  apellidoCliente = "",
 }) => {
   const [checkboxSiChecked, setCheckboxSiChecked] = useState(false);
   const [checkboxNoChecked, setCheckboxNoChecked] = useState(false);
@@ -51,7 +49,7 @@ const MetodoPago = ({
   const [metodoSelecionado, setMetodoSelecionado] = useState(null);
 
   const registroSeguro = (nombreCampo, opciones = {}) =>
-    typeof register === "const" ? register(nombreCampo, opciones) : {};
+    typeof register === "function" ? register(nombreCampo, opciones) : {};
 
   const resetearConfirmacionPago = () => {
     setCheckboxSiChecked(false);
@@ -117,14 +115,14 @@ const MetodoPago = ({
 
     const datosFactura = {
       elementos,
-      cantidadTotal,
-      totalConIva,
-      totalSinIva,
-      cedulaDeCliente,
-      nombreCliente,
-      apellidoCliente,
-      nombreDeUsuario,
-      tipoDocumentacion,
+      cantidadTotal: String(cantidadTotal ?? "00"),
+      totalConIva: String(totalConIva ?? "0.00"),
+      totalSinIva: String(totalSinIva ?? "0.00"),
+      cedulaDeCliente: String(cedulaDeCliente ?? ""),
+      nombreCliente: String(nombreCliente ?? ""),
+      apellidoCliente: String(apellidoCliente ?? ""),
+      nombreDeUsuario: String(nombreDeUsuario ?? ""),
+      tipoDocumentacion: String(tipoDocumentacion ?? "V"),
       metodoPago: metodoSelecionado,
       pagoRealizado: true,
       fecha: new Date().toISOString(),
@@ -134,14 +132,14 @@ const MetodoPago = ({
 
     const query = new URLSearchParams({
       elementos: JSON.stringify(elementos),
-      cantidadTotal: String(cantidadTotal ?? ""),
-      totalConIva: String(totalConIva ?? ""),
-      totalSinIva: String(totalSinIva ?? ""),
+      cantidadTotal: String(cantidadTotal ?? "00"),
+      totalConIva: String(totalConIva ?? "0.00"),
+      totalSinIva: String(totalSinIva ?? "0.00"),
       cedulaDeCliente: String(cedulaDeCliente ?? ""),
       nombreCliente: String(nombreCliente ?? ""),
       apellidoCliente: String(apellidoCliente ?? ""),
       nombreDeUsuario: String(nombreDeUsuario ?? ""),
-      tipoDocumentacion: String(tipoDocumentacion ?? ""),
+      tipoDocumentacion: String(tipoDocumentacion ?? "V"),
       metodoPago: String(metodoSelecionado),
     });
 

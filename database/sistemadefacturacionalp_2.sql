@@ -421,16 +421,6 @@ ALTER TABLE ONLY public.factura
 ALTER TABLE ONLY public.producto
     ADD CONSTRAINT "Producto_pkey" PRIMARY KEY (codigo);
 
-
---
--- TOC entry 3205 (class 2606 OID 49443)
--- Name: factura nombre_de_producto_unique; Type: CONSTRAINT; Schema: public; Owner: postgres
---
-
-ALTER TABLE ONLY public.factura
-    ADD CONSTRAINT nombre_de_producto_unique UNIQUE (nombre_de_producto);
-
-
 --
 -- TOC entry 3209 (class 2606 OID 49408)
 -- Name: usuario usuario_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
@@ -457,6 +447,17 @@ ALTER TABLE ONLY public.cliente_usuario
 ALTER TABLE ONLY public.cliente_usuario
     ADD CONSTRAINT fk_cliente_usuario_id_usuario FOREIGN KEY (fk_id_usuario) REFERENCES public.usuario(id_usuario);
 
+-- 1. Obligatorio: permite facturar un mismo producto en más de una factura/línea
+ALTER TABLE public.factura
+    DROP CONSTRAINT IF EXISTS nombre_de_producto_unique;
+
+-- 2. Recomendado: evita cortes si url_imagen supera 256 caracteres
+ALTER TABLE public.producto
+    ALTER COLUMN url_imagen TYPE character varying(512);
+
+-- 3. Recomendado: evita imprecisiones de punto flotante en montos monetarios
+ALTER TABLE public.factura
+    ALTER COLUMN total TYPE numeric(12, 2) USING total::numeric(12, 2);
 
 -- Completed on 2023-10-19 00:51:25
 

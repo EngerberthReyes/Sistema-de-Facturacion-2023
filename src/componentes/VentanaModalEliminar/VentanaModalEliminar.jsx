@@ -1,29 +1,60 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import stylesModal from "../../app/facturar/styles-facturar.module.css";
+import styleInputs from "../../app/cliente-registrado/styles-clienteregistrado.module.css";
 
 const VentanaModalEliminar = ({
   estadoModalEliminar,
   setEstadoModalEliminar,
+  mostrarModalEliminar,
   setMostrarModalEliminar,
   onSubmit,
   indiceEliminar,
 }) => {
+  const [enviando, setEnviando] = useState(false);
+  const [animarAbierto, setAnimarAbierto] = useState(false);
   const timeoutRef = useRef(null);
+  const aperturaRef = useRef(null);
 
   useEffect(() => {
     return () => {
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
+      if (aperturaRef.current) {
+        clearTimeout(aperturaRef.current);
+      }
     };
   }, []);
 
+  useEffect(() => {
+    if (aperturaRef.current) {
+      clearTimeout(aperturaRef.current);
+    }
+
+    if (estadoModalEliminar) {
+      setAnimarAbierto(false);
+      aperturaRef.current = setTimeout(() => {
+        setAnimarAbierto(true);
+        if (typeof setMostrarModalEliminar === "function") {
+          setMostrarModalEliminar(true);
+        }
+      }, 15);
+    } else {
+      setAnimarAbierto(false);
+    }
+  }, [estadoModalEliminar, setMostrarModalEliminar]);
+
   const cerrarModal = () => {
+    if (enviando) return;
+    setAnimarAbierto(false);
     if (typeof setMostrarModalEliminar === "function") {
       setMostrarModalEliminar(false);
+    }
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
     }
     timeoutRef.current = setTimeout(() => {
       if (typeof setEstadoModalEliminar === "function") {
@@ -33,40 +64,53 @@ const VentanaModalEliminar = ({
   };
 
   const manejadorInformacionEliminar = async (valor) => {
-    if (typeof onSubmit === "function") {
-      await onSubmit(valor, indiceEliminar);
-    }
-    if (typeof setMostrarModalEliminar === "function") {
-      setMostrarModalEliminar(false);
-    }
-    if (typeof setEstadoModalEliminar === "function") {
-      setEstadoModalEliminar(false);
+    if (enviando) return;
+    setEnviando(true);
+    try {
+      if (typeof onSubmit === "function") {
+        await onSubmit(valor, indiceEliminar);
+      }
+      setAnimarAbierto(false);
+      if (typeof setMostrarModalEliminar === "function") {
+        setMostrarModalEliminar(false);
+      }
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+      timeoutRef.current = setTimeout(() => {
+        if (typeof setEstadoModalEliminar === "function") {
+          setEstadoModalEliminar(false);
+        }
+      }, 500);
+    } finally {
+      setEnviando(false);
     }
   };
 
   if (!estadoModalEliminar) return null;
 
+  const claseEstado =
+    animarAbierto && mostrarModalEliminar !== false
+      ? stylesModal.open
+      : stylesModal.close;
+
   return (
     <form onSubmit={(e) => e.preventDefault()}>
-      <section
-        className={`${stylesModal.contenedorModal} ${
-          estadoModalEliminar ? stylesModal.open : stylesModal.close
-        }`}
-      >
+      <section className={`${stylesModal.contenedorModal} ${claseEstado}`}>
         <section
-          className={`${stylesModal.contenedorInternoModal} ${
-            estadoModalEliminar ? stylesModal.open : stylesModal.close
-          }`}
+          className={`${stylesModal.contenedorInternoModal} ${claseEstado}`}
           style={{
             boxShadow:
               "#eeeeee36 0.5rem 0.5rem 1rem, #eeeeee36 -0.5em -0.5rem 1rem",
-            width: "90vw",
-            maxWidth: "680px",
-            overflowY: "auto",
-            overflowX: "hidden",
+            width: "100vw",
+            maxWidth: "920px",
+            overflow: "hidden",
           }}
         >
-          <section className={stylesModal.modalCabezera}>
+          <section
+            className={stylesModal.modalCabezera}
+            style={{ margin: "0 0 10px 0" }}
+          >
             <h1 className={stylesModal.tituloModal}>
               ¿Está Seguro de Que Desea Eliminar Este Producto?
             </h1>
@@ -79,9 +123,9 @@ const VentanaModalEliminar = ({
               justifyContent: "center",
               display: "flex",
               border: "2px solid #eeeeee",
-              background: "#ff0000",
             }}
             onClick={cerrarModal}
+            disabled={enviando}
           >
             <Image
               width={20}
@@ -91,75 +135,93 @@ const VentanaModalEliminar = ({
             />
           </button>
           <section
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              gap: "0.75rem",
-              alignItems: "center",
-              justifyContent: "space-around",
-            }}
+            className={stylesModal.contenedorModalImagen}
+            style={{ marginTop: "0.5rem" }}
           >
-            <button
-              type="button"
-              onClick={() => manejadorInformacionEliminar("Si")}
-              className={stylesModal.botonFactura}
-              style={{
-                width: "10rem",
-                maxWidth: "100%",
-                background: "#06b606",
-                marginBottom: "0",
-                marginTop: "0",
-                color: "#eeeeee",
-                boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
-              }}
+            <section
+              className={stylesModal.contenedorInternoImagen}
+              style={{ flexDirection: "column", gap: "1rem" }}
             >
-              Sí
-            </button>
-            <button
-              type="button"
-              onClick={() => manejadorInformacionEliminar("No")}
-              className={stylesModal.botonFactura}
-              style={{
-                width: "10rem",
-                maxWidth: "100%",
-                background: "#d31d10",
-                marginBottom: "0",
-                marginTop: "0",
-                color: "#eeeeee",
-                boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
-              }}
-            >
-              No
-            </button>
-          </section>
-          <section
-            style={{ marginTop: "1rem", borderTop: "1px solid #eeeeee" }}
-          >
-            <h4
-              style={{
-                color: "#eeeeeeab",
-                fontSize: "1.1rem",
-                marginTop: ".5rem",
-                fontStyle: "italic",
-                textAlign: "justify",
-              }}
-            >
-              Nota: Cada Vez Deseé Que Eliminar un Producto el Código de Este
-              Desaparecerá Para Siempre y Al Crear Otro Se Autogenerara Otro
-              Nuevo.
-            </h4>
-            <h4
-              style={{
-                color: "#eeeeeeab",
-                fontSize: "1.1rem",
-                marginTop: ".5rem",
-                fontStyle: "italic",
-                textAlign: "justify",
-              }}
-            >
-              Se Le Agradece Eliminar Productos Desde Arriba Para Abajo, Ya Que
-              Estos Estan En Un Orden Inverso.
-            </h4>
+              <section
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  gap: "1rem",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  width: "100%",
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => manejadorInformacionEliminar("Si")}
+                  className={`${stylesModal.botonFactura} ${styleInputs.boton || ""}`}
+                  disabled={enviando}
+                  style={{
+                    width: "14rem",
+                    maxWidth: "100%",
+                    background: "#06b606",
+                    marginBottom: "0",
+                    marginTop: "0",
+                    color: "#eeeeee",
+                    boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
+                  }}
+                >
+                  {enviando ? "Eliminando..." : "Sí"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => manejadorInformacionEliminar("No")}
+                  className={`${stylesModal.botonFactura} ${styleInputs.boton || ""}`}
+                  disabled={enviando}
+                  style={{
+                    width: "14rem",
+                    maxWidth: "100%",
+                    background: "#d31d10",
+                    marginBottom: "0",
+                    marginTop: "0",
+                    color: "#eeeeee",
+                    boxShadow: "0px 0px 0.7rem 0 #eeeeee86",
+                  }}
+                >
+                  No
+                </button>
+              </section>
+              <section
+                style={{
+                  marginTop: "0.5rem",
+                  paddingTop: "0.75rem",
+                  borderTop: "1px solid #eeeeee",
+                  width: "100%",
+                }}
+              >
+                <h4
+                  style={{
+                    color: "#eeeeeeab",
+                    fontSize: "1.1rem",
+                    marginTop: ".5rem",
+                    fontStyle: "italic",
+                    textAlign: "justify",
+                  }}
+                >
+                  Nota: Cada Vez Deseé Que Eliminar un Producto el Código de
+                  Este Desaparecerá Para Siempre y Al Crear Otro Se Autogenerara
+                  Otro Nuevo.
+                </h4>
+                <h4
+                  style={{
+                    color: "#eeeeeeab",
+                    fontSize: "1.1rem",
+                    marginTop: ".5rem",
+                    fontStyle: "italic",
+                    textAlign: "justify",
+                  }}
+                >
+                  Se Le Agradece Eliminar Productos Desde Arriba Para Abajo, Ya
+                  Que Estos Estan En Un Orden Inverso.
+                </h4>
+              </section>
+            </section>
           </section>
         </section>
       </section>

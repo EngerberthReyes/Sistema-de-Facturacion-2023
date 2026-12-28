@@ -19,9 +19,7 @@ const obtenerNombreUsuario = (param) => {
         if (guardado?.nombre_de_usuario) {
           return guardado.nombre_de_usuario;
         }
-      } catch {
-        // Ignora errores de lectura
-      }
+      } catch {}
     }
     return "";
   }
@@ -406,7 +404,7 @@ const RegistroDeClienteContenido = () => {
                     min="0"
                     step="1"
                     id="Cedula"
-                    placeholder="Ejem: 30434485"
+                    placeholder="Ejem: 11223344"
                     onKeyDown={bloquearTeclasNegativas}
                     onPaste={manejarPegadoNumerico("cedula", 8)}
                     disabled={enviando}
@@ -454,7 +452,7 @@ const RegistroDeClienteContenido = () => {
                   min="0"
                   step="1"
                   id="Telefono"
-                  placeholder="Ejem: 04129999999"
+                  placeholder="Ejem: 00009999999"
                   onKeyDown={bloquearTeclasNegativas}
                   onPaste={manejarPegadoNumerico("telefono", 11)}
                   disabled={enviando}

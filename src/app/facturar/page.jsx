@@ -8,7 +8,7 @@ import VentanaModalEliminar from "@/componentes/VentanaModalEliminar/VentanaModa
 import CrearProducto from "@/componentes/crearNuevosProductos/CrearProducto.jsx";
 import ElementosTabla from "@/componentes/crearElementosTabla/elementosTabla.jsx";
 import MetodoPago from "@/componentes/metodoPago/metodoPago.jsx";
-import React, { Suspense, useState, useEffect, useRef } from "react";
+import React, { Suspense, useState, useEffect, useRef, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { fetch } from "@/services/fetch.js";
 
@@ -16,6 +16,7 @@ const CLAVE_USUARIO_ACTUAL = "usuario_actual";
 const CLAVE_CLIENTES_LOCAL = "clientes_local";
 const CLAVE_PRODUCTOS_LOCAL = "productos_local";
 const LOCALE_FORMATO_CEDULA = "es-VE";
+const TASA_IVA = 0.16;
 
 const CODIGOS_ESTATICOS = new Set([
   "Code-01",
@@ -229,19 +230,6 @@ const FacturarContenido = () => {
     enrutador.push("/");
   };
 
-  const [deshabilitarBotonPago, setDeshabilitarBotonPago] = useState(true);
-  const [elementosMarcadosPago, setElementosMarcadosPago] = useState([]);
-
-  const handleChangeCheckBoxPago = (e) => {
-    const valor = e.target.value;
-    const updatedElementosMarcadosPago = elementosMarcadosPago.includes(valor)
-      ? elementosMarcadosPago.filter((element) => element !== valor)
-      : [...elementosMarcadosPago, valor];
-
-    setElementosMarcadosPago(updatedElementosMarcadosPago);
-    setDeshabilitarBotonPago(updatedElementosMarcadosPago.length < 1);
-  };
-
   const [elementos, setElementos] = useState([]);
   const [contador] = useState("01");
 
@@ -340,29 +328,32 @@ const FacturarContenido = () => {
     setElementos(nuevosElementos);
   };
 
+  const [filtroBusqueda, setFiltroBusqueda] = useState("");
+
   useEffect(() => {
-    const buscarProducto = (event) => {
-      if (event.target.matches("#buscador")) {
-        if (event.key === "Escape") event.target.value = "";
-
-        const consulta = event.target.value.toLowerCase();
-        const productos = document.querySelectorAll(".producto");
-
-        productos.forEach((elementoProducto) => {
-          const coincide = elementoProducto.textContent
-            .toLowerCase()
-            .includes(consulta);
-          elementoProducto.classList.toggle(styles.desaparecer, !coincide);
-        });
+    const manejarBusqueda = (event) => {
+      if (!event.target?.matches?.("#buscador")) return;
+      if (event.key === "Escape") {
+        event.target.value = "";
       }
+      setFiltroBusqueda(String(event.target.value || "").toLowerCase());
     };
 
-    document.addEventListener("keyup", buscarProducto);
-
+    document.addEventListener("keyup", manejarBusqueda);
     return () => {
-      document.removeEventListener("keyup", buscarProducto);
+      document.removeEventListener("keyup", manejarBusqueda);
     };
   }, []);
+
+  useEffect(() => {
+    const productos = document.querySelectorAll(".producto");
+    productos.forEach((elementoProducto) => {
+      const coincide = elementoProducto.textContent
+        .toLowerCase()
+        .includes(filtroBusqueda);
+      elementoProducto.classList.toggle(styles.desaparecer, !coincide);
+    });
+  }, [filtroBusqueda]);
 
   const quitarProducto = (index) => {
     const nuevosElementos = [...elementos];
@@ -370,7 +361,6 @@ const FacturarContenido = () => {
     setElementos(nuevosElementos);
   };
 
-  // Ventana Modal
   const [estadoModal, setEstadoModal] = useState(false);
   const [mostrarModal, setMostrarModal] = useState(false);
 
@@ -430,9 +420,7 @@ const FacturarContenido = () => {
           actualizarSiguienteCodigo(resp.results);
           return;
         }
-      } catch {
-        // Fallback a localStorage si no hay BD
-      }
+      } catch {}
 
       if (activo) {
         const productosGuardados = leerArrayLocal(CLAVE_PRODUCTOS_LOCAL);
@@ -577,15 +565,26 @@ const FacturarContenido = () => {
     const claveObjetivo =
       itemAEliminar?.codigoCompleto ||
       (itemAEliminar?.codigo ? `Code-${itemAEliminar.codigo}` : codigoFallback);
+    const codigoCortoObjetivo = itemAEliminar?.codigo
+      ? String(itemAEliminar.codigo)
+      : String(codigoFallback || "").replace(/^Code-/i, "");
+
+    const coincideConEliminado = (cod) => {
+      const codStr = String(cod || "").trim();
+      if (!codStr) return false;
+      const codCorto = codStr.replace(/^Code-/i, "");
+      return (
+        (claveObjetivo && codStr === claveObjetivo) ||
+        (codigoCortoObjetivo && codCorto === codigoCortoObjetivo)
+      );
+    };
 
     const filtrados = agregarProductos.filter((item) => {
       const claveItem =
         item.codigoCompleto || (item.codigo ? `Code-${item.codigo}` : "");
-      const mismoCodigoCorto =
-        itemAEliminar?.codigo &&
-        String(item.codigo) === String(itemAEliminar.codigo);
-      const mismoCodigoCompleto = claveObjetivo && claveItem === claveObjetivo;
-      return !mismoCodigoCorto && !mismoCodigoCompleto;
+      return (
+        !coincideConEliminado(claveItem) && !coincideConEliminado(item.codigo)
+      );
     });
 
     setAgregarProductos(filtrados);
@@ -595,6 +594,10 @@ const FacturarContenido = () => {
         JSON.stringify(filtrados),
       );
     }
+
+    setElementos((prevElementos) =>
+      prevElementos.filter((elem) => !coincideConEliminado(elem?.codigo)),
+    );
   };
 
   const manejadorInformacionEliminar = async (valor, index) => {
@@ -630,6 +633,32 @@ const FacturarContenido = () => {
       }
     }
   };
+
+  const { cantidadTotalStr, totalSinIvaStr, totalConIvaStr } = useMemo(() => {
+    let sumaCant = 0;
+    let sumaNeto = 0;
+
+    for (const item of elementos) {
+      sumaCant += Number(item.cantidad) || 0;
+      sumaNeto += Number(item.precio) || 0;
+    }
+
+    const netoRedondeado = Number(sumaNeto.toFixed(2));
+    const conIvaRedondeado = Number(
+      (netoRedondeado * (1 + TASA_IVA)).toFixed(2),
+    );
+
+    return {
+      cantidadTotalStr: sumaCant < 10 ? `0${sumaCant}` : String(sumaCant),
+      totalSinIvaStr: netoRedondeado.toFixed(2),
+      totalConIvaStr: conIvaRedondeado.toFixed(2),
+    };
+  }, [elementos]);
+
+  const cedulaSinFormato = String(
+    cedulaClienteDecodificado.cedula || cedulaDeCliente || "",
+  ).replace(/[^\d]/g, "");
+  const usuarioActivo = nombreDeUsuario || nombreDelUsuario;
 
   return (
     <section className={styles.body}>
@@ -712,9 +741,7 @@ const FacturarContenido = () => {
       </header>
 
       <section className={styles.contenedorPosteriorDatos}>
-        <h2 className={styles.tituloPosterior}>
-          Usuario: {nombreDeUsuario || nombreDelUsuario}
-        </h2>
+        <h2 className={styles.tituloPosterior}>Usuario: {usuarioActivo}</h2>
         <h2 className={styles.tituloPosterior}>
           Cliente: {`${nombreCliente} ${apellidoCliente}`.trim()}
         </h2>
@@ -1047,9 +1074,14 @@ const FacturarContenido = () => {
 
           <MetodoPago
             elementos={elementos}
-            deshabilitarBotonPago={deshabilitarBotonPago}
-            elementosMarcadosPago={elementosMarcadosPago}
-            handleChangeCheckBoxPago={handleChangeCheckBoxPago}
+            cantidadTotal={cantidadTotalStr}
+            totalSinIva={totalSinIvaStr}
+            totalConIva={totalConIvaStr}
+            cedulaDeCliente={cedulaSinFormato}
+            nombreDeUsuario={usuarioActivo}
+            tipoDocumentacion={tipoDocumentacion}
+            nombreCliente={nombreCliente}
+            apellidoCliente={apellidoCliente}
           />
         </article>
       </section>

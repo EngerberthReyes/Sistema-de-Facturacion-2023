@@ -149,7 +149,10 @@ const ElementosTabla = ({
                 borderTop: "2px solid #eeeeee",
                 borderBottom: "2px solid #eeeeee",
               }}
-            >{`Precio Neto: ${totalSinIva.toFixed(2)} US$`}</td>
+            >{`Precio Neto: ${totalSinIva.toLocaleString("es-VE", {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })} US$`}</td>
             <td
               className={styles.celdasSinBordes}
               style={{
@@ -170,7 +173,10 @@ const ElementosTabla = ({
                   color: "#00ff00",
                   fontSize: "15px",
                 }}
-              >{`${totalConIva} US$`}</span>
+              >{`${totalConIva.toLocaleString("es-VE", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })} US$`}</span>
             </td>
             <td
               style={{
