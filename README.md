@@ -6,11 +6,11 @@ Un sistema de facturación es una plataforma específica para organizar y gestio
 
 Deberá crear un .env o .env.local y crear las siguientes variables y coloque sus datos correpondientes, los ya colocados son de ejemplo menos la NAME_DATABASE:
 
-HOST_DATABASE=localhost
-PORT_DATABASE=5432
-NAME_DATABASE=sistemadefacturacionalp_2
-USER_DATABASE=postgres
-PASSWORD_DATABASE=CONTRASEÑA
+HOST_DATABASE=localhost <br>
+PORT_DATABASE=5432 <br>
+NAME_DATABASE=sistemadefacturacionalp_2 <br>
+USER_DATABASE=postgres <br>
+PASSWORD_DATABASE=CONTRASEÑA <br>
 
 Para Ejecutar el Proyecto Se Usa:
 
